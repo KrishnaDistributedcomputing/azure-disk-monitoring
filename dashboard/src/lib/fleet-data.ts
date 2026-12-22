@@ -93,50 +93,38 @@ function jitter(base: number, pct: number = 0.2): number {
 }
 
 const VM_FLEET: Omit<VMHealthStatus, 'disks' | 'healthScore' | 'healthStatus' | 'totalIops' | 'maxIops' | 'iopsConsumedPct' | 'totalThroughputMBs' | 'maxThroughputMBs' | 'bwConsumedPct' | 'avgLatencyMs' | 'maxLatencyMs' | 'avgQueueDepth' | 'totalDiskSizeGb' | 'totalUsedGb' | 'capacityPct' | 'monthlyCost'>[] = [
-  { vmName: 'vm-diskmon-dsv5-01', vmSku: 'Standard_D4s_v5', vmFamily: 'D-series', osType: 'Linux', region: 'eastus2', resourceGroup: 'rg-diskmon-poc-eastus2', powerState: 'Deallocated', diskCount: 3, tags: { project: 'diskmon', environment: 'poc', 'vm-purpose': 'general-purpose-baseline' } },
-  { vmName: 'vm-diskmon-dsv5-02', vmSku: 'Standard_D8s_v5', vmFamily: 'D-series', osType: 'Linux', region: 'eastus2', resourceGroup: 'rg-diskmon-poc-eastus2', powerState: 'Deallocated', diskCount: 3, tags: { project: 'diskmon', environment: 'poc', 'vm-purpose': 'general-purpose-scaleup' } },
-  { vmName: 'vm-diskmon-esv5-01', vmSku: 'Standard_E4s_v5', vmFamily: 'E-series', osType: 'Linux', region: 'eastus2', resourceGroup: 'rg-diskmon-poc-eastus2', powerState: 'Deallocated', diskCount: 2, tags: { project: 'diskmon', environment: 'poc', 'vm-purpose': 'memory-optimized-comparison' } },
-  { vmName: 'vm-diskmon-lsv3-01', vmSku: 'Standard_L8s_v3', vmFamily: 'L-series', osType: 'Linux', region: 'eastus2', resourceGroup: 'rg-diskmon-poc-eastus2', powerState: 'Deallocated', diskCount: 3, tags: { project: 'diskmon', environment: 'poc', 'vm-purpose': 'storage-optimized-comparison' } },
-  { vmName: 'vm-diskmon-dsv5-03', vmSku: 'Standard_D4s_v5', vmFamily: 'D-series', osType: 'Windows', region: 'eastus2', resourceGroup: 'rg-diskmon-poc-eastus2', powerState: 'Deallocated', diskCount: 2, tags: { project: 'diskmon', environment: 'poc', 'vm-purpose': 'windows-diskspd-comparison' } },
+  { vmName: 'vm-diskmon-dsv5-01', vmSku: 'Standard_D4s_v5', vmFamily: 'D-series', osType: 'Linux', region: 'eastus2', resourceGroup: 'rg-diskmon-poc-eastus2', powerState: 'Deallocated', diskCount: 8, tags: { project: 'diskmon', environment: 'poc', 'vm-purpose': 'consolidated-linux-fio-benchmark-host' } },
+  { vmName: 'vm-diskmon-dsv5-03', vmSku: 'Standard_D2s_v5', vmFamily: 'D-series', osType: 'Windows', region: 'eastus2', resourceGroup: 'rg-diskmon-poc-eastus2', powerState: 'Deallocated', diskCount: 2, tags: { project: 'diskmon', environment: 'poc', 'vm-purpose': 'windows-diskspd-comparison' } },
 ];
 
 const DISK_FLEET: Omit<DiskDetail, 'currentIops' | 'currentThroughputMBs' | 'iopsConsumedPct' | 'bwConsumedPct' | 'readLatencyMs' | 'writeLatencyMs' | 'avgLatencyMs' | 'queueDepth' | 'usedPct' | 'usedGb' | 'freeGb' | 'healthScore' | 'healthStatus' | 'burstCreditsRemaining'>[] = [
-  // vm-diskmon-dsv5-01
-  { diskName: 'osdisk-dsv5-01', diskType: 'Premium SSD', diskTier: 'P10', diskSizeGb: 128, provisionedIops: 500, provisionedThroughput: 100, monthlyCost: 9.86, lun: -1, caching: 'ReadWrite' },
-  { diskName: 'disk-dsv5-01-premssd-256', diskType: 'Premium SSD', diskTier: 'P15', diskSizeGb: 256, provisionedIops: 1100, provisionedThroughput: 125, monthlyCost: 19.71, lun: 0, caching: 'ReadOnly' },
-  { diskName: 'disk-dsv5-01-stdssd-256', diskType: 'Standard SSD', diskTier: 'E15', diskSizeGb: 256, provisionedIops: 500, provisionedThroughput: 60, monthlyCost: 15.36, lun: 1, caching: 'None' },
-  // vm-diskmon-dsv5-02
-  { diskName: 'osdisk-dsv5-02', diskType: 'Premium SSD', diskTier: 'P10', diskSizeGb: 128, provisionedIops: 500, provisionedThroughput: 100, monthlyCost: 9.86, lun: -1, caching: 'ReadWrite' },
-  { diskName: 'disk-dsv5-02-premssd-512', diskType: 'Premium SSD', diskTier: 'P20', diskSizeGb: 512, provisionedIops: 2300, provisionedThroughput: 150, monthlyCost: 38.41, lun: 0, caching: 'ReadOnly' },
-  { diskName: 'disk-dsv5-02-stdhdd-512', diskType: 'Standard HDD', diskTier: 'S20', diskSizeGb: 512, provisionedIops: 500, provisionedThroughput: 60, monthlyCost: 10.24, lun: 1, caching: 'None' },
-  // vm-diskmon-esv5-01
-  { diskName: 'osdisk-esv5-01', diskType: 'Premium SSD', diskTier: 'P10', diskSizeGb: 128, provisionedIops: 500, provisionedThroughput: 100, monthlyCost: 9.86, lun: -1, caching: 'ReadWrite' },
-  { diskName: 'disk-esv5-01-premssdv2-256', diskType: 'Premium SSD v2', diskTier: 'Custom', diskSizeGb: 256, provisionedIops: 5000, provisionedThroughput: 200, monthlyCost: 44.04, lun: 0, caching: 'None' },
-  // vm-diskmon-lsv3-01
-  { diskName: 'osdisk-lsv3-01', diskType: 'Premium SSD', diskTier: 'P10', diskSizeGb: 128, provisionedIops: 500, provisionedThroughput: 100, monthlyCost: 9.86, lun: -1, caching: 'ReadWrite' },
-  { diskName: 'disk-lsv3-01-ultra-256', diskType: 'Ultra Disk', diskTier: 'Custom', diskSizeGb: 256, provisionedIops: 10000, provisionedThroughput: 400, monthlyCost: 91.07, lun: 0, caching: 'None' },
-  { diskName: 'disk-lsv3-01-premssd-256', diskType: 'Premium SSD', diskTier: 'P15', diskSizeGb: 256, provisionedIops: 1100, provisionedThroughput: 125, monthlyCost: 19.71, lun: 1, caching: 'ReadOnly' },
+  // vm-diskmon-dsv5-01 consolidated Linux host
+  { diskName: 'osdisk-dsv5-01', diskType: 'Standard SSD', diskTier: 'E6', diskSizeGb: 64, provisionedIops: 500, provisionedThroughput: 60, monthlyCost: 4.8, lun: -1, caching: 'ReadWrite' },
+  { diskName: 'disk-dsv5-01-premssd-64', diskType: 'Premium SSD', diskTier: 'P6', diskSizeGb: 64, provisionedIops: 240, provisionedThroughput: 50, monthlyCost: 4.81, lun: 0, caching: 'ReadOnly' },
+  { diskName: 'disk-dsv5-01-stdssd-64', diskType: 'Standard SSD', diskTier: 'E6', diskSizeGb: 64, provisionedIops: 500, provisionedThroughput: 60, monthlyCost: 4.8, lun: 1, caching: 'None' },
+  { diskName: 'disk-dsv5-02-premssd-64', diskType: 'Premium SSD', diskTier: 'P6', diskSizeGb: 64, provisionedIops: 240, provisionedThroughput: 50, monthlyCost: 4.81, lun: 2, caching: 'ReadOnly' },
+  { diskName: 'disk-dsv5-02-stdhdd-64', diskType: 'Standard HDD', diskTier: 'S6', diskSizeGb: 64, provisionedIops: 500, provisionedThroughput: 60, monthlyCost: 2.56, lun: 3, caching: 'None' },
+  { diskName: 'disk-esv5-01-premssdv2-64', diskType: 'Premium SSD v2', diskTier: 'Custom', diskSizeGb: 64, provisionedIops: 3000, provisionedThroughput: 125, monthlyCost: 3.54, lun: 4, caching: 'None' },
+  { diskName: 'disk-lsv3-01-ultra-64', diskType: 'Ultra Disk', diskTier: 'Custom', diskSizeGb: 64, provisionedIops: 3000, provisionedThroughput: 125, monthlyCost: 25.98, lun: 5, caching: 'None' },
+  { diskName: 'disk-lsv3-01-premssd-64', diskType: 'Premium SSD', diskTier: 'P6', diskSizeGb: 64, provisionedIops: 240, provisionedThroughput: 50, monthlyCost: 4.81, lun: 6, caching: 'ReadOnly' },
   // vm-diskmon-dsv5-03 (Windows)
-  { diskName: 'osdisk-dsv5-03', diskType: 'Premium SSD', diskTier: 'P10', diskSizeGb: 128, provisionedIops: 500, provisionedThroughput: 100, monthlyCost: 9.86, lun: -1, caching: 'ReadWrite' },
-  { diskName: 'disk-dsv5-03-premssd-256', diskType: 'Premium SSD', diskTier: 'P15', diskSizeGb: 256, provisionedIops: 1100, provisionedThroughput: 125, monthlyCost: 19.71, lun: 0, caching: 'ReadOnly' },
+  { diskName: 'osdisk-dsv5-03', diskType: 'Standard SSD', diskTier: 'E10', diskSizeGb: 128, provisionedIops: 500, provisionedThroughput: 60, monthlyCost: 9.6, lun: -1, caching: 'ReadWrite' },
+  { diskName: 'disk-dsv5-03-premssd-64', diskType: 'Premium SSD', diskTier: 'P6', diskSizeGb: 64, provisionedIops: 240, provisionedThroughput: 50, monthlyCost: 4.81, lun: 0, caching: 'ReadOnly' },
 ];
 
 const VM_DISK_MAP: Record<string, string[]> = {
-  'vm-diskmon-dsv5-01': ['osdisk-dsv5-01', 'disk-dsv5-01-premssd-256', 'disk-dsv5-01-stdssd-256'],
-  'vm-diskmon-dsv5-02': ['osdisk-dsv5-02', 'disk-dsv5-02-premssd-512', 'disk-dsv5-02-stdhdd-512'],
-  'vm-diskmon-esv5-01': ['osdisk-esv5-01', 'disk-esv5-01-premssdv2-256'],
-  'vm-diskmon-lsv3-01': ['osdisk-lsv3-01', 'disk-lsv3-01-ultra-256', 'disk-lsv3-01-premssd-256'],
-  'vm-diskmon-dsv5-03': ['osdisk-dsv5-03', 'disk-dsv5-03-premssd-256'],
+  'vm-diskmon-dsv5-01': ['osdisk-dsv5-01', 'disk-dsv5-01-premssd-64', 'disk-dsv5-01-stdssd-64', 'disk-dsv5-02-premssd-64', 'disk-dsv5-02-stdhdd-64', 'disk-esv5-01-premssdv2-64', 'disk-lsv3-01-ultra-64', 'disk-lsv3-01-premssd-64'],
+  'vm-diskmon-dsv5-03': ['osdisk-dsv5-03', 'disk-dsv5-03-premssd-64'],
 };
 
 const VM_MAX_IOPS: Record<string, number> = {
-  'Standard_D4s_v5': 6400, 'Standard_D8s_v5': 12800, 'Standard_E4s_v5': 6400, 'Standard_L8s_v3': 400000,
+  'Standard_D4s_v5': 6400, 'Standard_D2s_v5': 3200,
 };
 const VM_MAX_THROUGHPUT: Record<string, number> = {
-  'Standard_D4s_v5': 200, 'Standard_D8s_v5': 400, 'Standard_E4s_v5': 200, 'Standard_L8s_v3': 2000,
+  'Standard_D4s_v5': 200, 'Standard_D2s_v5': 100,
 };
 const VM_HOURLY_COST: Record<string, number> = {
-  'Standard_D4s_v5': 0.192, 'Standard_D8s_v5': 0.384, 'Standard_E4s_v5': 0.252, 'Standard_L8s_v3': 0.624,
+  'Standard_D4s_v5': 0.192, 'Standard_D2s_v5': 0.096,
 };
 
 function computeDiskMetrics(disk: typeof DISK_FLEET[0], inBenchmark: boolean): DiskDetail {

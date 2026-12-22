@@ -23,7 +23,7 @@ const DISK_KNOWLEDGE = {
     standardHdd: { S10: { gb: 128, iops: 500, mbps: 60, usd: 1.54 }, S15: { gb: 256, iops: 500, mbps: 60, usd: 2.87 }, S20: { gb: 512, iops: 500, mbps: 60, usd: 5.89 } },
     ultraDisk: { capacityPerGibHr: 0.000164, iopsPerHr: 0.000068, throughputPerMbpsHr: 0.000479 },
     premiumSsdV2: { capacityPerGibMo: 0.0554, baseIops: 3000, iopsPerMo: 0.00488, baseMbps: 125, throughputPerMbpsMo: 0.0269 },
-    vms: { D4s_v5: { hr: 0.192, iops: 6400, mbps: 200 }, D8s_v5: { hr: 0.384, iops: 12800, mbps: 400 }, E4s_v5: { hr: 0.252, iops: 6400, mbps: 200 }, L8s_v3: { hr: 0.624, iops: 400000, mbps: 2000 } },
+    vms: { D4s_v5: { hr: 0.192, iops: 6400, mbps: 200 }, D2s_v5: { hr: 0.096, iops: 3200, mbps: 100 } },
   },
   kqlTemplates: {
     topIops: `Perf | where TimeGenerated > ago(1h) | where ObjectName in ("Logical Disk","LogicalDisk") | where CounterName == "Disk Transfers/sec" | where InstanceName !in ("_Total","/") | summarize AvgIOPS=avg(CounterValue) by Computer, InstanceName | top 10 by AvgIOPS desc`,
@@ -58,11 +58,11 @@ function getLocalAnswer(question: string): { answer: string; kql?: string } {
   }
 
   if (q.includes('cost') && q.includes('premium') && !q.includes('v2')) {
-    return { answer: `Premium SSD uses fixed pricing — the cost depends on which tier (size) you choose, and each tier comes with a set amount of IOPS and throughput.\n\nHere are the tiers we use in this POC:\n\n• P10 (128 GiB) gives you 500 IOPS and 100 MB/s for $9.86/mo — we use this for all OS disks\n• P15 (256 GiB) gives you 1,100 IOPS and 125 MB/s for $19.71/mo — our main data disk tier\n• P20 (512 GiB) gives you 2,300 IOPS and 150 MB/s for $38.41/mo — used on the D8s VM\n• P30 (1 TiB) would give 5,000 IOPS and 200 MB/s for $76.80/mo\n\nThe key thing to understand is that with Premium SSD, you can't change IOPS without changing the disk size. If you need 2,300 IOPS, you MUST buy a 512 GiB disk even if you only store 50 GiB of data.\n\n💡 If you need custom IOPS without buying extra capacity, Premium SSD v2 is usually cheaper — it lets you set IOPS independently from disk size.` };
+    return { answer: `Premium SSD uses fixed pricing — the cost depends on which tier (size) you choose, and each tier comes with a set amount of IOPS and throughput.\n\nThe optimized POC uses P6 Premium SSD data disks: 64 GiB, 240 IOPS, and 50 MB/s for about $4.81/mo each. That keeps Premium SSD coverage in the benchmark matrix without paying for larger P15/P20 capacity.\n\nLarger Premium SSD tiers are still useful when you need fixed higher IOPS:\n\n• P10 (128 GiB) gives 500 IOPS and 100 MB/s for about $9.86/mo\n• P15 (256 GiB) gives 1,100 IOPS and 125 MB/s for about $19.71/mo\n• P20 (512 GiB) gives 2,300 IOPS and 150 MB/s for about $38.41/mo\n\nThe key thing to understand is that with Premium SSD, you can't change IOPS without changing disk size. If you need custom IOPS without buying extra capacity, Premium SSD v2 is usually cheaper.` };
   }
 
   if (q.includes('how') && q.includes('save') || (q.includes('reduc') && q.includes('cost')) || q.includes('optimize') && q.includes('cost')) {
-    return { answer: `Here are the best ways to cut costs on this POC environment, listed from biggest savings to smallest:\n\n1. **Deallocate all VMs when you're not testing** — This is the single biggest saving. When VMs are deallocated, you stop paying for compute, which saves roughly $1,200/mo. Disks keep charging, but compute is the big one. Run this:\n   \`az vm deallocate -g rg-diskmon-poc-eastus2 --ids $(az vm list -g rg-diskmon-poc-eastus2 --query "[].id" -o tsv)\`\n\n2. **Detach the Ultra Disk** — Unlike other disks, Ultra charges hourly even when your VM is off. Detaching it saves $91/mo:\n   \`az vm disk detach -g rg-diskmon-poc-eastus2 --vm-name vm-diskmon-lsv3-01 -n disk-diskmon-lsv3-01-ultra-256\`\n\n3. **Reduce Premium SSD v2 to free baselines** — Drop IOPS to 3,000 (free) and throughput to 125 MB/s (free). Saves about $30/mo:\n   \`az disk update -g rg-diskmon-poc-eastus2 -n disk-diskmon-esv5-01-premssdv2-256 --disk-iops-read-write 3000 --disk-mbps-read-write 125\`\n\n4. **Lower Log Analytics daily cap** — During non-test periods, set it to 1 GB/day instead of 5 GB. Saves about $30/mo.\n\n5. **Check if you're over-provisioned** — Look at the IOPS Consumed % metric. If a disk is consistently below 50% utilization, you could downgrade it to a smaller tier.\n\nCost by operating state:\n• Everything running: ~$1,576/mo\n• VMs deallocated: ~$375/mo\n• Plus Ultra detached: ~$284/mo\n• Plus PremV2 at baseline: ~$254/mo`, kql: DISK_KNOWLEDGE.kqlTemplates.iopsConsumed };
+    return { answer: `Here are the best ways to cut costs on this POC environment, listed from biggest savings to smallest:\n\n1. **Keep only the two benchmark hosts** — The optimized deployment uses one Linux FIO VM and one Windows DiskSpd VM. That preserves Linux and Windows benchmarking while removing the extra comparison VMs.\n\n2. **Deallocate VMs when you're not testing** — Auto-shutdown is enabled by default, and you can manually deallocate both VMs with:\n   \`az vm deallocate -g rg-diskmon-poc-eastus2 --ids $(az vm list -g rg-diskmon-poc-eastus2 --query "[].id" -o tsv)\`\n\n3. **Keep Premium SSD v2 at free performance baselines** — 3,000 IOPS and 125 MB/s avoid provisioned performance overage charges.\n\n4. **Keep Ultra Disk at the smallest benchmark setting** — The optimized Ultra Disk is 64 GiB, 3,000 IOPS, and 125 MB/s. It still bills while it exists, so remove it entirely if Ultra testing is no longer required.\n\n5. **Keep Log Analytics capped at 1 GB/day** — This protects the POC from accidental telemetry spikes.\n\nCost by operating state:\n• Everything running: ~$309/mo\n• VMs deallocated: ~$99/mo\n• 80 hours/month active testing: ~$122/mo`, kql: DISK_KNOWLEDGE.kqlTemplates.iopsConsumed };
   }
 
   if (q.includes('slow') || (q.includes('high') && q.includes('latency')) || q.includes('latency spike')) {
@@ -82,7 +82,7 @@ function getLocalAnswer(question: string): { answer: string; kql?: string } {
   }
 
   if (q.includes('vm') && (q.includes('cap') || q.includes('limit') || q.includes('max'))) {
-    return { answer: `Here's something that catches a lot of people: your VM has its own limit on total disk performance that applies across ALL attached disks combined.\n\nFor example, the D4s_v5 VM has an uncached disk IOPS cap of 6,400 and a throughput cap of 200 MB/s. If you attach multiple disks that add up to more than 6,400 IOPS, the VM will throttle them — you'll never get more than 6,400 IOPS total, no matter how many disks you add.\n\nHere's what each VM in our POC can handle:\n\n• **D4s_v5** (our baseline VM) — caps at 6,400 IOPS and 200 MB/s. Costs $0.192/hr ($140/mo).\n• **D8s_v5** (double the size) — caps at 12,800 IOPS and 400 MB/s. Costs $0.384/hr ($280/mo).\n• **E4s_v5** (memory optimized) — same caps as D4s: 6,400 IOPS and 200 MB/s. Costs $0.252/hr ($184/mo).\n• **L8s_v3** (storage optimized) — massive 400,000 IOPS cap and 2,000 MB/s. Costs $0.624/hr ($456/mo).\n\nThe biggest waste of money is attaching a high-performance disk to a VM that can't use it. Our Ultra Disk has 10,000 IOPS, but if it were on a D4s_v5 (only 6,400 cap), we'd be paying for 3,600 IOPS we literally cannot use — about $12/mo thrown away.\n\nThat's why we put the Ultra Disk on the L8s_v3, which has room to spare.`, kql: DISK_KNOWLEDGE.kqlTemplates.iopsConsumed };
+    return { answer: `Here's something that catches a lot of people: your VM has its own limit on total disk performance that applies across ALL attached disks combined.\n\nThe optimized POC intentionally uses the lowest practical VM count, so all Linux disk benchmarks run on one D4s_v5 host. That host caps at 6,400 uncached IOPS and 200 MB/s across all attached disks.\n\nCurrent VM caps:\n\n• **D4s_v5 Linux FIO host** — 6,400 IOPS and 200 MB/s. Costs about $0.192/hr.\n• **D2s_v5 Windows DiskSpd host** — about 3,200 IOPS and 100 MB/s. Costs about $0.096/hr.\n\nBecause the Ultra and Premium SSD v2 disks are now provisioned at 3,000 IOPS and 125 MB/s, the D4s_v5 host can exercise them without needing the older expensive L-series VM. If aggregate tests saturate the D4s_v5 cap, that is now a deliberate VM-level bottleneck signal rather than a deployment mistake.`, kql: DISK_KNOWLEDGE.kqlTemplates.iopsConsumed };
   }
 
   if (q.includes('which disk') && q.includes('choose') || q.includes('recommend') || q.includes('which type')) {
@@ -90,7 +90,7 @@ function getLocalAnswer(question: string): { answer: string; kql?: string } {
   }
 
   if (q.includes('total cost') || (q.includes('how much') && q.includes('spend')) || (q.includes('monthly') && q.includes('cost'))) {
-    return { answer: `Here's what this entire POC environment costs, broken down by component:\n\n**VM Compute (the biggest cost when running):**\nAll 5 VMs running 24/7 cost about $1,200/mo. The L8s_v3 alone is $456/mo because it's a storage-optimized beast. The two D4s_v5 machines are $140/mo each.\n\n**Data Disks (always charged, even when VMs are off):**\nThe 8 data disks total about $258/mo. The Ultra Disk is the most expensive single disk at $91/mo. The cheapest is the Standard HDD at about $6/mo.\n\n**OS Disks:**\nFive P10 Premium SSD disks (128 GiB each) at $9.86 each = about $49/mo.\n\n**Services:**\nLog Analytics (~$50/mo at 5 GB/day), Managed Grafana ($9/mo), Static Web App ($9/mo).\n\nThe grand total depends on how you operate it:\n• Everything always running: about $1,576/mo\n• VMs deallocated (but disks keep charging): about $375/mo\n• That's a 76% cost reduction just from turning off VMs!\n\nThe most practical approach: deallocate VMs overnight and on weekends. Only run them during active testing. That gets you to roughly $500/mo.` };
+    return { answer: `Here's what the optimized POC environment costs, broken down by component:\n\n**VM Compute:**\nThe two VMs running 24/7 cost about $210/mo: one D4s_v5 Linux FIO host and one D2s_v5 Windows DiskSpd host. With 80 hours/month of testing, compute is about $23/mo.\n\n**Managed Disks:**\nThe 8 data disks plus 2 OS disks are about $71/mo. This keeps all 5 disk types represented while using 64 GiB benchmark disks and Standard SSD OS disks.\n\n**Services:**\nLog Analytics is capped at 1 GB/day (~$10/mo), Managed Grafana is about $9/mo, and Static Web App is about $9/mo.\n\nThe grand total depends on how you operate it:\n• Everything always running: about $309/mo\n• VMs deallocated: about $99/mo\n• 80 hours/month active testing: about $122/mo\n\nThe most practical approach: rely on the default VM auto-shutdown and only start the benchmark hosts during active testing.` };
   }
 
   if (q.includes('burst') || q.includes('credit')) {
@@ -115,11 +115,11 @@ I answer questions strictly based on the disk monitoring data collected in this 
 
 What I know comes from these data sources:
 
-1. Azure Monitor Perf Table — 29 guest-level disk counters (IOPS, latency, throughput, queue depth, capacity) collected every 60 seconds from all 5 VMs via Azure Monitor Agent.
+1. Azure Monitor Perf Table — 29 guest-level disk counters (IOPS, latency, throughput, queue depth, capacity) collected every 60 seconds from the 2-VM benchmark topology via Azure Monitor Agent.
 
 2. Azure Platform Metrics (AzureMetrics table) — 42 platform-level metrics including IOPS Consumed %, Bandwidth Consumed %, Burst Credits, and Cache Hit/Miss ratios.
 
-3. Azure Retail Prices API — Live pricing for all 5 managed disk types (Premium SSD, Premium SSD v2, Standard SSD, Standard HDD, Ultra Disk) and 4 VM SKUs in East US 2.
+3. Azure Retail Prices API — Live pricing for all 5 managed disk types (Premium SSD, Premium SSD v2, Standard SSD, Standard HDD, Ultra Disk) and the 2 deployed VM SKUs in East US 2.
 
 4. KQL Query Templates — 17 pre-built queries for disk inventory, performance ranking, latency percentiles, trend detection, and VM/disk comparison.
 
@@ -150,7 +150,7 @@ Ask me about disk costs, performance troubleshooting, optimization strategies, o
   }, [messages]);
 
   const SYSTEM_PROMPT = `You are an Azure disk performance monitoring expert. You help with disk costs, performance, and optimization.
-PRICING (East US 2, USD): Premium SSD: P10=$9.86/mo, P15=$19.71, P20=$38.41, P30=$76.80. Standard SSD: E10=$3.84, E15=$7.68. Standard HDD: S10=$1.54, S15=$2.87. Ultra Disk: $0.000164/GiB/hr + $0.000068/IOPS/hr + $0.000479/MBps/hr. PremSSDv2: $0.0554/GiB/mo + $0.00488/IOPS/mo (>3K) + $0.0269/MBps/mo (>125). VMs: D4s_v5=$0.192/hr (6400 IOPS), D8s_v5=$0.384/hr (12800), E4s_v5=$0.252/hr (6400), L8s_v3=$0.624/hr (400K).
+PRICING (East US 2, USD): Premium SSD: P6=~$4.81/mo, P10=$9.86/mo, P15=$19.71, P20=$38.41. Standard SSD: E6=~$4.80/mo, E10=$3.84, E15=$7.68. Standard HDD: S6=~$2.56/mo, S10=$1.54, S15=$2.87. Ultra Disk: $0.000164/GiB/hr + $0.000068/IOPS/hr + $0.000479/MBps/hr. PremSSDv2: $0.0554/GiB/mo + $0.00488/IOPS/mo (>3K) + $0.0269/MBps/mo (>125). VMs: D4s_v5=$0.192/hr (6400 IOPS), D2s_v5=$0.096/hr.
 Always be concise. Use markdown tables for pricing. Provide KQL queries when asked about performance. Give az CLI commands for actions.`;
 
   const handleSubmit = async (question: string) => {
@@ -276,7 +276,7 @@ Always be concise. Use markdown tables for pricing. Provide KQL queries when ask
               {[
                 { name: 'Perf Table', desc: '29 guest-level counters from AMA', detail: 'IOPS, latency, throughput, queue depth, capacity', icon: '📡', color: '#3b82f6' },
                 { name: 'AzureMetrics Table', desc: '42 platform metrics via Diagnostic Settings', detail: 'IOPS Consumed %, Burst Credits, Cache stats', icon: '📊', color: '#8b5cf6' },
-                { name: 'Azure Pricing API', desc: 'Live retail prices from prices.azure.com', detail: 'All 5 disk types + 4 VM SKUs, East US 2', icon: '💰', color: '#f59e0b' },
+                { name: 'Azure Pricing API', desc: 'Live retail prices from prices.azure.com', detail: 'All 5 disk types + 2 VM SKUs, East US 2', icon: '💰', color: '#f59e0b' },
                 { name: 'KQL Templates', desc: '17 pre-built queries for analysis', detail: 'Inventory, ranking, percentiles, trends', icon: '🔎', color: '#22c55e' },
                 { name: 'Heartbeat Table', desc: 'VM availability and OS metadata', detail: 'Computer name, OS type, resource group', icon: '💓', color: '#ef4444' },
                 { name: 'DiskBenchmark_CL', desc: 'FIO/DiskSpd benchmark run metadata', detail: 'Profile name, duration, target disk', icon: '⚙️', color: '#06b6d4' },

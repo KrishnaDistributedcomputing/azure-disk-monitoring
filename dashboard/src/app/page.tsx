@@ -110,7 +110,7 @@ const PAGES = [
     icon: '💾',
     color: '#34d399',
     category: 'Monitoring',
-    description: 'Dedicated report for the % Free Space KQL query with area charts, per-VM bars, sparkline trends, 13 disk instances across 5 VMs, and alert thresholds.',
+    description: 'Dedicated report for the % Free Space KQL query with area charts, per-VM bars, sparkline trends, 10 disk instances across 2 VMs, and alert thresholds.',
     features: ['% Free Space KQL query', 'Area chart by VM', 'VM summary bar chart', 'Sparkline trends per disk', 'Alert thresholds', 'Power BI export ready'],
   },
   {
@@ -194,17 +194,26 @@ const PAGES = [
     description: 'Safe, ordered teardown of all Azure resources deployed by this POC. Removes resource locks, deallocates VMs to stop billing, cleans up DCR associations, role assignments, diagnostic settings, and deletes the resource group.',
     features: ['8-step ordered cleanup', 'Resource lock removal', 'VM deallocation (stops billing)', 'DCR association cleanup', 'Grafana RBAC cleanup', 'Diagnostic settings removal', 'Resource group deletion', 'Cost optimization'],
   },
+  {
+    title: 'VM SKU Explorer',
+    path: '/sku-alternate-explorer',
+    icon: '🖥️',
+    color: '#0078D4',
+    category: 'Tools',
+    description: 'Interactive Azure VM SKU browser with US region availability map, real-time pricing, and AI-powered analysis. Search 800+ SKUs, compare specs, find best-price regions, and get workload migration recommendations.',
+    features: ['800+ VM SKUs', 'Virtual-scroll SKU list', 'US region availability map', 'Linux & Windows pricing', 'AI-powered SKU descriptions', 'Best-price region finder', 'Workload migration advisor', 'Series & core filters'],
+  },
 ];
 
 const STATS = [
   { label: 'Dashboard Pages', value: '18', icon: '📱', href: '#pages', desc: 'See all pages below' },
-  { label: 'VMs Monitored', value: '5', icon: '🖥️', href: '/monitor', desc: 'D4s, D8s, E4s, L8s, D4s-Win → Single Pane Monitor' },
+  { label: 'VMs Monitored', value: '2', icon: '🖥️', href: '/monitor', desc: 'Linux FIO + Windows DiskSpd → Single Pane Monitor' },
   { label: 'Disk Types', value: '5', icon: '💾', href: '/help#disk-types', desc: 'Premium SSD, PremV2, Std SSD, HDD, Ultra → Help page' },
   { label: 'KQL Queries', value: '17', icon: '🔎', href: '/deep-dive', desc: 'Inventory, IOPS, latency, comparison → Deep Dive' },
   { label: 'Perf Counters', value: '29', icon: '📡', href: '/deep-dive', desc: '13 Linux + 16 Windows via DCR → Deep Dive' },
   { label: 'Platform Metrics', value: '42', icon: '📊', href: '/deep-dive', desc: 'IOPS consumed %, burst credits, cache → Deep Dive' },
   { label: 'FIO Profiles', value: '7', icon: '⚙️', href: '/technical', desc: 'seq, rand, mixed, latency, QD ramp → Technical' },
-  { label: 'Data Disks', value: '13', icon: '💿', href: '/monitor', desc: '8 data + 5 OS disks across 5 VMs → Monitor' },
+  { label: 'Disks Monitored', value: '10', icon: '💿', href: '/monitor', desc: '8 data + 2 OS disks across 2 VMs → Monitor' },
 ];
 
 export default function LandingPage() {

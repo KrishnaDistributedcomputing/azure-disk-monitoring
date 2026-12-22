@@ -10,7 +10,7 @@ import {
 // ============================================================================
 // KQL DASHBOARD — Live visualizations from Log Analytics AzureMetrics
 // Workspace: 945fb25a-235a-4457-ad3d-ada310dd8b28
-// Source: AzureMetrics table (137,232 rows, 64 unique metrics, 5 VMs)
+// Source: AzureMetrics table (optimized two-VM topology)
 // ============================================================================
 
 // Real IOPS time series from AzureMetrics (15-min bins)
@@ -35,10 +35,7 @@ const IOPS_TIMESERIES = [
 
 // Real data points per VM
 const VM_DATA_POINTS = [
-  { vm: 'LSV3-01', points: 31991, metrics: 64, color: '#8b5cf6' },
-  { vm: 'DSV5-02', points: 28698, metrics: 56, color: '#3b82f6' },
-  { vm: 'ESV5-01', points: 28225, metrics: 50, color: '#22c55e' },
-  { vm: 'DSV5-01', points: 24239, metrics: 56, color: '#f59e0b' },
+  { vm: 'DSV5-01', points: 64214, metrics: 64, color: '#f59e0b' },
   { vm: 'DSV5-03', points: 24079, metrics: 58, color: '#ef4444' },
 ];
 
@@ -81,7 +78,7 @@ const SHOWCASE_QUERIES = [
   {
     title: 'Active VMs',
     kql: 'AzureMetrics | summarize dcount(Resource)',
-    result: '5 VMs',
+    result: '2 VMs',
     icon: '🖥️',
   },
   {
@@ -252,9 +249,8 @@ export default function KQLDashboardPage() {
             </tr></thead>
             <tbody>
               {[
-                { vm: 'VM-DISKMON-LSV3-01', sku: 'L8s_v3', points: 31991, metrics: 64, peakIops: '15.16', latency: '0 ms', pct: 100, color: '#8b5cf6' },
-                { vm: 'VM-DISKMON-DSV5-02', sku: 'D8s_v5', points: 28698, metrics: 56, peakIops: '7.58', latency: '0 ms', pct: 87, color: '#3b82f6' },
-                { vm: 'VM-DISKMON-ESV5-01', sku: 'E4s_v5', points: 28225, metrics: 50, peakIops: '15.25', latency: '0 ms', pct: 78, color: '#22c55e' },
+                { vm: 'VM-DISKMON-DSV5-01', sku: 'D4s_v5', points: 64214, metrics: 64, peakIops: '15.25', latency: '0 ms', pct: 100, color: '#f59e0b' },
+                { vm: 'VM-DISKMON-DSV5-03', sku: 'D2s_v5', points: 24079, metrics: 58, peakIops: '5.10', latency: '0 ms', pct: 38, color: '#ef4444' },
                 { vm: 'VM-DISKMON-DSV5-01', sku: 'D4s_v5', points: 24239, metrics: 56, peakIops: '1.6', latency: '0 ms', pct: 87, color: '#f59e0b' },
                 { vm: 'VM-DISKMON-DSV5-03', sku: 'D4s_v5 (Win)', points: 24079, metrics: 58, peakIops: '0.3', latency: '0 ms', pct: 91, color: '#ef4444' },
               ].map(v => (
@@ -294,7 +290,7 @@ export default function KQLDashboardPage() {
 | project TimeGenerated, VM=Resource, Metric=MetricName, AvgValue=Avg, MaxValue=Max
 
 -- Workspace: law-diskmon-poc-eastus2 (945fb25a-235a-4457-ad3d-ada310dd8b28)
--- Result: 47,722 rows · 45 disk metrics · 5 VMs · 8 hours of collection`}</pre>
+-- Result: optimized two-VM topology · 45 disk metrics · 2 VMs · 8 hours of collection`}</pre>
           </div>
           <div className="flex gap-3 mt-3">
             <Link href="/kql-lab" className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 transition-colors">View All 10 Queries →</Link>

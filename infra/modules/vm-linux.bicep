@@ -42,6 +42,17 @@ param zone string = ''
 @description('Enable Ultra SSD compatibility on this VM')
 param ultraSSDEnabled bool = false
 
+@description('OS disk SKU')
+@allowed([
+  'StandardSSD_LRS'
+  'Premium_LRS'
+])
+param osDiskSku string = 'StandardSSD_LRS'
+
+@description('OS disk size in GiB')
+@minValue(64)
+param osDiskSizeGb int = 64
+
 @description('Cloud-init script to install FIO')
 param cloudInitScript string = '''
 #cloud-config
@@ -124,9 +135,9 @@ resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
         name: 'osdisk-${vmName}'
         createOption: 'FromImage'
         managedDisk: {
-          storageAccountType: 'Premium_LRS'
+          storageAccountType: osDiskSku
         }
-        diskSizeGB: 128
+        diskSizeGB: osDiskSizeGb
       }
     }
     networkProfile: {

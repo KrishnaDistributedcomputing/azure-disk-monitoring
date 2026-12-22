@@ -1,0 +1,4767 @@
+﻿{
+  "eTag": null,
+  "id": "subscriptions/e62428e7-08dd-4bc2-82e2-2c51586d9105/providers/Microsoft.CostManagement/query/e7830240-e87a-417b-9a4e-a7339d2cdc3c",
+  "location": null,
+  "name": "e7830240-e87a-417b-9a4e-a7339d2cdc3c",
+  "properties": {
+    "columns": [
+      {
+        "name": "Cost",
+        "type": "Number"
+      },
+      {
+        "name": "UsageDate",
+        "type": "Number"
+      },
+      {
+        "name": "ResourceGroupName",
+        "type": "String"
+      },
+      {
+        "name": "ServiceName",
+        "type": "String"
+      },
+      {
+        "name": "Currency",
+        "type": "String"
+      }
+    ],
+    "nextLink": null,
+    "rows": [
+      [
+        0.00924,
+        20260301,
+        "",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.295890410958904,
+        20260301,
+        "appspacesragapp9b9f8efe",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        6.52947e-05,
+        20260301,
+        "appspacesragapp9b9f8efe",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260301,
+        "cloud-shell-storage-eastus",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0096768,
+        20260301,
+        "cloud-shell-storage-eastus",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.04352544,
+        20260301,
+        "demovm_group-asr",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260301,
+        "mcapsgovernance",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0005415,
+        20260301,
+        "mcapsgovernance",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.600286693228409,
+        20260301,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.12,
+        20260301,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260301,
+        "rg-boldorca260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260301,
+        "rg-fastfox260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        5e-08,
+        20260301,
+        "rg-kv-ai-4e8c9",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260301,
+        "rg-kv-ai-4e8c9",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        4.8e-06,
+        20260301,
+        "rg-kv-ai-4e8c9",
+        "Event Grid",
+        "USD"
+      ],
+      [
+        4.53284e-06,
+        20260301,
+        "rg-kv-ai-4e8c9",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.428422,
+        20260301,
+        "rg-kv-ai-4e8c9",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0002501,
+        20260301,
+        "rg-kv-ai-4e8c9",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.0808512678,
+        20260301,
+        "rg-kv-ai-51143",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.0001933035,
+        20260301,
+        "rg-kv-ai-51143",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.0429355202,
+        20260301,
+        "rg-kv-ai-57877",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.00019575829,
+        20260301,
+        "rg-kv-ai-57877",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.0516044712,
+        20260301,
+        "rg-kv-ai-b2cae",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.00032065059,
+        20260301,
+        "rg-kv-ai-b2cae",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.0318552074,
+        20260301,
+        "rg-kv-ai-b97a3",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.00032564688,
+        20260301,
+        "rg-kv-ai-b97a3",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.08897545,
+        20260301,
+        "rg-kv-ai-e1ba8",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.00020399574,
+        20260301,
+        "rg-kv-ai-e1ba8",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.004644,
+        20260302,
+        "",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.295890410958904,
+        20260302,
+        "appspacesragapp9b9f8efe",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260302,
+        "cloud-shell-storage-eastus",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0096768,
+        20260302,
+        "cloud-shell-storage-eastus",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260302,
+        "mcapsgovernance",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.600189045718871,
+        20260302,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.12,
+        20260302,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260302,
+        "rg-boldorca260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260302,
+        "rg-fastfox260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260302,
+        "rg-kv-ai-4e8c9",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        2.4e-06,
+        20260302,
+        "rg-kv-ai-4e8c9",
+        "Event Grid",
+        "USD"
+      ],
+      [
+        4.260451e-05,
+        20260302,
+        "rg-kv-ai-4e8c9",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.489608,
+        20260302,
+        "rg-kv-ai-4e8c9",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        3.24e-05,
+        20260302,
+        "rg-kv-ai-4e8c9",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260302,
+        "rg-kv-ai-51143",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        7.86071e-05,
+        20260302,
+        "rg-kv-ai-51143",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260302,
+        "rg-kv-ai-57877",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.00013666692,
+        20260302,
+        "rg-kv-ai-57877",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260302,
+        "rg-kv-ai-b2cae",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        7.512076e-05,
+        20260302,
+        "rg-kv-ai-b2cae",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260302,
+        "rg-kv-ai-b97a3",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.00035885681,
+        20260302,
+        "rg-kv-ai-b97a3",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260302,
+        "rg-kv-ai-e1ba8",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        8.457215e-05,
+        20260302,
+        "rg-kv-ai-e1ba8",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.004396,
+        20260303,
+        "",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.295890410958904,
+        20260303,
+        "appspacesragapp9b9f8efe",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260303,
+        "cloud-shell-storage-eastus",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0096768,
+        20260303,
+        "cloud-shell-storage-eastus",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260303,
+        "mcapsgovernance",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.60014892895706,
+        20260303,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.12,
+        20260303,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260303,
+        "rg-boldorca260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260303,
+        "rg-fastfox260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260303,
+        "rg-kv-ai-4e8c9",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        4.35045e-05,
+        20260303,
+        "rg-kv-ai-4e8c9",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.489606,
+        20260303,
+        "rg-kv-ai-4e8c9",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        4.8e-06,
+        20260303,
+        "rg-kv-ai-4e8c9",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260303,
+        "rg-kv-ai-51143",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        7.02052e-05,
+        20260303,
+        "rg-kv-ai-51143",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260303,
+        "rg-kv-ai-57877",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        7.028892e-05,
+        20260303,
+        "rg-kv-ai-57877",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260303,
+        "rg-kv-ai-b2cae",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        7.025005e-05,
+        20260303,
+        "rg-kv-ai-b2cae",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260303,
+        "rg-kv-ai-b97a3",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.00012702417,
+        20260303,
+        "rg-kv-ai-b97a3",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260303,
+        "rg-kv-ai-e1ba8",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        6.982547e-05,
+        20260303,
+        "rg-kv-ai-e1ba8",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.007896,
+        20260304,
+        "",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.295890410958904,
+        20260304,
+        "appspacesragapp9b9f8efe",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260304,
+        "cloud-shell-storage-eastus",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0096783,
+        20260304,
+        "cloud-shell-storage-eastus",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260304,
+        "mcapsgovernance",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.600221656700596,
+        20260304,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.12,
+        20260304,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.0,
+        20260304,
+        "quiz-demo-rg-ca",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        7.88e-06,
+        20260304,
+        "quiz-demo-rg-ca",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.462881720430108,
+        20260304,
+        "rg-azvm-compute",
+        "Azure Database for PostgreSQL",
+        "USD"
+      ],
+      [
+        0.0061192254,
+        20260304,
+        "rg-azvm-compute",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        2.566248e-05,
+        20260304,
+        "rg-azvm-compute",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.014,
+        20260304,
+        "rg-azvm-compute",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260304,
+        "rg-boldorca260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260304,
+        "rg-fastfox260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260304,
+        "rg-kv-ai-4e8c9",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        2.4e-06,
+        20260304,
+        "rg-kv-ai-4e8c9",
+        "Event Grid",
+        "USD"
+      ],
+      [
+        0.489608,
+        20260304,
+        "rg-kv-ai-4e8c9",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        3.48e-05,
+        20260304,
+        "rg-kv-ai-4e8c9",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260304,
+        "rg-kv-ai-51143",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        6.671587e-05,
+        20260304,
+        "rg-kv-ai-51143",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260304,
+        "rg-kv-ai-57877",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260304,
+        "rg-kv-ai-b2cae",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        7.628387e-05,
+        20260304,
+        "rg-kv-ai-b2cae",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260304,
+        "rg-kv-ai-b97a3",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260304,
+        "rg-kv-ai-e1ba8",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.012468,
+        20260305,
+        "",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.295890410958904,
+        20260305,
+        "appspacesragapp9b9f8efe",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        6.94554e-05,
+        20260305,
+        "appspacesragapp9b9f8efe",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260305,
+        "cloud-shell-storage-eastus",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0096818,
+        20260305,
+        "cloud-shell-storage-eastus",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260305,
+        "mcapsgovernance",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.600167940133251,
+        20260305,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.12,
+        20260305,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.0,
+        20260305,
+        "quiz-demo-rg-ca",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.063273834,
+        20260305,
+        "rg-azvm-compute",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.46358064516129,
+        20260305,
+        "rg-azvm-compute",
+        "Azure Database for PostgreSQL",
+        "USD"
+      ],
+      [
+        0.014256429,
+        20260305,
+        "rg-azvm-compute",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260305,
+        "rg-azvm-compute",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        8.694e-05,
+        20260305,
+        "rg-azvm-compute",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.628,
+        20260305,
+        "rg-azvm-compute",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260305,
+        "rg-boldorca260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260305,
+        "rg-fastfox260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260305,
+        "rg-kv-ai-4e8c9",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        2.4e-06,
+        20260305,
+        "rg-kv-ai-4e8c9",
+        "Event Grid",
+        "USD"
+      ],
+      [
+        1.817322e-05,
+        20260305,
+        "rg-kv-ai-4e8c9",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.489608,
+        20260305,
+        "rg-kv-ai-4e8c9",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        3.24e-05,
+        20260305,
+        "rg-kv-ai-4e8c9",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260305,
+        "rg-kv-ai-51143",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260305,
+        "rg-kv-ai-57877",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260305,
+        "rg-kv-ai-b2cae",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260305,
+        "rg-kv-ai-b97a3",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        6.644976e-05,
+        20260305,
+        "rg-kv-ai-b97a3",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260305,
+        "rg-kv-ai-e1ba8",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.00576,
+        20260306,
+        "",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.295890410958904,
+        20260306,
+        "appspacesragapp9b9f8efe",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260306,
+        "cloud-shell-storage-eastus",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0096768,
+        20260306,
+        "cloud-shell-storage-eastus",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260306,
+        "mcapsgovernance",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.600275876461528,
+        20260306,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.12,
+        20260306,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.0,
+        20260306,
+        "quiz-demo-rg-ca",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0,
+        20260306,
+        "rg-azvm-compute",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.24158064516129,
+        20260306,
+        "rg-azvm-compute",
+        "Azure Database for PostgreSQL",
+        "USD"
+      ],
+      [
+        0.000171738,
+        20260306,
+        "rg-azvm-compute",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260306,
+        "rg-azvm-compute",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        5.609976e-05,
+        20260306,
+        "rg-azvm-compute",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.648,
+        20260306,
+        "rg-azvm-compute",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260306,
+        "rg-boldorca260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260306,
+        "rg-fastfox260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260306,
+        "rg-kv-ai-4e8c9",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        2.4e-06,
+        20260306,
+        "rg-kv-ai-4e8c9",
+        "Event Grid",
+        "USD"
+      ],
+      [
+        4.259255e-05,
+        20260306,
+        "rg-kv-ai-4e8c9",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.489608,
+        20260306,
+        "rg-kv-ai-4e8c9",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        3.48e-05,
+        20260306,
+        "rg-kv-ai-4e8c9",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260306,
+        "rg-kv-ai-51143",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        7.503405e-05,
+        20260306,
+        "rg-kv-ai-51143",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260306,
+        "rg-kv-ai-57877",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        6.769061e-05,
+        20260306,
+        "rg-kv-ai-57877",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260306,
+        "rg-kv-ai-b2cae",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260306,
+        "rg-kv-ai-b97a3",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260306,
+        "rg-kv-ai-e1ba8",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        6.814808e-05,
+        20260306,
+        "rg-kv-ai-e1ba8",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.00558,
+        20260307,
+        "",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.295890410958904,
+        20260307,
+        "appspacesragapp9b9f8efe",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        1.52674e-05,
+        20260307,
+        "appspacesragapp9b9f8efe",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260307,
+        "cloud-shell-storage-eastus",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0096768,
+        20260307,
+        "cloud-shell-storage-eastus",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260307,
+        "mcapsgovernance",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.600160461999476,
+        20260307,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.12,
+        20260307,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.0,
+        20260307,
+        "quiz-demo-rg-ca",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0,
+        20260307,
+        "rg-azvm-compute",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.13058064516129,
+        20260307,
+        "rg-azvm-compute",
+        "Azure Database for PostgreSQL",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260307,
+        "rg-azvm-compute",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        5.003052e-05,
+        20260307,
+        "rg-azvm-compute",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.648,
+        20260307,
+        "rg-azvm-compute",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260307,
+        "rg-boldorca260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260307,
+        "rg-fastfox260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260307,
+        "rg-kv-ai-4e8c9",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        2.4e-06,
+        20260307,
+        "rg-kv-ai-4e8c9",
+        "Event Grid",
+        "USD"
+      ],
+      [
+        4.260152e-05,
+        20260307,
+        "rg-kv-ai-4e8c9",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.489608,
+        20260307,
+        "rg-kv-ai-4e8c9",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        3.24e-05,
+        20260307,
+        "rg-kv-ai-4e8c9",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260307,
+        "rg-kv-ai-51143",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260307,
+        "rg-kv-ai-57877",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        5.144893e-05,
+        20260307,
+        "rg-kv-ai-57877",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260307,
+        "rg-kv-ai-b2cae",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260307,
+        "rg-kv-ai-b97a3",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        7.091682e-05,
+        20260307,
+        "rg-kv-ai-b97a3",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260307,
+        "rg-kv-ai-e1ba8",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.004176,
+        20260308,
+        "",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.295890410958904,
+        20260308,
+        "appspacesragapp9b9f8efe",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        1.52674e-05,
+        20260308,
+        "appspacesragapp9b9f8efe",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260308,
+        "cloud-shell-storage-eastus",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0096818,
+        20260308,
+        "cloud-shell-storage-eastus",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260308,
+        "mcapsgovernance",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0005415,
+        20260308,
+        "mcapsgovernance",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.600271487664431,
+        20260308,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.12,
+        20260308,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.0,
+        20260308,
+        "quiz-demo-rg-ca",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0,
+        20260308,
+        "rg-azvm-compute",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.13058064516129,
+        20260308,
+        "rg-azvm-compute",
+        "Azure Database for PostgreSQL",
+        "USD"
+      ],
+      [
+        3.828e-06,
+        20260308,
+        "rg-azvm-compute",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260308,
+        "rg-azvm-compute",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        5.003604e-05,
+        20260308,
+        "rg-azvm-compute",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.648,
+        20260308,
+        "rg-azvm-compute",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260308,
+        "rg-boldorca260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260308,
+        "rg-fastfox260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260308,
+        "rg-kv-ai-4e8c9",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.489606,
+        20260308,
+        "rg-kv-ai-4e8c9",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0002243,
+        20260308,
+        "rg-kv-ai-4e8c9",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260308,
+        "rg-kv-ai-51143",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260308,
+        "rg-kv-ai-57877",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        6.936501e-05,
+        20260308,
+        "rg-kv-ai-57877",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260308,
+        "rg-kv-ai-b2cae",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.00011707644,
+        20260308,
+        "rg-kv-ai-b2cae",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260308,
+        "rg-kv-ai-b97a3",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260308,
+        "rg-kv-ai-e1ba8",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.0059,
+        20260309,
+        "",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.295890410958904,
+        20260309,
+        "appspacesragapp9b9f8efe",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260309,
+        "cloud-shell-storage-eastus",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0096768,
+        20260309,
+        "cloud-shell-storage-eastus",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260309,
+        "mcapsgovernance",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.600189976021648,
+        20260309,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.12,
+        20260309,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.0,
+        20260309,
+        "quiz-demo-rg-ca",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0,
+        20260309,
+        "rg-azvm-compute",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.178462365591398,
+        20260309,
+        "rg-azvm-compute",
+        "Azure Database for PostgreSQL",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260309,
+        "rg-azvm-compute",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        5.000568e-05,
+        20260309,
+        "rg-azvm-compute",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.662,
+        20260309,
+        "rg-azvm-compute",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260309,
+        "rg-boldorca260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260309,
+        "rg-fastfox260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260309,
+        "rg-kv-ai-4e8c9",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        2.4e-06,
+        20260309,
+        "rg-kv-ai-4e8c9",
+        "Event Grid",
+        "USD"
+      ],
+      [
+        0.489608,
+        20260309,
+        "rg-kv-ai-4e8c9",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        3.48e-05,
+        20260309,
+        "rg-kv-ai-4e8c9",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260309,
+        "rg-kv-ai-51143",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260309,
+        "rg-kv-ai-57877",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260309,
+        "rg-kv-ai-b2cae",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        7.021118e-05,
+        20260309,
+        "rg-kv-ai-b2cae",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260309,
+        "rg-kv-ai-b97a3",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260309,
+        "rg-kv-ai-e1ba8",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        1.540149e-05,
+        20260309,
+        "rg-kv-ai-e1ba8",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.01596,
+        20260310,
+        "",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.295890410958904,
+        20260310,
+        "appspacesragapp9b9f8efe",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.0001558135,
+        20260310,
+        "appspacesragapp9b9f8efe",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260310,
+        "cloud-shell-storage-eastus",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0096768,
+        20260310,
+        "cloud-shell-storage-eastus",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.000133058242499828,
+        20260310,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.19177528109298,
+        20260310,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.056,
+        20260310,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0532331985,
+        20260310,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.4488004752,
+        20260310,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Virtual Machines",
+        "USD"
+      ],
+      [
+        0.0754375,
+        20260310,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        9.32634277269244e-05,
+        20260310,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.225365472143309,
+        20260310,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.063,
+        20260310,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.06261024,
+        20260310,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.4554940912,
+        20260310,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Virtual Machines",
+        "USD"
+      ],
+      [
+        0.0890333333333334,
+        20260310,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260310,
+        "mcapsgovernance",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.600267009371892,
+        20260310,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.12,
+        20260310,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.0,
+        20260310,
+        "quiz-demo-rg-ca",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0,
+        20260310,
+        "rg-azvm-compute",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.594161290322581,
+        20260310,
+        "rg-azvm-compute",
+        "Azure Database for PostgreSQL",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260310,
+        "rg-azvm-compute",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        5.000844e-05,
+        20260310,
+        "rg-azvm-compute",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.816,
+        20260310,
+        "rg-azvm-compute",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260310,
+        "rg-boldorca260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260310,
+        "rg-fastfox260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.085857121,
+        20260310,
+        "rg-helloworld-australiaeast",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.02387196196,
+        20260310,
+        "rg-helloworld-australiaeast",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.16938,
+        20260310,
+        "rg-helloworld-australiaeast",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1125964704,
+        20260310,
+        "rg-helloworld-canadacentral",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.02073919752,
+        20260310,
+        "rg-helloworld-canadacentral",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.1882,
+        20260310,
+        "rg-helloworld-canadacentral",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260310,
+        "rg-kv-ai-4e8c9",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        2.4e-06,
+        20260310,
+        "rg-kv-ai-4e8c9",
+        "Event Grid",
+        "USD"
+      ],
+      [
+        4.642573e-05,
+        20260310,
+        "rg-kv-ai-4e8c9",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.489608,
+        20260310,
+        "rg-kv-ai-4e8c9",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        3.48e-05,
+        20260310,
+        "rg-kv-ai-4e8c9",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260310,
+        "rg-kv-ai-51143",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260310,
+        "rg-kv-ai-57877",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        4.376164e-05,
+        20260310,
+        "rg-kv-ai-57877",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260310,
+        "rg-kv-ai-b2cae",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260310,
+        "rg-kv-ai-b97a3",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        5.420571e-05,
+        20260310,
+        "rg-kv-ai-b97a3",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260310,
+        "rg-kv-ai-e1ba8",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.03108,
+        20260311,
+        "",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.295890410958904,
+        20260311,
+        "appspacesragapp9b9f8efe",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260311,
+        "cloud-shell-storage-eastus",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0096843,
+        20260311,
+        "cloud-shell-storage-eastus",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.00163394294679165,
+        20260311,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.60692841253709,
+        20260311,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.119,
+        20260311,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1173052105,
+        20260311,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.8729605632,
+        20260311,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Virtual Machines",
+        "USD"
+      ],
+      [
+        0.24,
+        20260311,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.000476604110561311,
+        20260311,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.606998314484954,
+        20260311,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.119,
+        20260311,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.11740608,
+        20260311,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.7694671616,
+        20260311,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Virtual Machines",
+        "USD"
+      ],
+      [
+        0.24,
+        20260311,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.000526697963476181,
+        20260311,
+        "mc_rg-helloworld-eastus2_hellous-aks_eastus2",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.471279457664945,
+        20260311,
+        "mc_rg-helloworld-eastus2_hellous-aks_eastus2",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.091,
+        20260311,
+        "mc_rg-helloworld-eastus2_hellous-aks_eastus2",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0794512552,
+        20260311,
+        "mc_rg-helloworld-eastus2_hellous-aks_eastus2",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.5546676512,
+        20260311,
+        "mc_rg-helloworld-eastus2_hellous-aks_eastus2",
+        "Virtual Machines",
+        "USD"
+      ],
+      [
+        0.151095833333333,
+        20260311,
+        "mc_rg-helloworld-eastus2_hellous-aks_eastus2",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.00144170433282852,
+        20260311,
+        "mc_rg-helloworld-southeastasia_helloas-aks_southeastasia",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.284899145344997,
+        20260311,
+        "mc_rg-helloworld-southeastasia_helloas-aks_southeastasia",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.084,
+        20260311,
+        "mc_rg-helloworld-southeastasia_helloas-aks_southeastasia",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0792505745,
+        20260311,
+        "mc_rg-helloworld-southeastasia_helloas-aks_southeastasia",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.642400176,
+        20260311,
+        "mc_rg-helloworld-southeastasia_helloas-aks_southeastasia",
+        "Virtual Machines",
+        "USD"
+      ],
+      [
+        0.1125875,
+        20260311,
+        "mc_rg-helloworld-southeastasia_helloas-aks_southeastasia",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260311,
+        "mcapsgovernance",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.600251490254886,
+        20260311,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.12,
+        20260311,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.0,
+        20260311,
+        "quiz-demo-rg-ca",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        7e-06,
+        20260311,
+        "quiz-demo-rg-ca",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.0,
+        20260311,
+        "rg-azvm-compute",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.594161290322581,
+        20260311,
+        "rg-azvm-compute",
+        "Azure Database for PostgreSQL",
+        "USD"
+      ],
+      [
+        5.81e-07,
+        20260311,
+        "rg-azvm-compute",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260311,
+        "rg-azvm-compute",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        4.99008e-05,
+        20260311,
+        "rg-azvm-compute",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.816,
+        20260311,
+        "rg-azvm-compute",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260311,
+        "rg-boldorca260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260311,
+        "rg-fastfox260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.61200237762948,
+        20260311,
+        "rg-globalsensorstorm-global",
+        "Azure Cosmos DB",
+        "USD"
+      ],
+      [
+        0.2674013328,
+        20260311,
+        "rg-helloworld-australiaeast",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.07761928204,
+        20260311,
+        "rg-helloworld-australiaeast",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.31994,
+        20260311,
+        "rg-helloworld-australiaeast",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.2920013328,
+        20260311,
+        "rg-helloworld-canadacentral",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.06348368184,
+        20260311,
+        "rg-helloworld-canadacentral",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.31994,
+        20260311,
+        "rg-helloworld-canadacentral",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.215551431,
+        20260311,
+        "rg-helloworld-eastus2",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.05116978176,
+        20260311,
+        "rg-helloworld-eastus2",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.26348,
+        20260311,
+        "rg-helloworld-eastus2",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1892737836,
+        20260311,
+        "rg-helloworld-southeastasia",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.05365874033,
+        20260311,
+        "rg-helloworld-southeastasia",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.24466,
+        20260311,
+        "rg-helloworld-southeastasia",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260311,
+        "rg-kv-ai-4e8c9",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        2.4e-06,
+        20260311,
+        "rg-kv-ai-4e8c9",
+        "Event Grid",
+        "USD"
+      ],
+      [
+        0.489608,
+        20260311,
+        "rg-kv-ai-4e8c9",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        3.24e-05,
+        20260311,
+        "rg-kv-ai-4e8c9",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260311,
+        "rg-kv-ai-51143",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260311,
+        "rg-kv-ai-57877",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260311,
+        "rg-kv-ai-b2cae",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260311,
+        "rg-kv-ai-b97a3",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260311,
+        "rg-kv-ai-e1ba8",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.060408,
+        20260312,
+        "",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.295890410958904,
+        20260312,
+        "appspacesragapp9b9f8efe",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.4494,
+        20260312,
+        "cloud-shell-storage-eastus",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0096818,
+        20260312,
+        "cloud-shell-storage-eastus",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.0,
+        20260312,
+        "flex-2362aed4d354bb234367a0ff12bc781da40767ccba912663df15f41737165735",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.0,
+        20260312,
+        "flex-2e9f745afa3a67f0521e764ea97846ec09f9c21784f5bdf60a18895dc06c0caf",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.0,
+        20260312,
+        "flex-5034ba50ac76a7591436eee0bedef3b9c46b1c632117f3385eff89940bbc9a78",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.0,
+        20260312,
+        "flex-65cd3bb35009cde23f1839aade0b48513f6f5c6f3cc54e57adaef0ff194c9b91",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.0,
+        20260312,
+        "flex-898d65016dba40a7e0a646d32326bea3f8a66ef2e5174d876fb8dd7b65927ece",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.0,
+        20260312,
+        "flex-cae5178576eabed8169a6f150b70f8bd5063a4331f7d8317c0d9b76f446ada49",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.00360279321670532,
+        20260312,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.602413517152891,
+        20260312,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.042,
+        20260312,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0433394155,
+        20260312,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.2701601232,
+        20260312,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Virtual Machines",
+        "USD"
+      ],
+      [
+        0.24,
+        20260312,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        5.23450393229723e-05,
+        20260312,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.602289095637388,
+        20260312,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.042,
+        20260312,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0433224,
+        20260312,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.2366400928,
+        20260312,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Virtual Machines",
+        "USD"
+      ],
+      [
+        0.24,
+        20260312,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.000935864793136716,
+        20260312,
+        "mc_rg-helloworld-eastus2_hellous-aks_eastus2",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.602480405420065,
+        20260312,
+        "mc_rg-helloworld-eastus2_hellous-aks_eastus2",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.042,
+        20260312,
+        "mc_rg-helloworld-eastus2_hellous-aks_eastus2",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0394520219,
+        20260312,
+        "mc_rg-helloworld-eastus2_hellous-aks_eastus2",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.2128534304,
+        20260312,
+        "mc_rg-helloworld-eastus2_hellous-aks_eastus2",
+        "Virtual Machines",
+        "USD"
+      ],
+      [
+        0.24,
+        20260312,
+        "mc_rg-helloworld-eastus2_hellous-aks_eastus2",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.00354450784623623,
+        20260312,
+        "mc_rg-helloworld-southeastasia_helloas-aks_southeastasia",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.602486985032447,
+        20260312,
+        "mc_rg-helloworld-southeastasia_helloas-aks_southeastasia",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.042,
+        20260312,
+        "mc_rg-helloworld-southeastasia_helloas-aks_southeastasia",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0434027695,
+        20260312,
+        "mc_rg-helloworld-southeastasia_helloas-aks_southeastasia",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.2701601232,
+        20260312,
+        "mc_rg-helloworld-southeastasia_helloas-aks_southeastasia",
+        "Virtual Machines",
+        "USD"
+      ],
+      [
+        0.24,
+        20260312,
+        "mc_rg-helloworld-southeastasia_helloas-aks_southeastasia",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.4494,
+        20260312,
+        "mcapsgovernance",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.600037702326663,
+        20260312,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.12,
+        20260312,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.0,
+        20260312,
+        "quiz-demo-rg-ca",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        3.157637586,
+        20260312,
+        "restdir-rg",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.454876344086022,
+        20260312,
+        "restdir-rg",
+        "Azure Database for PostgreSQL",
+        "USD"
+      ],
+      [
+        0.000410352,
+        20260312,
+        "restdir-rg",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.104484528215925,
+        20260312,
+        "restdir-rg",
+        "Container Instances",
+        "USD"
+      ],
+      [
+        1.2494229024,
+        20260312,
+        "restdir-rg",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.513,
+        20260312,
+        "restdir-rg",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0,
+        20260312,
+        "rg-arp-dev-core",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        5e-06,
+        20260312,
+        "rg-arp-dev-core",
+        "Azure Cosmos DB",
+        "USD"
+      ],
+      [
+        2.86e-07,
+        20260312,
+        "rg-arp-dev-core",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.2271346432,
+        20260312,
+        "rg-arp-dev-core",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        7.2e-06,
+        20260312,
+        "rg-arp-dev-core",
+        "Event Grid",
+        "USD"
+      ],
+      [
+        0.00292995252,
+        20260312,
+        "rg-arp-dev-core",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.0333603161852806,
+        20260312,
+        "rg-arp-dev-core",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0,
+        20260312,
+        "rg-arp-dev-core",
+        "SignalR",
+        "USD"
+      ],
+      [
+        0.00015292,
+        20260312,
+        "rg-arp-dev-core",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.0,
+        20260312,
+        "rg-azvm-compute",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.372161290322581,
+        20260312,
+        "rg-azvm-compute",
+        "Azure Database for PostgreSQL",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260312,
+        "rg-azvm-compute",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        4.988424e-05,
+        20260312,
+        "rg-azvm-compute",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.816,
+        20260312,
+        "rg-azvm-compute",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260312,
+        "rg-boldorca260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.073972602739726,
+        20260312,
+        "rg-diskmon-poc-eastus2",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        4.89571746438742e-05,
+        20260312,
+        "rg-diskmon-poc-eastus2",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.01124237424,
+        20260312,
+        "rg-diskmon-poc-eastus2",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.235,
+        20260312,
+        "rg-diskmon-poc-eastus2",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        1.1275153263064,
+        20260312,
+        "rg-diskmon-poc-eastus2",
+        "Storage",
+        "USD"
+      ],
+      [
+        3.550432968,
+        20260312,
+        "rg-diskmon-poc-eastus2",
+        "Virtual Machines",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260312,
+        "rg-fastfox260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        1.63200339938748,
+        20260312,
+        "rg-globalsensorstorm-global",
+        "Azure Cosmos DB",
+        "USD"
+      ],
+      [
+        0.0288,
+        20260312,
+        "rg-globalsensorstorm-global",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260312,
+        "rg-helloworld-australiaeast",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.0437966518,
+        20260312,
+        "rg-helloworld-australiaeast",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.0941,
+        20260312,
+        "rg-helloworld-australiaeast",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260312,
+        "rg-helloworld-canadacentral",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.0361960062,
+        20260312,
+        "rg-helloworld-canadacentral",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.0941,
+        20260312,
+        "rg-helloworld-canadacentral",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260312,
+        "rg-helloworld-eastus2",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.0364480632,
+        20260312,
+        "rg-helloworld-eastus2",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.0941,
+        20260312,
+        "rg-helloworld-eastus2",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260312,
+        "rg-helloworld-southeastasia",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.03947561553,
+        20260312,
+        "rg-helloworld-southeastasia",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.0941,
+        20260312,
+        "rg-helloworld-southeastasia",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260312,
+        "rg-kv-ai-4e8c9",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        2.4e-06,
+        20260312,
+        "rg-kv-ai-4e8c9",
+        "Event Grid",
+        "USD"
+      ],
+      [
+        0.449408,
+        20260312,
+        "rg-kv-ai-4e8c9",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        3.48e-05,
+        20260312,
+        "rg-kv-ai-4e8c9",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260312,
+        "rg-kv-ai-51143",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.0001112878,
+        20260312,
+        "rg-kv-ai-51143",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260312,
+        "rg-kv-ai-57877",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260312,
+        "rg-kv-ai-b2cae",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260312,
+        "rg-kv-ai-b97a3",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260312,
+        "rg-kv-ai-e1ba8",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        3.83318e-05,
+        20260312,
+        "rg-kv-ai-e1ba8",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.020132,
+        20260313,
+        "",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.295890410958904,
+        20260313,
+        "appspacesragapp9b9f8efe",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.0001338876,
+        20260313,
+        "appspacesragapp9b9f8efe",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260313,
+        "cloud-shell-storage-eastus",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0096768,
+        20260313,
+        "cloud-shell-storage-eastus",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.6,
+        20260313,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.24,
+        20260313,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.6,
+        20260313,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.24,
+        20260313,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.6,
+        20260313,
+        "mc_rg-helloworld-eastus2_hellous-aks_eastus2",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.24,
+        20260313,
+        "mc_rg-helloworld-eastus2_hellous-aks_eastus2",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.6,
+        20260313,
+        "mc_rg-helloworld-southeastasia_helloas-aks_southeastasia",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.24,
+        20260313,
+        "mc_rg-helloworld-southeastasia_helloas-aks_southeastasia",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260313,
+        "mcapsgovernance",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.600388257936574,
+        20260313,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.12,
+        20260313,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.0,
+        20260313,
+        "quiz-demo-rg-ca",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        4.029366936,
+        20260313,
+        "restdir-rg",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.57458064516129,
+        20260313,
+        "restdir-rg",
+        "Azure Database for PostgreSQL",
+        "USD"
+      ],
+      [
+        5.6523e-05,
+        20260313,
+        "restdir-rg",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.6896013328,
+        20260313,
+        "restdir-rg",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.648,
+        20260313,
+        "restdir-rg",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260313,
+        "rg-arp-dev-core",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.0,
+        20260313,
+        "rg-arp-dev-core",
+        "SignalR",
+        "USD"
+      ],
+      [
+        0.0,
+        20260313,
+        "rg-azvm-compute",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.446161290322581,
+        20260313,
+        "rg-azvm-compute",
+        "Azure Database for PostgreSQL",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260313,
+        "rg-azvm-compute",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        4.991736e-05,
+        20260313,
+        "rg-azvm-compute",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.816,
+        20260313,
+        "rg-azvm-compute",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260313,
+        "rg-boldorca260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.949315068493151,
+        20260313,
+        "rg-diskmon-poc-eastus2",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        4.81589324772358e-06,
+        20260313,
+        "rg-diskmon-poc-eastus2",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.07313775888,
+        20260313,
+        "rg-diskmon-poc-eastus2",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.81,
+        20260313,
+        "rg-diskmon-poc-eastus2",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        28.193790958,
+        20260313,
+        "rg-diskmon-poc-eastus2",
+        "Storage",
+        "USD"
+      ],
+      [
+        11.234601158,
+        20260313,
+        "rg-diskmon-poc-eastus2",
+        "Virtual Machines",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260313,
+        "rg-fastfox260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        1.63200339938748,
+        20260313,
+        "rg-globalsensorstorm-global",
+        "Azure Cosmos DB",
+        "USD"
+      ],
+      [
+        0.1152,
+        20260313,
+        "rg-globalsensorstorm-global",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260313,
+        "rg-helloworld-australiaeast",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260313,
+        "rg-helloworld-canadacentral",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260313,
+        "rg-helloworld-eastus2",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260313,
+        "rg-helloworld-southeastasia",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260313,
+        "rg-kv-ai-4e8c9",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.489606,
+        20260313,
+        "rg-kv-ai-4e8c9",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        2.4e-06,
+        20260313,
+        "rg-kv-ai-4e8c9",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260313,
+        "rg-kv-ai-51143",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260313,
+        "rg-kv-ai-57877",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260313,
+        "rg-kv-ai-b2cae",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260313,
+        "rg-kv-ai-b97a3",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260313,
+        "rg-kv-ai-e1ba8",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        4.316962e-05,
+        20260313,
+        "rg-kv-ai-e1ba8",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.01212,
+        20260314,
+        "",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.295890410958904,
+        20260314,
+        "appspacesragapp9b9f8efe",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260314,
+        "cloud-shell-storage-eastus",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0096768,
+        20260314,
+        "cloud-shell-storage-eastus",
+        "Storage",
+        "USD"
+      ],
+      [
+        1.616,
+        20260314,
+        "defaultresourcegroup-eus",
+        "Azure Cognitive Search",
+        "USD"
+      ],
+      [
+        0.6,
+        20260314,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.24,
+        20260314,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.6,
+        20260314,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.24,
+        20260314,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.6,
+        20260314,
+        "mc_rg-helloworld-eastus2_hellous-aks_eastus2",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.24,
+        20260314,
+        "mc_rg-helloworld-eastus2_hellous-aks_eastus2",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.6,
+        20260314,
+        "mc_rg-helloworld-southeastasia_helloas-aks_southeastasia",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.24,
+        20260314,
+        "mc_rg-helloworld-southeastasia_helloas-aks_southeastasia",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260314,
+        "mcapsgovernance",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.600162760065868,
+        20260314,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.12,
+        20260314,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.0,
+        20260314,
+        "quiz-demo-rg-ca",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.952613256,
+        20260314,
+        "restdir-rg",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.24158064516129,
+        20260314,
+        "restdir-rg",
+        "Azure Database for PostgreSQL",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260314,
+        "restdir-rg",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.648,
+        20260314,
+        "restdir-rg",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.237909,
+        20260314,
+        "rg-arp-dev-core",
+        "Azure Container Apps",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260314,
+        "rg-arp-dev-core",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.0,
+        20260314,
+        "rg-arp-dev-core",
+        "SignalR",
+        "USD"
+      ],
+      [
+        0.0,
+        20260314,
+        "rg-azvm-compute",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.372161290322581,
+        20260314,
+        "rg-azvm-compute",
+        "Azure Database for PostgreSQL",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260314,
+        "rg-azvm-compute",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        5.51862e-05,
+        20260314,
+        "rg-azvm-compute",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.816,
+        20260314,
+        "rg-azvm-compute",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260314,
+        "rg-boldorca260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.949315068493151,
+        20260314,
+        "rg-diskmon-poc-eastus2",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        1.08198924731183,
+        20260314,
+        "rg-diskmon-poc-eastus2",
+        "Azure Front Door Service",
+        "USD"
+      ],
+      [
+        0.01189662672,
+        20260314,
+        "rg-diskmon-poc-eastus2",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        26.851837632,
+        20260314,
+        "rg-diskmon-poc-eastus2",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260314,
+        "rg-fastfox260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        1.63200339938748,
+        20260314,
+        "rg-globalsensorstorm-global",
+        "Azure Cosmos DB",
+        "USD"
+      ],
+      [
+        0.1152,
+        20260314,
+        "rg-globalsensorstorm-global",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260314,
+        "rg-helloworld-australiaeast",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260314,
+        "rg-helloworld-canadacentral",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260314,
+        "rg-helloworld-eastus2",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260314,
+        "rg-helloworld-southeastasia",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260314,
+        "rg-kv-ai-4e8c9",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        2.4e-06,
+        20260314,
+        "rg-kv-ai-4e8c9",
+        "Event Grid",
+        "USD"
+      ],
+      [
+        0.489608,
+        20260314,
+        "rg-kv-ai-4e8c9",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        3.24e-05,
+        20260314,
+        "rg-kv-ai-4e8c9",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260314,
+        "rg-kv-ai-51143",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260314,
+        "rg-kv-ai-57877",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260314,
+        "rg-kv-ai-b2cae",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260314,
+        "rg-kv-ai-b97a3",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260314,
+        "rg-kv-ai-e1ba8",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.028552,
+        20260315,
+        "",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.295890410958904,
+        20260315,
+        "appspacesragapp9b9f8efe",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260315,
+        "cloud-shell-storage-eastus",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0096818,
+        20260315,
+        "cloud-shell-storage-eastus",
+        "Storage",
+        "USD"
+      ],
+      [
+        4.848,
+        20260315,
+        "defaultresourcegroup-eus",
+        "Azure Cognitive Search",
+        "USD"
+      ],
+      [
+        0.6,
+        20260315,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.24,
+        20260315,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.6,
+        20260315,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.24,
+        20260315,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.6,
+        20260315,
+        "mc_rg-helloworld-eastus2_hellous-aks_eastus2",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.24,
+        20260315,
+        "mc_rg-helloworld-eastus2_hellous-aks_eastus2",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.6,
+        20260315,
+        "mc_rg-helloworld-southeastasia_helloas-aks_southeastasia",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.24,
+        20260315,
+        "mc_rg-helloworld-southeastasia_helloas-aks_southeastasia",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.4896,
+        20260315,
+        "mcapsgovernance",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0005415,
+        20260315,
+        "mcapsgovernance",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.600232328241691,
+        20260315,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.12,
+        20260315,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.0,
+        20260315,
+        "quiz-demo-rg-ca",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        1.637340432,
+        20260315,
+        "restdir-rg",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.42658064516129,
+        20260315,
+        "restdir-rg",
+        "Azure Database for PostgreSQL",
+        "USD"
+      ],
+      [
+        0.000153799,
+        20260315,
+        "restdir-rg",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.129844061758046,
+        20260315,
+        "restdir-rg",
+        "Container Instances",
+        "USD"
+      ],
+      [
+        0.5080013328,
+        20260315,
+        "restdir-rg",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.648,
+        20260315,
+        "restdir-rg",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.697854,
+        20260315,
+        "rg-arp-dev-core",
+        "Azure Container Apps",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260315,
+        "rg-arp-dev-core",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.0,
+        20260315,
+        "rg-arp-dev-core",
+        "SignalR",
+        "USD"
+      ],
+      [
+        0.0,
+        20260315,
+        "rg-azvm-compute",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.261161290322581,
+        20260315,
+        "rg-azvm-compute",
+        "Azure Database for PostgreSQL",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260315,
+        "rg-azvm-compute",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        4.993392e-05,
+        20260315,
+        "rg-azvm-compute",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.816,
+        20260315,
+        "rg-azvm-compute",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260315,
+        "rg-boldorca260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.924657534246575,
+        20260315,
+        "rg-diskmon-poc-eastus2",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        1.12903225806452,
+        20260315,
+        "rg-diskmon-poc-eastus2",
+        "Azure Front Door Service",
+        "USD"
+      ],
+      [
+        0.01192316688,
+        20260315,
+        "rg-diskmon-poc-eastus2",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        26.851837632,
+        20260315,
+        "rg-diskmon-poc-eastus2",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260315,
+        "rg-fastfox260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        1.63200339938748,
+        20260315,
+        "rg-globalsensorstorm-global",
+        "Azure Cosmos DB",
+        "USD"
+      ],
+      [
+        0.1152,
+        20260315,
+        "rg-globalsensorstorm-global",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260315,
+        "rg-helloworld-australiaeast",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260315,
+        "rg-helloworld-canadacentral",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260315,
+        "rg-helloworld-eastus2",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260315,
+        "rg-helloworld-southeastasia",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.239830704,
+        20260315,
+        "rg-irishspicebag-prod",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.512929032258064,
+        20260315,
+        "rg-irishspicebag-prod",
+        "Azure Database for PostgreSQL",
+        "USD"
+      ],
+      [
+        4.5069e-05,
+        20260315,
+        "rg-irishspicebag-prod",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        7.2e-05,
+        20260315,
+        "rg-irishspicebag-prod",
+        "Key Vault",
+        "USD"
+      ],
+      [
+        0.162096,
+        20260315,
+        "rg-irishspicebag-prod",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.3465,
+        20260315,
+        "rg-irishspicebag-prod",
+        "Redis Cache",
+        "USD"
+      ],
+      [
+        2.676e-05,
+        20260315,
+        "rg-irishspicebag-prod",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260315,
+        "rg-kv-ai-4e8c9",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        2.4e-06,
+        20260315,
+        "rg-kv-ai-4e8c9",
+        "Event Grid",
+        "USD"
+      ],
+      [
+        0.489608,
+        20260315,
+        "rg-kv-ai-4e8c9",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0003043,
+        20260315,
+        "rg-kv-ai-4e8c9",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260315,
+        "rg-kv-ai-51143",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260315,
+        "rg-kv-ai-57877",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260315,
+        "rg-kv-ai-b2cae",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260315,
+        "rg-kv-ai-b97a3",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1666013328,
+        20260315,
+        "rg-kv-ai-e1ba8",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.10688724,
+        20260315,
+        "rg-oakvilleschools-prod",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.359112903225806,
+        20260315,
+        "rg-oakvilleschools-prod",
+        "Azure Database for PostgreSQL",
+        "USD"
+      ],
+      [
+        7.8664885e-05,
+        20260315,
+        "rg-oakvilleschools-prod",
+        "Azure Front Door Service",
+        "USD"
+      ],
+      [
+        3.4113e-05,
+        20260315,
+        "rg-oakvilleschools-prod",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.3160552202,
+        20260315,
+        "rg-oakvilleschools-prod",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.00010691136,
+        20260315,
+        "rg-oakvilleschools-prod",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.405,
+        20260315,
+        "rg-oakvilleschools-prod",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.332566666666667,
+        20260315,
+        "rg-oakvilleschools-prod",
+        "Redis Cache",
+        "USD"
+      ],
+      [
+        4.546e-05,
+        20260315,
+        "rg-oakvilleschools-prod",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.016392,
+        20260316,
+        "",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.197260273972603,
+        20260316,
+        "appspacesragapp9b9f8efe",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.3538,
+        20260316,
+        "cloud-shell-storage-eastus",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.0068544,
+        20260316,
+        "cloud-shell-storage-eastus",
+        "Storage",
+        "USD"
+      ],
+      [
+        3.434,
+        20260316,
+        "defaultresourcegroup-eus",
+        "Azure Cognitive Search",
+        "USD"
+      ],
+      [
+        0.425,
+        20260316,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.17,
+        20260316,
+        "mc_rg-helloworld-australiaeast_helloau-aks_australiaeast",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.425,
+        20260316,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.18,
+        20260316,
+        "mc_rg-helloworld-canadacentral_helloaks-aks_canadacentral",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.425,
+        20260316,
+        "mc_rg-helloworld-eastus2_hellous-aks_eastus2",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.18,
+        20260316,
+        "mc_rg-helloworld-eastus2_hellous-aks_eastus2",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.425,
+        20260316,
+        "mc_rg-helloworld-southeastasia_helloas-aks_southeastasia",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.18,
+        20260316,
+        "mc_rg-helloworld-southeastasia_helloas-aks_southeastasia",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.3538,
+        20260316,
+        "mcapsgovernance",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.425113967475481,
+        20260316,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Load Balancer",
+        "USD"
+      ],
+      [
+        0.09,
+        20260316,
+        "me_container-app-environment-sh4tpwkxz5f5m_appspacesragapp9b9f8efe_westus2",
+        "Virtual Network",
+        "USD"
+      ],
+      [
+        0.959905968,
+        20260316,
+        "restdir-rg",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.29055376344086,
+        20260316,
+        "restdir-rg",
+        "Azure Database for PostgreSQL",
+        "USD"
+      ],
+      [
+        1.3861e-05,
+        20260316,
+        "restdir-rg",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.1732092774,
+        20260316,
+        "restdir-rg",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.486,
+        20260316,
+        "restdir-rg",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.465321,
+        20260316,
+        "rg-arp-dev-core",
+        "Azure Container Apps",
+        "USD"
+      ],
+      [
+        0.1180092774,
+        20260316,
+        "rg-arp-dev-core",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.0,
+        20260316,
+        "rg-azvm-compute",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.17410752688172,
+        20260316,
+        "rg-azvm-compute",
+        "Azure Database for PostgreSQL",
+        "USD"
+      ],
+      [
+        0.1180092774,
+        20260316,
+        "rg-azvm-compute",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        4.990908e-05,
+        20260316,
+        "rg-azvm-compute",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        0.592,
+        20260316,
+        "rg-azvm-compute",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1180092774,
+        20260316,
+        "rg-boldorca260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.641095890410959,
+        20260316,
+        "rg-diskmon-poc-eastus2",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.846774193548387,
+        20260316,
+        "rg-diskmon-poc-eastus2",
+        "Azure Front Door Service",
+        "USD"
+      ],
+      [
+        0.00788242752,
+        20260316,
+        "rg-diskmon-poc-eastus2",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        20.032906512,
+        20260316,
+        "rg-diskmon-poc-eastus2",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.1180092774,
+        20260316,
+        "rg-fastfox260227",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        1.15600240789947,
+        20260316,
+        "rg-globalsensorstorm-global",
+        "Azure Cosmos DB",
+        "USD"
+      ],
+      [
+        0.0864,
+        20260316,
+        "rg-globalsensorstorm-global",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.1180092774,
+        20260316,
+        "rg-helloworld-australiaeast",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1180092774,
+        20260316,
+        "rg-helloworld-canadacentral",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1180092774,
+        20260316,
+        "rg-helloworld-eastus2",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1180092774,
+        20260316,
+        "rg-helloworld-southeastasia",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.390955248,
+        20260316,
+        "rg-irishspicebag-prod",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.890210752688172,
+        20260316,
+        "rg-irishspicebag-prod",
+        "Azure Database for PostgreSQL",
+        "USD"
+      ],
+      [
+        0.000220614,
+        20260316,
+        "rg-irishspicebag-prod",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        4.2e-05,
+        20260316,
+        "rg-irishspicebag-prod",
+        "Key Vault",
+        "USD"
+      ],
+      [
+        0.771636,
+        20260316,
+        "rg-irishspicebag-prod",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.935,
+        20260316,
+        "rg-irishspicebag-prod",
+        "Redis Cache",
+        "USD"
+      ],
+      [
+        1.856e-05,
+        20260316,
+        "rg-irishspicebag-prod",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.1180092774,
+        20260316,
+        "rg-kv-ai-4e8c9",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        2.4e-06,
+        20260316,
+        "rg-kv-ai-4e8c9",
+        "Event Grid",
+        "USD"
+      ],
+      [
+        0.353808,
+        20260316,
+        "rg-kv-ai-4e8c9",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        3.24e-05,
+        20260316,
+        "rg-kv-ai-4e8c9",
+        "Storage",
+        "USD"
+      ],
+      [
+        0.1180092774,
+        20260316,
+        "rg-kv-ai-51143",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1180092774,
+        20260316,
+        "rg-kv-ai-57877",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1180092774,
+        20260316,
+        "rg-kv-ai-b2cae",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1180092774,
+        20260316,
+        "rg-kv-ai-b97a3",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.1180092774,
+        20260316,
+        "rg-kv-ai-e1ba8",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.114327108,
+        20260316,
+        "rg-oakvilleschools-prod",
+        "Azure App Service",
+        "USD"
+      ],
+      [
+        0.58110752688172,
+        20260316,
+        "rg-oakvilleschools-prod",
+        "Azure Database for PostgreSQL",
+        "USD"
+      ],
+      [
+        0.799926545573199,
+        20260316,
+        "rg-oakvilleschools-prod",
+        "Azure Front Door Service",
+        "USD"
+      ],
+      [
+        0.000112299,
+        20260316,
+        "rg-oakvilleschools-prod",
+        "Bandwidth",
+        "USD"
+      ],
+      [
+        0.3722185548,
+        20260316,
+        "rg-oakvilleschools-prod",
+        "Container Registry",
+        "USD"
+      ],
+      [
+        0.08512028232,
+        20260316,
+        "rg-oakvilleschools-prod",
+        "Log Analytics",
+        "USD"
+      ],
+      [
+        1.5232,
+        20260316,
+        "rg-oakvilleschools-prod",
+        "Microsoft Defender for Cloud",
+        "USD"
+      ],
+      [
+        0.748,
+        20260316,
+        "rg-oakvilleschools-prod",
+        "Redis Cache",
+        "USD"
+      ],
+      [
+        1.76e-06,
+        20260316,
+        "rg-oakvilleschools-prod",
+        "Storage",
+        "USD"
+      ]
+    ]
+  },
+  "sku": null,
+  "type": "Microsoft.CostManagement/query"
+}

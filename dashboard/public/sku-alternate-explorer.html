@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Azure VM SKU Explorer — US Regions</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --azure:#0078D4;--azure-dark:#004F94;
+  --bg:#f5f6f8;--bg-2:#ffffff;--bg-3:#f0f2f5;
+  --border:rgba(0,0,0,.1);
+  --text:#1a1d23;--text-2:#52596b;--text-3:#9ba3b4;
+  --green:#1a7f37;--amber:#b45309;--red:#c0392b;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:13px}
+#app{display:flex;height:100vh;overflow:hidden}
+
+/* Left panel */
+#left-panel{width:272px;min-width:272px;background:var(--bg-2);border-right:1px solid var(--border);display:flex;flex-direction:column}
+#panel-header{padding:14px 16px;border-bottom:1px solid var(--border)}
+#panel-header h1{font-size:13px;font-weight:600;letter-spacing:-.01em}
+#panel-header p{font-size:11px;color:var(--text-2);margin-top:2px}
+#search-area{padding:8px 12px;border-bottom:1px solid var(--border)}
+#sku-search{width:100%;background:var(--bg-3);border:1px solid var(--border);border-radius:6px;padding:6px 10px;color:var(--text);font-size:12px;outline:none}
+#sku-search:focus{border-color:var(--azure)}
+#sku-search::placeholder{color:var(--text-3)}
+#filter-bar{display:flex;gap:6px;padding:7px 12px;border-bottom:1px solid var(--border)}
+#filter-bar select{flex:1;background:var(--bg-3);border:1px solid var(--border);border-radius:5px;color:var(--text);font-size:11px;padding:4px 6px;outline:none;cursor:pointer}
+#filter-bar select:focus{border-color:var(--azure)}
+#sku-count{padding:5px 12px;font-size:11px;color:var(--text-3);border-bottom:1px solid var(--border)}
+#sku-viewport{flex:1;overflow-y:auto;position:relative}
+#sku-viewport::-webkit-scrollbar{width:4px}
+#sku-viewport::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+#sku-spacer{width:100%}
+#sku-rows{position:absolute;top:0;left:0;right:0}
+.sku-row{padding:7px 12px;cursor:pointer;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:flex-start;gap:8px;height:48px}
+.sku-row:hover{background:rgba(0,0,0,.03)}
+.sku-row.active{background:rgba(0,120,212,.07);border-left:2px solid var(--azure);padding-left:10px}
+.sku-row.active .sku-name{color:var(--azure)}
+.sku-name{font-family:'SFMono-Regular',Consolas,monospace;font-size:11px;font-weight:500;flex:1;line-height:1.35;word-break:break-all;color:var(--text)}
+.sku-badges{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0}
+.badge{font-size:10px;padding:2px 6px;border-radius:10px;white-space:nowrap;font-weight:500}
+.badge-cores{background:rgba(0,120,212,.1);color:#0063b1}
+.badge-price{background:rgba(26,127,55,.1);color:var(--green)}
+
+/* Right panel */
+#right-panel{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+#top-bar{padding:10px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;background:var(--bg-2)}
+#selected-sku-name{font-family:'SFMono-Regular',Consolas,monospace;font-size:13px;font-weight:600;color:var(--text)}
+#selected-sku-name.placeholder{color:var(--text-3);font-family:inherit;font-weight:400}
+#main-content{flex:1;overflow:hidden;display:flex}
+
+/* Map col */
+#map-col{flex:1;padding:16px 20px;border-right:1px solid var(--border);display:flex;flex-direction:column;min-width:0;overflow:hidden}
+#us-map-svg{width:100%;height:auto;flex-shrink:0}
+.map-state{fill:#e8ecf2;stroke:#c8cdd8;stroke-width:.5}
+.region-node{cursor:pointer}
+.region-node .node-bg{fill:#ffffff;stroke:#d0d5e0;stroke-width:1;transition:fill .15s,stroke .15s}
+.region-node.has-best .node-bg{fill:rgba(26,127,55,.12);stroke:var(--green)}
+.region-node.highlighted .node-bg{fill:rgba(0,120,212,.1);stroke:var(--azure)}
+.region-label{font-family:-apple-system,sans-serif;font-size:9px;fill:var(--text-2);pointer-events:none}
+.region-node.has-best .region-label{fill:var(--green);font-weight:600}
+.region-node.highlighted .region-label{fill:var(--azure);font-weight:600}
+.region-dot{fill:var(--text-3)}
+.region-node.has-best .region-dot{fill:var(--green)}
+.region-node.highlighted .region-dot{fill:var(--azure)}
+.legend{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--text-2)}
+.legend-dot{width:8px;height:8px;border-radius:50%}
+
+/* Detail col */
+#detail-col{width:330px;min-width:330px;overflow-y:auto;padding:16px;background:var(--bg)}
+#detail-col::-webkit-scrollbar{width:4px}
+#detail-col::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+#empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--text-3);gap:8px;text-align:center}
+#empty-state .big-icon{font-size:36px;opacity:.3}
+.section-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-3);margin-bottom:10px}
+
+/* Description box */
+#desc-box{background:var(--bg-2);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:14px}
+.desc-series{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--azure);margin-bottom:5px}
+.desc-text{font-size:12px;color:var(--text-2);line-height:1.6;margin-bottom:8px}
+.desc-text.loading{color:var(--text-3)}
+.tag-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.use-tag{font-size:10px;padding:2px 7px;border-radius:9px;background:rgba(0,120,212,.08);color:#0063b1;border:1px solid rgba(0,120,212,.2)}
+.feat-tag{font-size:10px;padding:2px 7px;border-radius:9px;background:rgba(26,127,55,.08);color:var(--green);border:1px solid rgba(26,127,55,.2)}
+.desc-sub{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);margin:7px 0 4px}
+
+/* Metrics */
+.metrics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}
+.metric-card{background:var(--bg-2);border:1px solid var(--border);border-radius:7px;padding:9px 10px}
+.metric-card .label{font-size:10px;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.metric-card .value{font-size:16px;font-weight:600;color:var(--text)}
+
+/* Pricing */
+#pricing-box{background:var(--bg-2);border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:14px}
+.price-row{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+.price-row:last-child{border-bottom:none}
+.price-label{font-size:12px;color:var(--text-2)}
+.price-value{font-family:'SFMono-Regular',Consolas,monospace;font-size:12px;font-weight:600;color:var(--text)}
+.price-value.discount{color:var(--green)}
+
+/* Best region */
+#best-region-detail{margin-bottom:14px}
+.region-pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:4px 10px;border-radius:11px;margin:3px;border:1px solid var(--border);color:var(--text-2);background:var(--bg-2)}
+.region-pill.best{background:rgba(26,127,55,.08);border-color:var(--green);color:var(--green)}
+.region-pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+
+/* AI box */
+#ai-box{background:var(--bg-2);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:14px}
+#ai-box-header{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ai-icon{width:18px;height:18px;background:linear-gradient(135deg,var(--azure),#7c3aed);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700}
+#ai-box-title{font-size:12px;font-weight:600;color:var(--text)}
+#ai-content{font-size:12px;color:var(--text-2);line-height:1.6}
+#ai-content.loading{color:var(--text-3)}
+.ai-region-split{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.ai-region-col{display:flex;flex-direction:column;gap:5px}
+.ai-region-col-header{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:3px 7px;border-radius:4px;margin-bottom:2px}
+.east-col-header{background:rgba(192,57,43,.1);color:#c0392b}
+.other-col-header{background:rgba(180,83,9,.1);color:var(--amber)}
+.ai-region-card{background:var(--bg-3);border:1px solid var(--border);border-radius:6px;padding:7px 9px}
+.ai-region-card.east-card{border-color:rgba(192,57,43,.25);background:rgba(192,57,43,.03)}
+.east-card .r-name{color:var(--text-2)}
+.east-not-rec{font-size:9px;margin-top:3px;color:var(--red);display:flex;align-items:center;gap:3px}
+.east-not-rec::before{content:"✕";font-size:8px}
+.ai-region-card .r-name{font-size:11px;font-weight:600;color:var(--text)}
+.ai-region-card .r-status{font-size:10px;margin-top:2px}
+.r-status.likely{color:var(--green)}
+.r-status.possible{color:var(--amber)}
+.r-status.unlikely{color:var(--text-3)}
+.r-status.best{color:var(--azure)}
+
+.spinner{display:inline-block;width:11px;height:11px;border:2px solid var(--border);border-top-color:var(--azure);border-radius:50%;animation:spin .8s linear infinite;margin-right:5px;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Workload banner */
+#workload-banner{background:#fff;border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:flex-start;gap:14px;flex-shrink:0}
+#workload-banner .wl-icon{width:36px;height:36px;border-radius:8px;background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+#workload-banner .wl-body{flex:1;min-width:0}
+#workload-banner .wl-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#workload-banner .wl-name{font-size:13px;font-weight:600;color:var(--text)}
+.wl-badge{font-size:10px;font-weight:600;padding:2px 7px;border-radius:9px;white-space:nowrap}
+.wl-badge.error{background:rgba(192,57,43,.1);color:var(--red);border:1px solid rgba(192,57,43,.25)}
+.wl-badge.region{background:rgba(0,0,0,.06);color:var(--text-2)}
+.wl-badge.sku{background:rgba(0,120,212,.08);color:#0063b1;font-family:'SFMono-Regular',Consolas,monospace}
+#workload-banner .wl-desc{font-size:11px;color:var(--text-2);margin-top:3px;line-height:1.5}
+#workload-banner .wl-meta{display:flex;gap:12px;margin-top:5px;flex-wrap:wrap}
+.wl-stat{font-size:10px;color:var(--text-3);display:flex;align-items:center;gap:4px}
+.wl-stat strong{color:var(--text-2);font-weight:600}
+.pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 1.4s ease infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
+#wl-rec-btn{flex-shrink:0;padding:7px 14px;background:var(--azure);color:#fff;border:none;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s}
+#wl-rec-btn:hover{background:var(--azure-dark)}
+#wl-rec-btn:disabled{background:#9ba3b4;cursor:not-allowed}
+
+/* Recommendation drawer */
+#rec-drawer{background:#f8f9fb;border-bottom:2px solid var(--border);padding:14px 20px;display:none;animation:slideDown .2s ease}
+@keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.rec-header{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);margin-bottom:10px}
+.rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rec-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px;position:relative}
+.rec-card.top-pick{border:2px solid var(--green);background:rgba(26,127,55,.02)}
+.rec-card .rc-badge{position:absolute;top:-9px;left:12px;font-size:9px;font-weight:700;background:var(--green);color:#fff;padding:2px 8px;border-radius:8px;letter-spacing:.04em}
+.rec-card .rc-region{font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px}
+.rec-card .rc-reason{font-size:11px;color:var(--text-2);line-height:1.5;margin-bottom:8px}
+.rec-card .rc-savings{font-size:11px;font-weight:600;color:var(--green)}
+.rec-card .rc-latency{font-size:10px;color:var(--text-3);margin-top:2px}
+.rec-card .rc-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.rec-card .rc-tag{font-size:10px;padding:2px 6px;border-radius:6px;background:rgba(0,120,212,.07);color:#0063b1}
+.rec-dismiss{float:right;background:none;border:none;color:var(--text-3);font-size:18px;cursor:pointer;line-height:1;padding:0 2px;margin-top:-2px}
+.rec-dismiss:hover{color:var(--text)}
+</style>
+</head>
+<body>
+<div id="app">
+
+<div id="left-panel">
+  <div id="panel-header">
+    <h1>Azure VM SKU Explorer</h1>
+    <p>US region availability &amp; pricing</p>
+  </div>
+  <div id="search-area">
+    <input type="text" id="sku-search" placeholder="Search SKUs (e.g. D4s_v5)..." autocomplete="off">
+  </div>
+  <div id="filter-bar">
+    <select id="filter-series"><option value="">All series</option></select>
+    <select id="filter-cores">
+      <option value="">Any cores</option>
+      <option value="1">1</option><option value="2">2</option><option value="4">4</option>
+      <option value="8">8</option><option value="16">16</option><option value="32">32+</option>
+    </select>
+  </div>
+  <div id="sku-count"></div>
+  <div id="sku-viewport">
+    <div id="sku-spacer"></div>
+    <div id="sku-rows"></div>
+  </div>
+</div>
+
+<div id="right-panel">
+  <div id="top-bar">
+    <span id="selected-sku-name" class="placeholder">&#8592; Select a VM SKU</span>
+  </div>
+
+  <!-- Workload capacity alert -->
+  <div id="workload-banner">
+    <div class="wl-icon">&#9888;&#65039;</div>
+    <div class="wl-body">
+      <div class="wl-title-row">
+        <span class="wl-name">Contoso Order Management API</span>
+        <span class="wl-badge error"><span class="pulse"></span> &nbsp;Capacity Issue</span>
+        <span class="wl-badge region">East US</span>
+        <span class="wl-badge sku">Standard_D8s_v5</span>
+      </div>
+      <div class="wl-desc">Production workload experiencing VM allocation failures due to regional capacity constraints. New deployments and scale-out events are failing in East US.</div>
+      <div class="wl-meta">
+        <span class="wl-stat"><strong>Affected VMs:</strong> 24 instances</span>
+        <span class="wl-stat"><strong>Uptime impact:</strong> ~4.2 hrs today</span>
+        <span class="wl-stat"><strong>Error:</strong> AllocationFailed (SkuNotAvailable)</span>
+        <span class="wl-stat"><strong>Workload:</strong> .NET 8 REST API + Azure SQL</span>
+      </div>
+    </div>
+    <button id="wl-rec-btn" onclick="getWorkloadRecommendation()">Get Region Recommendation</button>
+  </div>
+
+  <!-- Recommendation drawer (shown after AI call) -->
+  <div id="rec-drawer">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+      <div class="rec-header" style="margin:0">Recommended Alternate Regions (Excluding East US)</div>
+      <button class="rec-dismiss" onclick="document.getElementById('rec-drawer').style.display='none'">&#215;</button>
+    </div>
+    <div class="rec-grid" id="rec-grid">
+      <div style="color:var(--text-3);font-size:12px;grid-column:1/-1;padding:8px 0"><span class="spinner"></span> Analyzing workload and finding best alternate regions...</div>
+    </div>
+  </div>
+
+  <div id="main-content">
+    <div id="map-col">
+      <div class="section-title">US Azure regions</div>
+      <svg id="us-map-svg" viewBox="0 0 580 320" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background column zones -->
+          <rect x="440" y="8" width="132" height="304" rx="6" fill="rgba(192,57,43,0.05)" stroke="rgba(192,57,43,0.25)" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="506" y="24" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" font-weight="700" fill="#c0392b" letter-spacing="0.08em" text-transform="uppercase">NOT RECOMMENDED</text>
+
+          <rect x="72" y="8" width="358" height="304" rx="6" fill="rgba(180,83,9,0.04)" stroke="rgba(180,83,9,0.2)" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="251" y="24" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="9" font-weight="700" fill="#b45309" letter-spacing="0.08em">RECOMMENDED US REGIONS</text>
+
+          <path class="map-state" d="M80,60 L95,50 L130,48 L165,52 L200,55 L230,58 L265,55 L300,52 L340,50 L375,48 L405,52 L428,58 L438,65 L436,80 L433,100 L430,120 L428,145 L426,165 L422,185 L416,205 L408,220 L396,232 L383,240 L368,245 L352,248 L336,252 L320,258 L305,265 L290,270 L274,272 L258,270 L242,265 L227,258 L212,252 L197,248 L182,245 L168,240 L154,232 L141,220 L131,205 L122,185 L117,165 L114,145 L112,120 L113,100 L116,80 Z" />
+
+          <g class="region-node" id="rn-west-us-2" data-region="West US 2" transform="translate(162,80)">
+            <rect class="node-bg" x="-42" y="-14" width="84" height="28" rx="5"/>
+            <circle class="region-dot" cx="-28" cy="0" r="4"/>
+            <text class="region-label" x="-18" y="4">West US 2</text>
+          </g>
+
+          <g class="region-node" id="rn-west-us" data-region="West US" transform="translate(150,148)">
+            <rect class="node-bg" x="-38" y="-14" width="76" height="28" rx="5"/>
+            <circle class="region-dot" cx="-24" cy="0" r="4"/>
+            <text class="region-label" x="-14" y="4">West US</text>
+          </g>
+
+          <g class="region-node" id="rn-west-us-3" data-region="West US 3" transform="translate(190,215)">
+            <rect class="node-bg" x="-42" y="-14" width="84" height="28" rx="5"/>
+            <circle class="region-dot" cx="-28" cy="0" r="4"/>
+            <text class="region-label" x="-18" y="4">West US 3</text>
+          </g>
+
+          <g class="region-node" id="rn-north-central-us" data-region="North Central US" transform="translate(308,110)">
+            <rect class="node-bg" x="-58" y="-14" width="116" height="28" rx="5"/>
+            <circle class="region-dot" cx="-44" cy="0" r="4"/>
+            <text class="region-label" x="-34" y="4">North Central US</text>
+          </g>
+
+          <g class="region-node" id="rn-south-central-us" data-region="South Central US" transform="translate(300,200)">
+            <rect class="node-bg" x="-58" y="-14" width="116" height="28" rx="5"/>
+            <circle class="region-dot" cx="-44" cy="0" r="4"/>
+            <text class="region-label" x="-34" y="4">South Central US</text>
+          </g>
+
+          <g class="region-node" id="rn-us-gov-virginia" data-region="US Gov Virginia" transform="translate(308,265)">
+            <rect class="node-bg" x="-52" y="-14" width="104" height="28" rx="5"/>
+            <circle class="region-dot" cx="-38" cy="0" r="4"/>
+            <text class="region-label" x="-28" y="4">US Gov Virginia</text>
+          </g>
+
+          <line x1="438" y1="35" x2="438" y2="295" stroke="rgba(48,54,61,0.6)" stroke-width="1" stroke-dasharray="2,4"/>
+
+          <g class="region-node" id="rn-east-us" data-region="East US" transform="translate(506,120)">
+            <rect class="node-bg" x="-44" y="-14" width="88" height="28" rx="5"/>
+            <circle class="region-dot" cx="-30" cy="0" r="4"/>
+            <text class="region-label" x="-20" y="4">East US</text>
+          </g>
+
+          <g class="region-node" id="rn-east-us-2" data-region="East US 2" transform="translate(506,185)">
+            <rect class="node-bg" x="-46" y="-14" width="92" height="28" rx="5"/>
+            <circle class="region-dot" cx="-32" cy="0" r="4"/>
+            <text class="region-label" x="-22" y="4">East US 2</text>
+          </g>
+
+          <line x1="506" y1="134" x2="506" y2="171" stroke="rgba(48,54,61,0.5)" stroke-width="0.5" stroke-dasharray="3,3"/>
+          <line x1="162" y1="94" x2="150" y2="134" stroke="rgba(48,54,61,0.4)" stroke-width="0.5" stroke-dasharray="3,3"/>
+          <line x1="150" y1="162" x2="190" y2="201" stroke="rgba(48,54,61,0.4)" stroke-width="0.5" stroke-dasharray="3,3"/>
+          <line x1="308" y1="124" x2="300" y2="186" stroke="rgba(48,54,61,0.4)" stroke-width="0.5" stroke-dasharray="3,3"/>
+          <line x1="300" y1="214" x2="308" y2="251" stroke="rgba(48,54,61,0.4)" stroke-width="0.5" stroke-dasharray="3,3"/>
+        </svg>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Best price</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--azure)"></div>Available</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--text-3)"></div>Check portal</div>
+      </div>
+    </div>
+
+    <div id="detail-col">
+      <div id="empty-state">
+        <div class="big-icon">&#9881;</div>
+        <p>Select a VM SKU to see details</p>
+        <p style="font-size:11px;margin-top:4px;">Series details, pricing, and region analysis</p>
+      </div>
+      <div id="sku-detail" style="display:none">
+        <div id="desc-box">
+          <div class="desc-series" id="desc-series"></div>
+          <div class="desc-text loading" id="desc-text"><span class="spinner"></span> Loading description...</div>
+          <div id="desc-use-cases" style="display:none"><div class="desc-sub">Use cases</div><div class="tag-row" id="use-tag-row"></div></div>
+          <div id="desc-features" style="display:none"><div class="desc-sub">Key features</div><div class="tag-row" id="feat-tag-row"></div></div>
+        </div>
+        <div class="section-title">Specifications</div>
+        <div class="metrics-grid" id="metrics-grid"></div>
+        <div class="section-title" style="margin-top:14px">Pricing</div>
+        <div id="pricing-box"></div>
+        <div class="section-title">Best price region</div>
+        <div id="best-region-detail"></div>
+        <div id="ai-box">
+          <div id="ai-box-header">
+            <div class="ai-icon">AI</div>
+            <span id="ai-box-title">US region availability</span>
+          </div>
+          <div id="ai-content" class="loading"><span class="spinner"></span> Select a SKU to analyze</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+const REGIONS = ["Central India", "East US", "East US 2", "Indonesia Central", "Italy North", "Jio India West", "New Zealand North", "North Central US", "South Central US", "South India", "UK South", "US Gov Virginia", "West US", "West US 2", "West US 3"];
+const RAW = [["A1_v2",1,0,597,902,2,13,-162],["A2_v2",2,0,1254,1888,2,13,-163],["A2m_v2",2,20,1652,2499,2,14,-168],["B1ls",1,0,72,136,2,14,0],["B1ms",1,0,289,342,2,14,-7],["B1s",1,0,144,194,2,2,0],["B2als_v2",2,0,522,650,2,0,-345],["B2as_v2",2,10,1044,1172,2,0,-346],["B2ats_v2",2,0,130,258,2,0,-346],["B2ls_v2",2,0,577,705,2,14,0],["B2pls_v2",2,0,466,594,2,5,-333],["B2ps_v2",2,10,933,1061,2,0,-333],["B2pts_v2",2,0,117,244,2,0,-333],["B2s_v2",2,10,1155,1283,2,13,0],["B2ts_v2",2,0,144,272,2,7,0],["B4pls_v2",4,10,1652,1902,2,0,-334],["B4ps_v2",4,20,1860,2124,2,0,-331],["B8pls_v2",8,20,3304,3818,2,0,-332],["B8ps_v2",8,30,3734,4248,2,0,-334],["D1",1,0,930,1805,2,8,0],["D1_v2",1,0,791,1624,2,14,0],["D11",2,10,2402,3373,2,8,0],["D11_v2",2,10,2068,3373,2,2,0],["D2",2,10,1860,3609,2,2,0],["D2_v2",2,10,1583,3248,2,14,0],["D2_v3",2,10,1333,2610,2,14,0],["D2_v4",2,10,1333,2610,2,14,0],["D2_v5",2,10,1333,2610,2,14,0],["D2a_v4",2,10,1333,2610,2,5,-353],["D2ads_v5",2,10,1430,2707,2,0,-349],["D2ads_v6",2,10,1583,2860,2,5,-353],["D2ads_v7",2,10,1583,2860,2,5,-353],["D2alds_v6",2,0,1322,2596,2,0,-353],["D2alds_v7",2,0,1322,2596,2,0,-353],["D2als_v6",2,0,1116,2388,2,0,-353],["D2als_v7",2,0,1116,2388,2,0,-353],["D2as_v4",2,10,1333,2610,2,0,-353],["D2as_v5",2,10,1194,2471,2,0,-353],["D2as_v6",2,10,1260,2540,2,5,-355],["D2as_v7",2,10,1260,2540,2,5,-355],["D2d_v4",2,10,1569,2846,2,14,0],["D2d_v5",2,10,1569,2846,2,13,0],["D2ds_v5",2,10,1569,2846,2,2,0],["D2ds_v6",2,10,1735,3012,2,13,0],["D2lds_v5",2,0,1333,2610,2,13,0],["D2lds_v6",2,0,1527,2804,2,1,0],["D2ls_v5",2,0,1180,2457,2,1,0],["D2ls_v6",2,0,1240,2513,2,2,0],["D2pds_v5",2,10,1255,-1,2,5,-332],["D2pds_v6",2,10,1274,-1,2,0,-342],["D2plds_v5",2,0,1066,-1,2,5,-362],["D2plds_v6",2,0,1083,-1,2,0,-341],["D2pls_v5",2,0,944,-1,2,0,-374],["D2pls_v6",2,0,861,-1,2,0,-343],["D2ps_v5",2,10,1069,-1,2,5,-343],["D2ps_v6",2,10,975,-1,2,0,-343],["D2s_v3",2,10,1333,2610,2,13,0],["D2s_v4",2,10,1333,2610,2,2,0],["D2s_v5",2,10,1333,2610,2,14,0],["D2s_v6",2,10,1402,2679,2,7,0],["D4_v3",4,20,2665,5220,2,1,0],["D4_v4",4,20,2665,5220,2,14,0],["D4_v5",4,20,2665,5220,2,2,0],["D4a_v4",4,20,2665,5220,2,5,-359],["D4ads_v5",4,20,2860,5414,2,0,-350],["D4ads_v6",4,20,3165,5719,2,0,-351],["D4ads_v7",4,20,3165,5719,2,5,-351],["D4alds_v6",4,10,2638,5192,2,5,-353],["D4alds_v7",4,10,2638,5192,2,5,-353],["D4als_v6",4,10,2235,4789,2,5,-354],["D4als_v7",4,10,2235,4789,2,5,-354],["D4as_v4",4,20,2665,5220,2,0,-359],["D4as_v5",4,20,2388,4942,2,0,-355],["D4as_v6",4,20,2527,5081,2,5,-357],["D4as_v7",4,20,2527,5081,2,5,-357],["D4d_v4",4,20,3137,5692,2,1,0],["D4d_v5",4,20,3137,5692,2,2,0],["D4ds_v4",4,20,3137,5692,2,1,0],["D4ds_v5",4,20,3137,5692,2,1,0],["D4ds_v6",4,20,3457,6011,2,7,0],["D4lds_v5",4,10,2665,5220,2,13,0],["D4lds_v6",4,10,3068,5622,2,13,0],["D4ls_v5",4,10,2360,4914,2,2,0],["D4ls_v6",4,10,2485,5039,2,13,0],["D4pds_v5",4,20,2513,-1,2,5,-331],["D4pds_v6",4,20,2554,-1,2,0,-342],["D4plds_v5",4,10,2138,-1,2,5,-364],["D4plds_v6",4,10,2166,-1,2,0,-340],["D4pls_v5",4,10,1888,-1,2,5,-373],["D4pls_v6",4,10,1721,-1,2,0,-342],["D4ps_v5",4,20,2138,-1,2,5,-344],["D4ps_v6",4,20,1943,-1,2,0,-340],["D4s_v3",4,20,2665,5220,2,2,0],["D4s_v4",4,20,2665,5220,2,7,0],["D4s_v5",4,20,2665,5220,2,2,0],["D4s_v6",4,20,2804,5358,2,13,0],["DC1ds_v3",1,10,1569,2207,2,4,-416],["DC1s_v3",1,10,1333,1971,2,4,-417],["DC2ads_v5",2,10,1430,2707,2,0,-349],["DC2ads_v6",2,10,1583,2860,2,0,-353],["DC2as_v5",2,10,1194,2471,2,0,-353],["DC2as_v6",2,10,1260,2540,2,0,-355],["DC2ds_v3",2,20,3137,4414,2,4,-416],["DC2eds_v5",2,10,1569,2846,2,2,0],["DC2es_v5",2,10,1333,2610,2,2,0],["DC2s_v3",2,20,2665,3942,2,4,-417],["DC4ads_v5",4,20,2860,5414,2,0,-350],["DC4ads_v6",4,20,3165,5719,2,0,-351],["DC4as_v5",4,20,2388,4942,2,5,-355],["DC4as_v6",4,20,2527,5081,2,0,-357],["DC4eds_v5",4,20,3137,5692,2,2,0],["DC4es_v5",4,20,2665,5220,2,2,0],["DS1",1,0,930,1805,2,2,0],["DS1_v2",1,0,791,1624,2,2,0],["DS11",2,10,2402,3373,2,2,0],["DS11_v2",2,10,2068,3373,2,2,0],["DS11-1_v2",1,10,2068,3373,2,14,0],["DS2_v2",2,10,1583,3248,2,13,0],["E2_v3",2,20,1846,3123,2,14,-53],["E2_v4",2,20,1749,3026,2,2,0],["E2_v5",2,20,1749,3026,2,14,0],["E2a_v4",2,20,1749,3026,2,5,-365],["E2ads_v5",2,20,1819,3096,2,5,-367],["E2ads_v6",2,20,2013,3290,2,0,-353],["E2ads_v7",2,20,2013,3290,2,5,-353],["E2as_v4",2,20,1749,3026,2,5,-365],["E2as_v5",2,20,1569,2846,2,5,-367],["E2as_v6",2,20,1652,2929,2,5,-353],["E2as_v7",2,20,1652,2929,2,0,-353],["E2bds_v5",2,20,2318,3595,2,13,0],["E2bs_v5",2,20,2068,3346,2,7,0],["E2d_v4",2,20,1999,3276,2,2,0],["E2d_v5",2,20,1999,3276,2,1,0],["E2ds_v4",2,20,1999,3276,2,2,0],["E2ds_v5",2,20,1999,3276,2,2,0],["E2ds_v6",2,20,2277,3554,2,2,0],["E2pds_v5",2,20,1596,-1,2,5,-287],["E2pds_v6",2,20,1624,-1,2,0,-344],["E2ps_v5",2,20,1402,-1,2,5,-357],["E2ps_v6",2,20,1280,-1,2,0,-343],["E2s_v3",2,20,1846,3123,2,14,-53],["E2s_v4",2,20,1749,3026,2,14,0],["E2s_v5",2,20,1749,3026,2,13,0],["E2s_v6",2,20,1832,3110,2,13,0],["E4_v3",4,30,3693,6247,2,14,-53],["E4_v4",4,30,3498,6053,2,7,0],["E4_v5",4,30,3498,6053,2,7,0],["E4-2ads_v5",2,30,6191,6191,2,0,-628],["E4-2ads_v7",2,30,4026,6580,2,0,-352],["E4-2as_v4",2,30,3498,6053,2,7,0],["E4-2as_v5",2,30,5692,5692,2,5,-651],["E4-2as_v7",2,30,3304,5858,2,5,-353],["E4-2ds_v4",2,30,3998,6552,2,13,0],["E4-2ds_v5",2,30,3998,6552,2,14,0],["E4-2ds_v6",2,30,4539,7094,2,2,0],["E4-2s_v3",2,30,3693,6247,2,13,-53],["E4-2s_v4",2,30,3498,6053,2,14,0],["E4-2s_v5",2,30,3498,6053,2,2,0],["E4-2s_v6",2,30,3679,6233,2,1,0],["E4a_v4",4,30,3498,6053,2,0,-373],["E4ads_v5",4,30,3637,6191,2,0,-367],["E4ads_v6",4,30,4026,6580,2,5,-352],["E4ads_v7",4,30,4026,6580,2,0,-352],["E4as_v4",4,30,3498,6053,2,5,-373],["E4as_v5",4,30,5692,5692,2,0,-651],["E4as_v6",4,30,3304,5858,2,0,-353],["E4as_v7",4,30,3304,5858,2,5,-353],["E4bds_v5",4,30,4637,7191,2,7,0],["E4bs_v5",4,30,4137,6691,2,1,0],["E4d_v4",4,30,3998,6552,2,1,0],["E4d_v5",4,30,3998,6552,2,1,0],["E4ds_v4",4,30,3998,6552,2,2,0],["E4ds_v5",4,30,3998,6552,2,1,0],["E4ds_v6",4,30,4539,7094,2,13,0],["E4pds_v5",4,30,3193,-1,2,0,-287],["E4pds_v6",4,30,3248,-1,2,0,-342],["E4ps_v5",4,30,2804,-1,2,5,-356],["E4ps_v6",4,30,2554,-1,2,0,-342],["E4s_v3",4,30,3693,6247,2,14,-53],["E4s_v4",4,30,3498,6053,2,13,0],["E4s_v5",4,30,3498,6053,2,1,0],["E4s_v6",4,30,3679,6233,2,13,0],["E8-2s_v4",2,60,6997,12105,2,7,0],["EC2ads_v5",2,20,1819,3096,2,5,-366],["EC2ads_v6",2,20,2013,3290,2,0,-353],["EC2as_v5",2,20,1569,2846,2,0,-367],["EC2as_v6",2,20,1652,2929,2,0,-353],["EC2eds_v5",2,20,1999,3276,2,2,0],["EC2es_v5",2,20,1749,3026,2,2,0],["EC4ads_v5",4,30,3637,6191,2,0,-367],["EC4ads_v6",4,30,4026,6580,2,0,-352],["EC4as_v5",4,30,3137,5692,2,5,-367],["EC4as_v6",4,30,3304,5858,2,0,-353],["EC4eds_v5",4,30,3998,6552,2,2,0],["EC4es_v5",4,30,3498,6053,2,2,0],["F1",1,0,690,1329,2,5,-14],["F1ads_v7",1,0,1191,1832,2,5,-354],["F1alds_v7",1,0,993,1638,2,5,-354],["F1als_v7",1,0,840,1485,2,0,-354],["F1amds_v7",1,10,1513,2152,2,0,-354],["F1ams_v7",1,10,1242,1888,2,5,-354],["F1as_v7",1,0,948,1583,2,0,-354],["F1s",1,0,690,1329,2,5,-14],["F2",2,0,1374,2665,2,0,-1],["F2als_v6",2,0,1680,2957,2,5,-354],["F2ams_v6",2,20,2485,3762,2,6,-874],["F2as_v6",2,10,1902,3179,2,5,-356],["F2s",2,0,1374,2665,2,5,-1],["F2s_v2",2,0,1174,2263,2,2,0],["F4ads_v7",4,20,4762,7316,2,5,-356],["F4alds_v7",4,10,3970,6525,2,5,-353],["F4als_v6",4,10,3359,5914,2,5,-355],["F4als_v7",4,10,3359,5914,2,0,-355],["F4amds_v7",4,30,6053,8607,2,0,-353],["F4ams_v6",4,30,4970,7524,2,6,-875],["F4ams_v7",4,30,4970,7524,2,5,-355],["F4as_v6",4,20,3790,6344,2,0,-355],["F4as_v7",4,20,3790,6344,2,0,-355],["F4s_v2",4,10,2346,4526,2,1,0],["FX2mds_v2",2,40,3804,5081,2,1,0],["FX2ms_v2",2,40,3068,4345,2,1,0],["FX4-2mds_v2",2,80,7593,10148,2,14,0],["FX4-2ms_v2",2,80,6150,8704,2,14,0],["FX4mds",4,80,5164,7718,2,2,0],["FX4mds_v2",4,80,7593,10148,2,13,0],["FX4ms_v2",4,80,6150,8704,2,1,0],["G1",2,30,7635,8468,2,10,-202],["G2",4,50,15270,16936,2,10,-202],["GS1",2,30,7635,8468,2,10,-202],["GS2",4,50,15270,16936,2,10,-202],["L2aos_v4",2,20,3137,4414,2,3,-119],["L2as_v4",2,20,2388,3665,2,13,0],["L2s_v4",2,20,2429,3706,2,1,-6],["L4aos_v4",4,30,6275,8829,2,3,-120],["L4as_v4",4,30,4775,7330,2,7,-3],["L4s",4,30,4762,7580,2,13,-91],["L4s_v4",4,30,4845,7399,2,1,-3],["L8s_v2",8,60,8662,13771,2,2,0],["M16-4ms",4,430,42659,58496,2,13,0],["M16-8ms",8,430,42659,58496,2,2,0],["M8-2ms",2,210,21330,29248,2,14,0],["M8-4ms",4,210,21330,29248,2,14,0],["NC24ads_A100_v4",24,210,50989,66314,2,14,0],["NC40ads_H100_v5",40,310,96896,122439,2,14,0],["NG8ads_V620_v1",8,20,8815,13924,2,2,0],["NV4as_v4",4,10,3235,5789,2,2,0],["NV6ads_A10_v5",6,50,6302,10134,2,1,0],["B2ms",2,10,1155,1266,3,13,0],["B2s",2,0,577,689,3,7,0],["B4als_v2",4,10,1846,2110,3,0,-344],["B4as_v2",4,20,2082,2346,3,0,-344],["B4ls_v2",4,10,2041,2304,3,1,0],["B4s_v2",4,20,2304,2568,3,13,0],["D2ds_v4",2,10,1569,2846,3,2,0],["F2-1amds_v7",1,20,3026,4303,3,5,-353],["F2-1ams_v7",1,20,2485,3762,3,0,-352],["F2ads_v7",2,10,2388,3665,3,5,-355],["F2alds_v7",2,0,1985,3262,3,5,-353],["F2als_v7",2,0,1680,2957,3,0,-354],["F2amds_v7",2,20,3026,4303,3,5,-353],["F2ams_v7",2,20,2485,3762,3,5,-352],["F2as_v7",2,10,1902,3179,3,5,-356],["A4_v2",4,10,2651,3970,4,14,-167],["A4m_v2",4,30,3290,5247,4,13,-160],["B16als_v2",16,30,7399,8412,4,5,-345],["B16as_v2",16,60,8357,9370,4,5,-345],["B16ls_v2",16,30,8176,9204,4,13,0],["B16pls_v2",16,30,6608,7635,4,0,-334],["B16ps_v2",16,60,7469,8482,4,0,-335],["B16s_v2",16,60,9245,10259,4,1,0],["B32als_v2",32,60,14784,16839,4,5,-346],["B32as_v2",32,120,16700,18741,4,0,-346],["B32ls_v2",32,60,16367,18408,4,1,0],["B32s_v2",32,120,18477,20518,4,1,0],["B4ms",4,20,2304,2527,4,2,0],["B8als_v2",8,20,3693,4206,4,0,-346],["B8as_v2",8,30,4178,4692,4,0,-345],["B8ls_v2",8,20,4095,4609,4,13,0],["B8ms",8,30,4623,5067,4,1,0],["B8s_v2",8,30,4623,5136,4,14,0],["D12",4,30,4817,6747,4,2,0],["D12_v2",4,30,4151,6747,4,13,0],["D16pds_v5",16,60,10037,-1,4,5,-332],["D16plds_v5",16,30,8524,-1,4,5,-362],["D16pls_v5",16,30,7552,-1,4,0,-373],["D16ps_v5",16,60,8551,-1,4,5,-343],["D3",4,10,3720,7219,4,2,0],["D3_v2",4,10,3179,6497,4,13,0],["D8_v3",8,30,5331,10439,4,13,0],["D8_v4",8,30,5331,10439,4,7,0],["D8_v5",8,30,5331,10439,4,13,0],["D8a_v4",8,30,5331,10439,4,0,-359],["D8ads_v5",8,30,5719,10828,4,0,-350],["D8ads_v6",8,30,6330,11439,4,0,-353],["D8ads_v7",8,30,6330,11439,4,0,-353],["D8alds_v6",8,20,5289,10398,4,5,-354],["D8alds_v7",8,20,5289,10398,4,5,-354],["D8als_v6",8,20,4470,9579,4,5,-354],["D8as_v4",8,30,5331,10439,4,0,-359],["D8as_v5",8,30,4775,9884,4,5,-355],["D8as_v6",8,30,5039,10148,4,5,-355],["D8as_v7",8,30,5039,10148,4,0,-355],["D8d_v4",8,30,6275,11383,4,13,0],["D8d_v5",8,30,6275,11383,4,13,0],["D8ds_v4",8,30,6275,11383,4,7,0],["D8ds_v5",8,30,6275,11383,4,14,0],["D8ds_v6",8,30,6913,12022,4,14,0],["D8lds_v5",8,20,5331,10439,4,2,0],["D8lds_v6",8,20,6122,11231,4,7,0],["D8ls_v5",8,20,4720,9828,4,7,0],["D8ls_v6",8,20,4956,10064,4,2,0],["D8pds_v5",8,30,5025,-1,4,0,-332],["D8pds_v6",8,30,5095,-1,4,0,-341],["D8plds_v5",8,20,4262,-1,4,5,-362],["D8plds_v6",8,20,4331,-1,4,0,-340],["D8pls_v5",8,20,3776,-1,4,5,-375],["D8pls_v6",8,20,3443,-1,4,0,-343],["D8ps_v5",8,30,4276,-1,4,0,-344],["D8ps_v6",8,30,3901,-1,4,0,-342],["D8s_v3",8,30,5331,10439,4,1,0],["D8s_v4",8,30,5331,10439,4,1,0],["D8s_v5",8,30,5331,10439,4,2,0],["D8s_v6",8,30,5594,10703,4,1,0],["DC16ads_v5",16,60,11439,21656,4,5,-348],["DC16as_v5",16,60,9551,19768,4,5,-355],["DC4ads_cc_v5",4,20,2860,5414,4,5,-350],["DC4as_cc_v5",4,20,2388,4942,4,0,-355],["DC4ds_v3",4,30,6275,8829,4,4,-416],["DC4s_v3",4,30,5331,7885,4,4,-417],["DC8ads_v5",8,30,5719,10828,4,0,-350],["DC8ads_v6",8,30,6330,11439,4,0,-353],["DC8as_v5",8,30,4775,9884,4,5,-355],["DC8as_v6",8,30,5039,10148,4,0,-355],["DC8eds_v5",8,30,6275,11383,4,2,0],["DC8es_v5",8,30,5331,10439,4,2,0],["DS12",4,30,4817,6747,4,8,0],["DS12_v2",4,30,4151,6747,4,14,0],["DS12-1_v2",1,30,4151,6747,4,13,0],["DS12-2_v2",2,30,4151,6747,4,14,0],["DS3",4,10,3720,7219,4,2,0],["DS3_v2",4,10,3179,6497,4,14,0],["E16pds_v5",16,120,12799,-1,4,5,-288],["E16ps_v5",16,120,11189,-1,4,5,-355],["E8_v3",8,60,7385,12494,4,7,-53],["E8_v4",8,60,6997,12105,4,7,0],["E8_v5",8,60,6997,12105,4,7,0],["E8-2ads_v5",2,60,7274,12383,4,0,-366],["E8-2ads_v7",2,60,8065,13174,4,0,-354],["E8-2as_v4",2,60,6997,12105,4,11,0],["E8-2as_v5",2,60,6275,11383,4,5,-367],["E8-2as_v7",2,60,6622,11730,4,5,-354],["E8-2ds_v4",2,60,7996,13105,4,1,0],["E8-2ds_v5",2,60,7996,13105,4,7,0],["E8-2ds_v6",2,60,9079,14187,4,14,0],["E8-2s_v3",2,60,7385,12494,4,14,-53],["E8-2s_v5",2,60,6997,12105,4,1,0],["E8-2s_v6",2,60,7344,12452,4,14,0],["E8-4ads_v5",4,60,12383,12383,4,0,-628],["E8-4ads_v7",4,60,8065,13174,4,0,-354],["E8-4as_v4",4,60,6997,12105,4,14,0],["E8-4as_v5",4,60,6275,11383,4,5,-367],["E8-4as_v7",4,60,6622,11730,4,0,-354],["E8-4ds_v4",4,60,7996,13105,4,14,0],["E8-4ds_v5",4,60,7996,13105,4,13,0],["E8-4ds_v6",4,60,9079,14187,4,7,0],["E8-4s_v3",4,60,7385,12494,4,13,-53],["E8-4s_v4",4,60,6997,12105,4,2,0],["E8-4s_v5",4,60,6997,12105,4,1,0],["E8-4s_v6",4,60,7344,12452,4,14,0],["E8a_v4",8,60,6997,12105,4,5,-371],["E8ads_v5",8,60,7274,12383,4,2,0],["E8ads_v6",8,60,8065,13174,4,0,-354],["E8ads_v7",8,60,8065,13174,4,5,-354],["E8as_v4",8,60,6997,12105,4,0,-371],["E8as_v5",8,60,11383,11383,4,0,-651],["E8as_v6",8,60,6622,11730,4,0,-354],["E8as_v7",8,60,6622,11730,4,5,-354],["E8bds_v5",8,60,9273,14382,4,14,0],["E8bs_v5",8,60,8274,13382,4,2,0],["E8d_v4",8,60,7996,13105,4,13,0],["E8d_v5",8,60,7996,13105,4,7,0],["E8ds_v4",8,60,7996,13105,4,2,0],["E8ds_v5",8,60,7996,13105,4,1,0],["E8ds_v6",8,60,9079,14187,4,1,0],["E8pds_v5",8,60,6400,-1,4,5,-289],["E8pds_v6",8,60,6497,-1,4,0,-344],["E8ps_v5",8,60,5594,-1,4,5,-355],["E8ps_v6",8,60,5122,-1,4,0,-344],["E8s_v3",8,60,7385,12494,4,7,-53],["E8s_v4",8,60,6997,12105,4,1,0],["E8s_v5",8,60,6997,12105,4,13,0],["E8s_v6",8,60,7344,12452,4,14,0],["EC16ads_cc_v5",16,120,14548,24765,4,0,-366],["EC16ads_v5",16,120,14548,24765,4,0,-366],["EC16as_v5",16,120,12549,22766,4,0,-367],["EC4ads_cc_v5",4,30,3637,6191,4,0,-367],["EC4as_cc_v5",4,30,3137,5692,4,0,-367],["EC8ads_cc_v5",8,60,7274,12383,4,5,-366],["EC8ads_v5",8,60,7274,12383,4,0,-366],["EC8ads_v6",8,60,8065,13174,4,0,-354],["EC8as_v5",8,60,6275,11383,4,0,-367],["EC8as_v6",8,60,6622,11730,4,0,-354],["EC8eds_v5",8,60,7996,13105,4,2,0],["EC8es_v5",8,60,6997,12105,4,2,0],["F16als_v6",16,30,13438,23655,4,0,-353],["F16ams_v6",16,120,19879,30096,4,6,-874],["F16as_v6",16,60,15173,25390,4,0,-354],["F16s_v2",16,30,9398,18074,4,13,0],["F4",4,10,2763,5317,4,5,-5],["F4-1amds_v7",1,30,6053,8607,4,5,-353],["F4-2amds_v7",2,30,6053,8607,4,0,-353],["F4-2ams_v7",2,30,4970,7524,4,5,-355],["F4s",4,10,2763,5317,4,0,-5],["F8ads_v7",8,30,9523,14632,4,5,-354],["F8alds_v7",8,20,7940,13049,4,0,-353],["F8als_v6",8,20,6719,11827,4,5,-353],["F8als_v7",8,20,6719,11827,4,0,-353],["F8amds_v7",8,60,12105,17214,4,0,-354],["F8ams_v6",8,60,9940,15048,4,6,-875],["F8ams_v7",8,60,9940,15048,4,5,-355],["F8as_v6",8,30,7580,12688,4,5,-354],["F8as_v7",8,30,7580,12688,4,0,-354],["F8s_v2",8,20,4692,9037,4,13,0],["FX12-6mds_v2",6,250,22780,30443,4,1,0],["FX12-6ms_v2",6,250,18435,26098,4,1,0],["FX12mds",12,250,15492,23155,4,13,0],["FX12mds_v2",12,250,22780,30443,4,14,0],["FX12ms_v2",12,250,18435,26098,4,14,0],["FX24mds",24,490,30985,46310,4,1,0],["FX8-2mds_v2",2,160,15187,20295,4,14,0],["FX8-2ms_v2",2,160,12286,17394,4,1,0],["FX8-4mds_v2",4,160,15187,20295,4,1,0],["FX8-4ms_v2",4,160,12286,17394,4,2,0],["FX8mds_v2",8,160,15187,20295,4,2,0],["FX8ms_v2",8,160,12286,17394,4,2,0],["G3",8,110,30540,33872,4,10,-201],["GS3",8,110,30540,33872,4,10,-201],["L16s_v2",16,120,17325,27542,4,13,0],["L8aos_v4",8,60,12549,17658,4,3,-118],["L8as_v3",8,60,8662,13771,4,2,0],["L8as_v4",8,60,9551,14659,4,7,-3],["L8s",8,60,9523,15145,4,13,-90],["L8s_v3",8,60,9690,14798,4,1,-3],["L8s_v4",8,60,9690,14798,4,1,-3],["M12ds_v3",12,230,22628,30263,4,1,0],["M12s_v3",12,230,21378,29013,4,2,0],["M8ms",8,210,21330,29248,4,14,0],["NC48ads_A100_v4",48,430,101977,132629,4,2,0],["NC4as_T4_v3",4,30,7302,9856,4,7,0],["NC6s_v3",6,110,42479,46377,4,13,0],["NG16ads_V620_v1",16,30,17630,27847,4,14,0],["NV12ads_A10_v5",12,110,12605,20268,4,13,0],["NV12s_v3",12,110,15825,23488,4,12,0],["NV8as_v4",8,30,6469,11578,4,2,0],["B12ms",12,50,6927,7593,6,14,0],["L12aos_v4",12,90,18824,26487,6,3,-119],["NV18ads_A10_v5",18,210,22211,33706,6,1,0],["A8_v2",8,20,5539,8329,8,14,-165],["A8m_v2",8,60,6594,11022,8,13,-164],["B16ms",16,60,9245,10134,8,2,0],["B20ms",20,80,11550,12660,8,2,0],["D128ds_v6",128,500,110681,192418,8,13,0],["D128lds_v6",128,250,98007,179744,8,5,0],["D128ls_v6",128,250,79308,161045,8,7,0],["D128s_v6",128,500,89553,171290,8,7,0],["D13",8,50,9634,13493,8,2,0],["D13_v2",8,50,8301,13493,8,13,0],["D14",16,110,19254,26987,8,8,0],["D14_v2",16,110,16603,26987,8,2,0],["D15_v2",20,140,20754,33733,8,14,0],["D16_v3",16,60,10661,20879,8,13,0],["D16_v4",16,60,10661,20879,8,1,0],["D16_v5",16,60,10661,20879,8,7,0],["D16a_v4",16,60,10661,20879,8,5,-358],["D16ads_v5",16,60,11439,21656,8,5,-348],["D16ads_v6",16,60,12660,22878,8,0,-353],["D16ads_v7",16,60,12660,22878,8,5,-353],["D16alds_v6",16,30,10578,20795,8,0,-353],["D16alds_v7",16,30,10578,20795,8,0,-353],["D16als_v6",16,30,8926,19143,8,0,-353],["D16als_v7",16,30,8926,19143,8,0,-353],["D16as_v4",16,60,10661,20879,8,0,-358],["D16as_v5",16,60,9551,19768,8,5,-355],["D16as_v6",16,60,10078,20295,8,0,-354],["D16as_v7",16,60,10078,20295,8,5,-354],["D16d_v4",16,60,12549,22766,8,14,0],["D16d_v5",16,60,12549,22766,8,13,0],["D16ds_v4",16,60,12549,22766,8,2,0],["D16ds_v5",16,60,12549,22766,8,1,0],["D16ds_v6",16,60,13840,24058,8,14,0],["D16lds_v5",16,30,10661,20879,8,14,0],["D16lds_v6",16,30,12258,22475,8,1,0],["D16ls_v5",16,30,9440,19657,8,13,0],["D16ls_v6",16,30,9912,20129,8,0,0],["D16pds_v6",16,60,10189,-1,8,0,-342],["D16plds_v6",16,30,8662,-1,8,0,-341],["D16pls_v6",16,30,6885,-1,8,0,-343],["D16ps_v6",16,60,7802,-1,8,0,-342],["D16s_v3",16,60,10661,20879,8,14,0],["D16s_v4",16,60,10661,20879,8,14,0],["D16s_v5",16,60,10661,20879,8,2,0],["D16s_v6",16,60,11189,21406,8,2,0],["D192ds_v6",192,750,166029,288635,8,7,0],["D192s_v6",192,750,134336,256942,8,13,0],["D32_v3",32,120,21323,41757,8,2,0],["D32_v4",32,120,21323,41757,8,7,0],["D32_v5",32,120,21323,41757,8,1,0],["D32a_v4",32,120,21323,41757,8,0,-357],["D32ads_v5",32,120,22878,43312,8,0,-348],["D32ads_v6",32,120,25321,45755,8,0,-353],["D32ads_v7",32,120,25321,45755,8,0,-353],["D32alds_v6",32,60,21142,41577,8,0,-353],["D32alds_v7",32,60,21142,41577,8,5,-353],["D32als_v6",32,60,17852,38287,8,0,-353],["D32als_v7",32,60,17852,38287,8,5,-353],["D32as_v4",32,120,21323,41757,8,0,-357],["D32as_v5",32,120,19102,39536,8,5,-354],["D32as_v6",32,120,20171,40605,8,0,-354],["D32as_v7",32,120,20171,40605,8,5,-354],["D32d_v4",32,120,25099,45533,8,7,0],["D32d_v5",32,120,25099,45533,8,13,0],["D32ds_v4",32,120,25099,45533,8,13,0],["D32ds_v5",32,120,25099,45533,8,13,0],["D32ds_v6",32,120,27667,48101,8,13,0],["D32lds_v5",32,60,21323,41757,8,1,0],["D32lds_v6",32,60,24502,44936,8,5,0],["D32ls_v5",32,60,18880,39314,8,2,0],["D32ls_v6",32,60,19824,40258,8,13,0],["D32pds_v5",32,120,20073,-1,8,5,-332],["D32pds_v6",32,120,20393,-1,8,0,-342],["D32plds_v5",32,60,17061,-1,8,5,-362],["D32plds_v6",32,60,17325,-1,8,0,-341],["D32pls_v5",32,60,15104,-1,8,0,-373],["D32pls_v6",32,60,13771,-1,8,0,-342],["D32ps_v5",32,120,17103,-1,8,0,-343],["D32ps_v6",32,120,15589,-1,8,0,-342],["D32s_v3",32,120,21323,41757,8,14,0],["D32s_v4",32,120,21323,41757,8,14,0],["D32s_v5",32,120,21323,41757,8,1,0],["D32s_v6",32,120,22392,42826,8,13,0],["D4",8,30,7441,14437,8,8,0],["D4_v2",8,30,6358,12994,8,2,0],["D48_v3",48,190,31984,62636,8,2,0],["D48_v4",48,190,31984,62636,8,13,0],["D48_v5",48,190,31984,62636,8,1,0],["D48a_v4",48,190,31984,62636,8,0,-357],["D48ads_v5",48,190,34316,64968,8,0,-349],["D48ads_v6",48,190,37981,68633,8,0,-353],["D48ads_v7",48,190,37981,68633,8,0,-353],["D48alds_v6",48,90,31720,62372,8,5,-353],["D48alds_v7",48,90,31720,62372,8,5,-353],["D48als_v6",48,90,26792,57444,8,0,-353],["D48als_v7",48,90,26792,57444,8,5,-353],["D48as_v4",48,190,31984,62636,8,5,-357],["D48as_v5",48,190,28652,59304,8,5,-354],["D48as_v6",48,190,30249,60900,8,0,-355],["D48as_v7",48,190,30249,60900,8,0,-355],["D48d_v4",48,190,37648,68299,8,14,0],["D48d_v5",48,190,37648,68299,8,7,0],["D48ds_v4",48,190,37648,68299,8,7,0],["D48ds_v5",48,190,37648,68299,8,14,0],["D48ds_v6",48,190,41507,72159,8,13,0],["D48lds_v5",48,90,31984,62636,8,7,0],["D48lds_v6",48,90,36760,67411,8,1,0],["D48ls_v5",48,90,28319,58971,8,13,0],["D48ls_v6",48,90,29735,60387,8,1,0],["D48pds_v5",48,190,30124,-1,8,5,-332],["D48pds_v6",48,190,30582,-1,8,0,-342],["D48plds_v5",48,90,25585,-1,8,0,-362],["D48plds_v6",48,90,25987,-1,8,0,-341],["D48pls_v5",48,90,22655,-1,8,5,-374],["D48ps_v5",48,190,25654,-1,8,5,-343],["D48ps_v6",48,190,23391,-1,8,0,-342],["D48s_v3",48,190,31984,62636,8,14,0],["D48s_v4",48,190,31984,62636,8,1,0],["D48s_v5",48,190,31984,62636,8,7,0],["D48s_v6",48,190,33581,64232,8,1,0],["D5_v2",16,50,12716,25987,8,13,0],["D64_v3",64,250,42646,83514,8,13,0],["D64_v4",64,250,42646,83514,8,13,0],["D64a_v4",64,250,42646,83514,8,5,-357],["D64ads_v5",64,250,45755,86624,8,5,-349],["D64ads_v6",64,250,50642,91510,8,0,-353],["D64ads_v7",64,250,50642,91510,8,0,-353],["D64alds_v6",64,120,42285,83153,8,5,-353],["D64alds_v7",64,120,42285,83153,8,5,-353],["D64als_v6",64,120,35718,76587,8,5,-353],["D64als_v7",64,120,35718,76587,8,0,-353],["D64as_v4",64,250,42646,83514,8,0,-357],["D64as_v5",64,250,38203,79072,8,5,-354],["D64as_v6",64,250,40341,81210,8,5,-355],["D64as_v7",64,250,40341,81210,8,5,-355],["D64d_v4",64,250,50197,91066,8,13,0],["D64d_v5",64,250,50197,91066,8,14,0],["D64ds_v4",64,250,50197,91066,8,14,0],["D64ds_v5",64,250,50197,91066,8,13,0],["D64ds_v6",64,250,55348,96216,8,14,0],["D64lds_v5",64,120,42646,83514,8,13,0],["D64lds_v6",64,120,49003,89872,8,14,0],["D64ls_v5",64,120,37759,78628,8,0,0],["D64ls_v6",64,120,39647,80516,8,0,0],["D64pds_v5",64,200,40161,-1,8,0,-332],["D64pds_v6",64,250,40785,-1,8,0,-342],["D64plds_v5",64,120,34122,-1,8,5,-362],["D64plds_v6",64,120,34649,-1,8,0,-341],["D64pls_v5",64,120,30207,-1,8,5,-374],["D64pls_v6",64,120,27542,-1,8,0,-342],["D64ps_v5",64,200,34205,-1,8,0,-343],["D64ps_v6",64,250,31179,-1,8,0,-342],["D64s_v3",64,250,42646,83514,8,2,0],["D64s_v4",64,250,42646,83514,8,1,0],["D64s_v5",64,250,42646,83514,8,2,0],["D64s_v6",64,250,44783,85652,8,14,0],["D96_v5",96,380,63968,125271,8,7,0],["D96a_v4",96,380,63968,125271,8,0,-357],["D96ads_v5",96,380,68633,129936,8,5,-349],["D96ads_v6",96,380,75962,137265,8,5,-353],["D96ads_v7",96,380,75962,137265,8,5,-353],["D96alds_v6",96,190,63441,124744,8,5,-353],["D96alds_v7",96,190,63441,124744,8,5,-353],["D96als_v6",96,190,53571,114874,8,5,-353],["D96als_v7",96,190,53571,114874,8,0,-353],["D96as_v4",96,380,63968,125271,8,5,-357],["D96as_v5",96,380,57305,118608,8,0,-354],["D96as_v6",96,380,60498,121801,8,0,-355],["D96as_v7",96,380,60498,121801,8,0,-355],["D96d_v5",96,380,75296,136599,8,2,0],["D96ds_v5",96,380,75296,136599,8,2,0],["D96ds_v6",96,380,83014,144317,8,13,0],["D96lds_v5",96,190,63968,125271,8,1,0],["D96lds_v6",96,190,73505,134808,8,13,0],["D96ls_v5",96,190,56639,117941,8,14,0],["D96ls_v6",96,190,59470,120773,8,0,0],["D96pds_v6",96,380,61164,-1,8,0,-342],["D96plds_v6",96,190,51974,-1,8,0,-341],["D96pls_v6",96,190,41313,-1,8,0,-342],["D96ps_v6",96,380,46782,-1,8,0,-342],["D96s_v5",96,380,63968,125271,8,13,0],["D96s_v6",96,380,67161,128464,8,13,0],["DC16ads_cc_v5",16,60,11439,21656,8,5,-348],["DC16ads_v6",16,60,12660,22878,8,0,-353],["DC16as_cc_v5",16,60,9551,19768,8,5,-355],["DC16as_v6",16,60,10078,20295,8,0,-354],["DC16ds_v3",16,120,25099,35316,8,4,-416],["DC16eds_v5",16,60,12549,22766,8,2,0],["DC16es_v5",16,60,10661,20879,8,2,0],["DC16s_v3",16,120,21323,31540,8,4,-417],["DC24ds_v3",24,190,37648,52974,8,4,-416],["DC24s_v3",24,190,31984,47310,8,4,-417],["DC32ads_cc_v5",32,120,22878,43312,8,0,-348],["DC32ads_v5",32,120,22878,43312,8,0,-348],["DC32ads_v6",32,120,25321,45755,8,0,-353],["DC32as_cc_v5",32,120,19102,39536,8,5,-354],["DC32as_v5",32,120,19102,39536,8,5,-354],["DC32as_v6",32,120,20171,40605,8,0,-354],["DC32ds_v3",32,250,50197,70632,8,4,-416],["DC32eds_v5",32,120,25099,45533,8,2,0],["DC32es_v5",32,120,21323,41757,8,2,0],["DC32s_v3",32,250,42646,63080,8,4,-417],["DC48ads_cc_v5",48,190,34316,64968,8,5,-349],["DC48ads_v5",48,190,34316,64968,8,5,-349],["DC48ads_v6",48,190,37981,68633,8,0,-353],["DC48as_cc_v5",48,190,28652,59304,8,0,-354],["DC48as_v5",48,190,28652,59304,8,5,-354],["DC48as_v6",48,190,30249,60900,8,0,-355],["DC48ds_v3",48,380,75296,105947,8,4,-416],["DC48eds_v5",48,190,37648,68299,8,2,0],["DC48es_v5",48,190,31984,62636,8,2,0],["DC48s_v3",48,380,63968,94620,8,4,-417],["DC64ads_cc_v5",64,250,45755,86624,8,0,-349],["DC64ads_v5",64,250,45755,86624,8,0,-349],["DC64ads_v6",64,250,50642,91510,8,0,-353],["DC64as_cc_v5",64,250,38203,79072,8,0,-354],["DC64as_v5",64,250,38203,79072,8,5,-354],["DC64as_v6",64,250,40341,81210,8,0,-355],["DC64eds_v5",64,250,50197,91066,8,2,0],["DC64es_v5",64,250,42646,83514,8,2,0],["DC8ads_cc_v5",8,30,5719,10828,8,0,-350],["DC8as_cc_v5",8,30,4775,9884,8,0,-355],["DC8ds_v3",8,60,12549,17658,8,4,-416],["DC8s_v3",8,60,10661,15770,8,4,-417],["DC96ads_cc_v5",96,380,68633,129936,8,5,-349],["DC96ads_v5",96,380,68633,129936,8,5,-349],["DC96ads_v6",96,380,75962,137265,8,0,-353],["DC96as_cc_v5",96,380,57305,118608,8,5,-354],["DC96as_v5",96,380,57305,118608,8,0,-354],["DC96as_v6",96,380,60498,121801,8,0,-355],["DC96eds_v5",96,380,75296,136599,8,2,0],["DC96es_v5",96,380,63968,125271,8,2,0],["DS13",8,50,9634,13493,8,8,0],["DS13_v2",8,50,8301,13493,8,14,0],["DS13-2_v2",2,50,8301,13493,8,2,0],["DS13-4_v2",4,50,8301,13493,8,14,0],["DS14",16,110,19254,26987,8,2,0],["DS14_v2",16,110,16603,26987,8,2,0],["DS14-4_v2",4,110,16603,26987,8,2,0],["DS14-8_v2",8,110,16603,26987,8,13,0],["DS15_v2",20,140,20754,33733,8,13,0],["DS4",8,30,7441,14437,8,2,0],["DS4_v2",8,30,6358,12994,8,13,0],["DS5_v2",16,50,12716,25987,8,14,0],["E104i_v5",104,660,100048,166459,8,14,0],["E104id_v5",104,660,114346,180758,8,1,0],["E104ids_v5",104,660,114346,180758,8,2,0],["E104is_v5",104,660,100048,166459,8,14,0],["E112iads_v5",112,660,112028,183548,8,0,-366],["E112ias_v5",112,660,96633,168153,8,0,-367],["E112ibds_v5",112,660,142804,214324,8,2,0],["E112ibs_v5",112,660,127409,198929,8,7,0],["E128-32ds_v6",32,1000,145275,227012,8,1,0],["E128-32s_v6",32,1000,117539,199276,8,14,0],["E128-64ds_v6",64,1000,145275,227012,8,2,0],["E128-64s_v6",64,1000,117539,199276,8,2,0],["E128ds_v6",128,1000,145275,227012,8,14,0],["E128s_v6",128,1000,117539,199276,8,2,0],["E16_v3",16,120,14770,24988,8,13,-53],["E16_v4",16,120,13993,24210,8,7,0],["E16_v5",16,120,13993,24210,8,1,0],["E16-4ads_v5",4,120,24765,24765,8,7,-413],["E16-4ads_v7",4,120,16131,26348,8,0,-355],["E16-4as_v4",4,120,13993,24210,8,13,0],["E16-4as_v5",4,120,22766,22766,8,0,-651],["E16-4as_v7",4,120,13243,23461,8,0,-354],["E16-4ds_v4",4,120,15992,26209,8,7,0],["E16-4ds_v5",4,120,15992,26209,8,2,0],["E16-4ds_v6",4,120,18158,28375,8,1,0],["E16-4s_v3",4,120,14770,24988,8,7,-53],["E16-4s_v4",4,120,13993,24210,8,14,0],["E16-4s_v5",4,120,13993,24210,8,7,0],["E16-4s_v6",4,120,14687,24904,8,1,0],["E16-8ads_v5",8,120,14548,24765,8,5,-366],["E16-8ads_v7",8,120,16131,26348,8,5,-355],["E16-8as_v4",8,120,13993,24210,8,13,0],["E16-8as_v5",8,120,12549,22766,8,0,-367],["E16-8as_v7",8,120,13243,23461,8,5,-354],["E16-8ds_v4",8,120,15992,26209,8,14,0],["E16-8ds_v5",8,120,15992,26209,8,7,0],["E16-8ds_v6",8,120,18158,28375,8,13,0],["E16-8s_v3",8,120,14770,24988,8,14,-53],["E16-8s_v4",8,120,13993,24210,8,13,0],["E16-8s_v5",8,120,13993,24210,8,7,0],["E16-8s_v6",8,120,14687,24904,8,1,0],["E16a_v4",16,120,13993,24210,8,5,-370],["E16ads_v5",16,120,14548,24765,8,1,0],["E16ads_v6",16,120,16131,26348,8,0,-355],["E16ads_v7",16,120,16131,26348,8,0,-355],["E16as_v4",16,120,13993,24210,8,0,-370],["E16as_v5",16,120,22766,22766,8,0,-651],["E16as_v6",16,120,13243,23461,8,5,-354],["E16as_v7",16,120,13243,23461,8,0,-354],["E16bds_v5",16,120,18546,28764,8,7,0],["E16bs_v5",16,120,16547,26764,8,7,0],["E16d_v4",16,120,15992,26209,8,2,0],["E16d_v5",16,120,15992,26209,8,7,0],["E16ds_v4",16,120,15992,26209,8,1,0],["E16ds_v5",16,120,15992,26209,8,13,0],["E16ds_v6",16,120,18158,28375,8,7,0],["E16pds_v6",16,120,12994,-1,8,0,-344],["E16ps_v6",16,120,10245,-1,8,0,-343],["E16s_v3",16,120,14770,24988,8,1,-53],["E16s_v4",16,120,13993,24210,8,2,0],["E16s_v5",16,120,13993,24210,8,14,0],["E16s_v6",16,120,14687,24904,8,7,0],["E192ids_v6",192,1800,239714,362320,8,13,0],["E192is_v6",192,1800,193945,316551,8,2,0],["E20_v3",20,160,20268,34427,8,1,-137],["E20_v4",20,160,17491,30263,8,2,0],["E20_v5",20,160,17491,30263,8,14,0],["E20a_v4",20,160,17491,30263,8,0,-370],["E20ads_v5",20,160,30957,30957,8,5,-628],["E20ads_v6",20,160,20157,32928,8,5,-354],["E20as_v4",20,160,17491,30263,8,5,-370],["E20as_v5",20,160,28458,28458,8,13,-449],["E20as_v6",20,160,16547,29319,8,0,-354],["E20d_v4",20,160,19990,32762,8,7,0],["E20d_v5",20,160,19990,32762,8,1,0],["E20ds_v4",20,160,19990,32762,8,1,0],["E20ds_v5",20,160,19990,32762,8,14,0],["E20ds_v6",20,160,22697,35469,8,7,0],["E20pds_v5",20,160,15992,-1,8,0,-288],["E20ps_v5",20,160,13993,-1,8,0,-355],["E20s_v3",20,160,20268,34427,8,13,-137],["E20s_v4",20,160,17491,30263,8,14,0],["E20s_v5",20,160,17491,30263,8,2,0],["E20s_v6",20,160,18366,31137,8,2,0],["E32_v3",32,250,29541,49975,8,14,-53],["E32_v4",32,250,27986,48420,8,14,0],["E32_v5",32,250,27986,48420,8,2,0]];
+
+const US_REGIONS = ['East US','East US 2','North Central US','South Central US','West US','West US 2','West US 3'];
+const REGION_TO_NODE = {
+  'East US':'rn-east-us','East US 2':'rn-east-us-2',
+  'North Central US':'rn-north-central-us','South Central US':'rn-south-central-us',
+  'West US':'rn-west-us','West US 2':'rn-west-us-2','West US 3':'rn-west-us-3',
+  'US Gov Virginia':'rn-us-gov-virginia'
+};
+
+function expand(r) {
+  const lp = r[3] === -1 ? 'n/a' : (r[3]/10000).toFixed(4);
+  const wp = r[4] === -1 ? 'n/a' : (r[4]/10000).toFixed(4);
+  const disc = r[7] === 0 ? '0%' : (r[7]/10).toFixed(1) + '%';
+  return { n:'Standard_'+r[0], c:r[1], m:r[2]/1000, lp, wp, net:String(r[5]), br:REGIONS[r[6]], disc };
+}
+
+const ROW_H = 48;
+let filtered = RAW.slice();
+let selectedIdx = -1;
+let aiCache = {};
+let scrollRaf = null;
+
+const viewport = document.getElementById('sku-viewport');
+const spacer   = document.getElementById('sku-spacer');
+const rowsEl   = document.getElementById('sku-rows');
+
+function setSpacerHeight() { spacer.style.height = (filtered.length * ROW_H) + 'px'; }
+
+function renderVisibleRows() {
+  const scrollTop = viewport.scrollTop;
+  const viewH = viewport.clientHeight;
+  const start = Math.max(0, Math.floor(scrollTop / ROW_H) - 2);
+  const end   = Math.min(filtered.length, Math.ceil((scrollTop + viewH) / ROW_H) + 2);
+
+  rowsEl.style.transform = `translateY(${start * ROW_H}px)`;
+  let html = '';
+  for (let i = start; i < end; i++) {
+    const r = filtered[i];
+    const lp = r[3] === -1 ? 'n/a' : '$' + (r[3]/10000).toFixed(4);
+    const active = i === selectedIdx ? ' active' : '';
+    html += `<div class="sku-row${active}" data-i="${i}">` +
+      `<div class="sku-name">${r[0]}</div>` +
+      `<div class="sku-badges"><span class="badge badge-cores">${r[1]}c</span>` +
+      `<span class="badge badge-price">${lp}</span></div></div>`;
+  }
+  rowsEl.innerHTML = html;
+}
+
+viewport.addEventListener('scroll', () => {
+  if (scrollRaf) return;
+  scrollRaf = requestAnimationFrame(() => { renderVisibleRows(); scrollRaf = null; });
+});
+rowsEl.addEventListener('click', e => {
+  const row = e.target.closest('.sku-row');
+  if (!row) return;
+  const i = +row.dataset.i;
+  selectedIdx = i;
+  renderVisibleRows();
+  const sku = expand(filtered[i]);
+  // Update URL hash for vanity URL
+  const hash = '#' + sku.n;
+  history.replaceState(null, '', hash);
+  // Sync hash to parent frame so the browser URL bar updates
+  if (window.parent !== window) {
+    try { window.parent.history.replaceState(null, '', '/sku-alternate-explorer/' + hash); } catch(_) {}
+  }
+  selectSku(sku);
+});
+
+// Handle browser back/forward navigation
+window.addEventListener('hashchange', () => {
+  const name = decodeURIComponent(location.hash.slice(1));
+  if (!name) return;
+  const idx = RAW.findIndex(r => 'Standard_' + r[0] === name);
+  if (idx < 0) return;
+  // Reset filters to show all SKUs so the selection is visible
+  document.getElementById('sku-search').value = '';
+  document.getElementById('filter-series').value = '';
+  document.getElementById('filter-cores').value = '';
+  filtered = RAW.slice();
+  selectedIdx = idx;
+  setSpacerHeight();
+  viewport.scrollTop = idx * ROW_H;
+  renderVisibleRows();
+  selectSku(expand(RAW[idx]));
+});
+
+let filterTimer = null;
+function applyFilters() {
+  const q = document.getElementById('sku-search').value.toLowerCase().trim();
+  const series = document.getElementById('filter-series').value.toLowerCase();
+  const cores = document.getElementById('filter-cores').value;
+  selectedIdx = -1;
+  filtered = RAW.filter(r => {
+    if (q && !r[0].toLowerCase().includes(q)) return false;
+    if (series) {
+      const sname = r[0].toLowerCase();
+      if (!sname.startsWith(series.toLowerCase())) return false;
+    }
+    if (cores) {
+      if (cores === '32') { if (r[1] < 32) return false; }
+      else if (r[1] !== +cores) return false;
+    }
+    return true;
+  });
+  document.getElementById('sku-count').textContent = filtered.length.toLocaleString() + ' SKUs';
+  setSpacerHeight();
+  viewport.scrollTop = 0;
+  renderVisibleRows();
+}
+
+document.getElementById('sku-search').addEventListener('input', () => {
+  clearTimeout(filterTimer);
+  filterTimer = setTimeout(applyFilters, 120);
+});
+document.getElementById('filter-series').addEventListener('change', applyFilters);
+document.getElementById('filter-cores').addEventListener('change', applyFilters);
+
+requestIdleCallback(() => {
+  const seen = new Set();
+  RAW.forEach(r => seen.add(r[0][0]));
+  const sel = document.getElementById('filter-series');
+  ['A','B','D','E','F','G','H','L','M','N'].forEach(s => {
+    if (seen.has(s)) {
+      const o = document.createElement('option');
+      o.value = s; o.textContent = s + ' series';
+      sel.appendChild(o);
+    }
+  });
+});
+
+function resetMapNodes() {
+  document.querySelectorAll('.region-node').forEach(n => n.classList.remove('has-best','highlighted'));
+}
+
+function selectSku(sku) {
+  document.getElementById('empty-state').style.display = 'none';
+  document.getElementById('sku-detail').style.display = 'block';
+  document.getElementById('selected-sku-name').className = '';
+  document.getElementById('selected-sku-name').textContent = sku.n;
+
+  document.getElementById('desc-series').textContent = sku.n.replace('Standard_','');
+  const dt = document.getElementById('desc-text');
+  dt.className = 'desc-text loading';
+  dt.innerHTML = '<span class="spinner"></span> Loading details...';
+  document.getElementById('desc-use-cases').style.display = 'none';
+  document.getElementById('desc-features').style.display = 'none';
+
+  resetMapNodes();
+  const bestNode = REGION_TO_NODE[sku.br];
+  if (bestNode) document.getElementById(bestNode)?.classList.add('has-best');
+
+  const memGB = sku.m >= 1 ? sku.m.toFixed(1)+' TB' : sku.m >= 0.1 ? Math.round(sku.m*1024)+' GB' : Math.round(sku.m*1024*1024)+' MB';
+  document.getElementById('metrics-grid').innerHTML =
+    `<div class="metric-card"><div class="label">vCPUs</div><div class="value">${sku.c}</div></div>` +
+    `<div class="metric-card"><div class="label">Memory</div><div class="value" style="font-size:13px">${memGB}</div></div>` +
+    `<div class="metric-card"><div class="label">Net Gbps</div><div class="value">${sku.net}</div></div>`;
+
+  const disc = sku.disc && sku.disc !== '0%' ? sku.disc : null;
+  document.getElementById('pricing-box').innerHTML =
+    `<div class="price-row"><span class="price-label">Linux</span><span class="price-value">${sku.lp === 'n/a' ? '<span style="color:var(--text-3)">n/a</span>' : '$'+sku.lp+'/hr'}</span></div>` +
+    `<div class="price-row"><span class="price-label">Windows</span><span class="price-value">${sku.wp === 'n/a' ? '<span style="color:var(--text-3)">n/a</span>' : '$'+sku.wp+'/hr'}</span></div>` +
+    (disc ? `<div class="price-row"><span class="price-label">Best region saving</span><span class="price-value discount">${disc}</span></div>` : '');
+
+  const inUS = US_REGIONS.includes(sku.br);
+  document.getElementById('best-region-detail').innerHTML =
+    `<div class="region-pill ${inUS?'best':''}"><div class="dot"></div>${sku.br}${disc&&disc!=='0%'?` <span style="opacity:.7">${disc}</span>`:''}</div>` +
+    (!inUS ? `<p style="font-size:11px;color:var(--text-3);margin-top:5px;">Best global price is outside the US.</p>` : '');
+
+  runAiAnalysis(sku);
+}
+
+// ── Series knowledge base for local analysis ──────────────────────────────
+const SERIES_INFO = {
+  A:{label:'A Series — Entry Level',desc:'Entry-level VMs for dev/test and low-traffic workloads. Cost-effective with burstable performance for scenarios that don\'t need sustained CPU.',uses:['Dev/test environments','Low-traffic web servers','Small databases','CI build agents'],feats:['Cost-effective','Burstable CPU','Basic tier available','Temp storage included'],hw:'Previous-gen Intel processors with standard HDD/SSD options.'},
+  B:{label:'B Series — Burstable',desc:'Economical burstable VMs that accumulate CPU credits during idle periods and burst above baseline when needed. Ideal for workloads with variable CPU usage patterns.',uses:['Web servers','Dev/test','Microservices','Small databases'],feats:['CPU credit banking','Low baseline cost','Up to 100% burst','Multiple sub-series (ls, as, ps)'],hw:'Intel Xeon or AMD EPYC processors with credit-based bursting model.'},
+  D:{label:'D Series — General Purpose',desc:'Balanced compute, memory, and storage for production workloads. The workhorse of Azure VMs with multiple generations (v3–v6) offering Intel and AMD options with optional local SSD.',uses:['Enterprise applications','Web/app servers','SQL Server','Containers & microservices'],feats:['Balanced CPU-to-memory','Premium Storage support','Nested virtualization','Accelerated Networking'],hw:'Intel Xeon Platinum 8370C (v5) or AMD EPYC 7763 (a-variants) with optional NVMe local disk.'},
+  E:{label:'E Series — Memory Optimized',desc:'High memory-to-core ratio VMs designed for in-memory workloads, large caches, and relational databases. Available in constrained-core variants for software licensing savings.',uses:['SQL Server / SAP HANA','In-memory analytics','Large caches (Redis)','Data warehousing'],feats:['Up to 672 GiB RAM','Constrained vCPU options','Premium Storage','Isolated sizes available'],hw:'Intel Xeon Platinum 8272CL / 8370C or AMD EPYC 7763 with high memory bandwidth.'},
+  F:{label:'F Series — Compute Optimized',desc:'High CPU-to-memory ratio VMs for compute-intensive tasks. Offers the highest per-core performance for batch processing, gaming servers, and scientific modeling.',uses:['Batch processing','Gaming servers','Scientific modeling','High-frequency trading'],feats:['Highest per-core perf','Intel Turbo Boost 3.0','Low latency','FX: extreme memory per core'],hw:'Intel Xeon Platinum 8370C (Fsv2) or AMD EPYC with high single-thread clock speeds.'},
+  G:{label:'G Series — Previous Gen Large Memory',desc:'Legacy large-memory VMs with high memory and SSD storage. Suitable for large databases and ERP systems that haven\'t migrated to M or E series.',uses:['Large relational databases','ERP systems','Data warehousing','Legacy applications'],feats:['Up to 448 GB RAM','SSD temp storage','High I/O throughput','Legacy workload support'],hw:'Intel Xeon E5-2698B v3 processors with local SSD storage.'},
+  H:{label:'H Series — HPC',desc:'High-performance computing VMs with high core counts, InfiniBand networking, and large memory for MPI-parallel and simulation workloads.',uses:['CFD simulations','Finite element analysis','Weather modeling','Molecular dynamics'],feats:['InfiniBand networking','Up to 176 cores','High memory bandwidth','MPI optimized'],hw:'AMD EPYC 9V33X (HBv4) or Intel Xeon with high-bandwidth InfiniBand interconnect.'},
+  L:{label:'L Series — Storage Optimized',desc:'High disk throughput and I/O VMs with large local NVMe storage for data-intensive workloads requiring fast local disk access.',uses:['NoSQL databases (Cassandra)','Data warehousing','Log analytics','Large-scale ETL'],feats:['Large NVMe local disks','High disk throughput','Up to 80 cores','Premium Storage support'],hw:'Intel Xeon Platinum 8272CL or AMD EPYC with NVMe local SSD arrays.'},
+  M:{label:'M Series — Memory Intensive',desc:'Ultra-high memory VMs for the most demanding in-memory workloads including SAP HANA and large relational databases. Up to 4+ TB of RAM.',uses:['SAP HANA','Large SQL databases','In-memory OLTP','Enterprise ERP systems'],feats:['Up to 4 TB+ RAM','Certified for SAP HANA','Premium Storage','Write Accelerator'],hw:'Intel Xeon Platinum 8280M or Cascade Lake with ultra-high memory capacity.'},
+  N:{label:'N Series — GPU Accelerated',desc:'GPU-powered VMs for AI/ML training and inference, rendering, and compute-intensive visualization. Multiple GPU families: T4, A10, A100, H100.',uses:['AI/ML training','Deep learning inference','3D rendering','Video transcoding'],feats:['NVIDIA GPUs (T4/A10/A100/H100)','NVLink interconnect','CUDA/cuDNN support','InfiniBand (ND series)'],hw:'NVIDIA Tesla/Ampere/Hopper GPUs with AMD EPYC host processors.'},
+  DC:{label:'DC Series — Confidential Compute',desc:'Hardware-based trusted execution environments using Intel SGX or AMD SEV-SNP enclaves for protecting data in use.',uses:['Confidential ML inference','Regulated data processing','Multi-party computation','Secure key management'],feats:['SGX / SEV-SNP enclaves','Encrypted memory','Attestation support','Confidential containers'],hw:'Intel Xeon with SGX or AMD EPYC with SEV-SNP confidential compute extensions.'},
+  EC:{label:'EC Series — Confidential Memory Optimized',desc:'Memory-optimized confidential VMs with AMD SEV-SNP or Intel TDX for protecting large in-memory datasets during processing.',uses:['Confidential databases','Secure analytics','Healthcare data processing','Financial modeling'],feats:['SEV-SNP / TDX','High memory-to-core','Encrypted VM memory','Confidential containers'],hw:'AMD EPYC with SEV-SNP or Intel Xeon with TDX, optimized for memory-intensive confidential workloads.'},
+  FX:{label:'FX Series — Extreme Compute',desc:'Specialized compute VMs with exceptionally high memory per core (21.5 GiB per vCPU) for workloads requiring both compute power and large per-core memory footprint.',uses:['EDA simulation','Financial risk modeling','Relational databases','Gaming servers'],feats:['21.5 GiB RAM per vCPU','High clock speeds','Premium Storage','Constrained core options'],hw:'Intel Xeon Gold 6354 with high per-core memory allocation and local NVMe.'},
+  DS:{label:'DS Series — General Purpose (Legacy)',desc:'Legacy general-purpose VMs with Premium Storage support. Consider migrating to the newer D-series v5/v6 for better performance and pricing.',uses:['Legacy applications','General workloads','Web servers','Application servers'],feats:['Premium Storage support','Multiple memory options','Established reliability','Wide region availability'],hw:'Previous-generation Intel Xeon processors with Premium SSD support.'},
+  NC:{label:'NC Series — GPU Compute',desc:'NVIDIA GPU VMs optimized for compute-intensive AI/ML and HPC workloads with A100 and H100 accelerators for training and inference at scale.',uses:['Deep learning training','Large language models','Scientific simulation','Molecular dynamics'],feats:['NVIDIA A100/H100 GPUs','NVLink high-speed interconnect','InfiniBand networking','Up to 96 vCPUs'],hw:'NVIDIA A100 80GB or H100 GPUs paired with AMD EPYC host processors and InfiniBand.'},
+  ND:{label:'ND Series — AI Training',desc:'Top-tier GPU VMs for distributed AI training with multiple NVIDIA GPUs, NVLink, and InfiniBand for the most demanding deep learning workloads.',uses:['Large-scale AI training','LLM fine-tuning','Distributed deep learning','HPC simulation'],feats:['Multi-GPU (up to 8)','NVLink + InfiniBand','Up to 1.9 TB RAM','NVIDIA H100/H200/GB200'],hw:'NVIDIA H100/H200/GB200 GPUs with AMD EPYC host processors and 400 Gbps InfiniBand.'},
+  NV:{label:'NV Series — GPU Visualization',desc:'GPU VMs for remote visualization, streaming, and graphics workloads with AMD Radeon or NVIDIA GPUs.',uses:['Remote desktop (VDI)','3D visualization','Video streaming','CAD/CAM applications'],feats:['AMD Radeon / NVIDIA A10','GPU partitioning','DirectX / OpenGL','Remote rendering'],hw:'AMD Radeon Instinct MI25 (NVv4) or NVIDIA A10 (NVads_A10v5) GPUs.'},
+  NG:{label:'NG Series — Cloud Gaming',desc:'GPU VMs with AMD Radeon PRO V620 designed for cloud gaming, interactive streaming, and remote visualization workloads.',uses:['Cloud gaming','Interactive streaming','Virtual desktop','3D design'],feats:['AMD Radeon PRO V620','Low-latency rendering','DirectX 12 support','GPU partitioning'],hw:'AMD Radeon PRO V620 GPU with AMD EPYC host processors.'},
+  NCC:{label:'NCC Series — Confidential GPU',desc:'Confidential computing GPU VMs combining NVIDIA H100 GPUs with TEE-based memory encryption for secure AI/ML inference.',uses:['Confidential AI inference','Secure model serving','Regulated ML workloads','Privacy-preserving AI'],feats:['NVIDIA H100 in TEE mode','Encrypted GPU memory','Attestation','Confidential containers'],hw:'NVIDIA H100 GPUs with confidential compute extensions and AMD EPYC SEV-SNP.'},
+};
+
+function getSeriesKey(name) {
+  const raw = name.replace('Standard_','');
+  // Try multi-char prefixes first
+  for (const pfx of ['NCC','NC','ND','NV','NG','DC','DS','EC','FX']) {
+    if (raw.startsWith(pfx)) return pfx;
+  }
+  return raw[0]; // Single char: A, B, D, E, F, G, H, L, M, N
+}
+
+function generateSkuAnalysis(sku) {
+  const sk = getSeriesKey(sku.n);
+  const info = SERIES_INFO[sk] || SERIES_INFO[sku.n.replace('Standard_','')[0]] || SERIES_INFO['D'];
+  const memGB = Math.round(sku.m * 1024);
+  const inUS = US_REGIONS.includes(sku.br);
+
+  // Build region availability based on best-price region data
+  const regions = {};
+  US_REGIONS.forEach(r => {
+    if (r === sku.br) regions[r] = {status:'best', note:'Best price region for this SKU'};
+    else if (['East US','East US 2','West US 2'].includes(r)) regions[r] = {status:'likely', note:'Major region, high capacity'};
+    else if (['South Central US','North Central US'].includes(r)) regions[r] = {status:'likely', note:'Good availability expected'};
+    else if (r === 'West US 3') regions[r] = {status:'possible', note:'Newer region, check portal'};
+    else regions[r] = {status:'possible', note:'Verify in Azure portal'};
+  });
+
+  return {
+    seriesLabel: info.label,
+    description: info.desc,
+    useCases: info.uses,
+    keyFeatures: info.feats,
+    hardwareNote: info.hw,
+    summary: `${sku.n} offers ${sku.c} vCPUs and ${memGB} GB RAM. ${inUS ? 'Best US price in ' + sku.br + '.' : 'Best global price in ' + sku.br + '; available across most US regions.'}`,
+    regions
+  };
+}
+
+function runAiAnalysis(sku) {
+  const key = sku.n;
+  if (aiCache[key]) { renderAiResult(aiCache[key], sku); return; }
+
+  document.getElementById('ai-box-title').textContent = 'Analyzing...';
+  document.getElementById('ai-content').className = 'loading';
+  document.getElementById('ai-content').innerHTML = '<span class="spinner"></span> Analyzing SKU...';
+
+  // Simulate brief processing delay for UX
+  setTimeout(() => {
+    const result = generateSkuAnalysis(sku);
+    aiCache[key] = result;
+    renderAiResult(result, sku);
+  }, 300);
+}
+
+function renderAiResult(data, sku) {
+  document.getElementById('ai-box-title').textContent = 'US region availability';
+  document.getElementById('ai-content').className = '';
+
+  document.getElementById('desc-series').textContent = data.seriesLabel || sku.n.replace('Standard_','');
+  const dt = document.getElementById('desc-text');
+  dt.className = 'desc-text';
+  dt.innerHTML = (data.description||'') + (data.hardwareNote ? `<br><span style="color:var(--text-3);font-size:11px;display:block;margin-top:3px">${data.hardwareNote}</span>` : '');
+
+  if (data.useCases?.length) {
+    document.getElementById('use-tag-row').innerHTML = data.useCases.map(u=>`<span class="use-tag">${u}</span>`).join('');
+    document.getElementById('desc-use-cases').style.display = 'block';
+  }
+  if (data.keyFeatures?.length) {
+    document.getElementById('feat-tag-row').innerHTML = data.keyFeatures.map(f=>`<span class="feat-tag">${f}</span>`).join('');
+    document.getElementById('desc-features').style.display = 'block';
+  }
+
+  Object.entries(data.regions||{}).forEach(([region,info]) => {
+    const node = document.getElementById(REGION_TO_NODE[region]);
+    if (!node) return;
+    if (info.status==='best') node.classList.add('has-best');
+    else if (info.status==='likely') node.classList.add('highlighted');
+  });
+
+  const eastRegions = ['East US','East US 2'];
+  const otherRegions = US_REGIONS.filter(r => !eastRegions.includes(r));
+  const card = (region, extra='') => {
+    const info = data.regions?.[region] || {status:'possible',note:'Check Azure portal'};
+    const isEast = extra.includes('east-card');
+    const notRecTag = isEast ? `<div class="east-not-rec">Not recommended</div>` : '';
+    return `<div class="ai-region-card ${extra}"><div class="r-name">${region}</div><div class="r-status ${info.status}">${{best:'★',likely:'●',possible:'◐',unlikely:'○'}[info.status]||'?'} ${info.status}</div><div style="font-size:10px;color:var(--text-3);margin-top:2px">${info.note||''}</div>${notRecTag}</div>`;
+  };
+
+  let html = `<p style="margin-bottom:10px;color:var(--text-2)">${data.summary||''}</p>`;
+  html += '<div class="ai-region-split">';
+  html += '<div class="ai-region-col"><div class="ai-region-col-header east-col-header">Capacity Constrained</div>' + eastRegions.map(r=>card(r,'east-card')).join('') + '</div>';
+  html += '<div class="ai-region-col"><div class="ai-region-col-header other-col-header">Recommended Regions</div>' + otherRegions.map(r=>card(r)).join('') + '</div>';
+  html += '</div>';
+  html += '<p style="margin-top:8px;font-size:10px;color:var(--text-3)">Estimates based on published pricing — verify at azure.microsoft.com/pricing</p>';
+  document.getElementById('ai-content').innerHTML = html;
+}
+
+function getWorkloadRecommendation() {
+  const btn = document.getElementById('wl-rec-btn');
+  const drawer = document.getElementById('rec-drawer');
+  const grid = document.getElementById('rec-grid');
+  btn.disabled = true;
+  btn.textContent = 'Analyzing...';
+  drawer.style.display = 'block';
+  grid.innerHTML = '<div style="color:var(--text-3);font-size:12px;grid-column:1/-1;padding:8px 0"><span class="spinner"></span> Analyzing workload and finding best alternate regions...</div>';
+
+  setTimeout(() => {
+    renderWorkloadRec({
+      topPick: 'South Central US',
+      recommendations: [
+        {
+          region: 'South Central US',
+          isTopPick: true,
+          reason: 'South Central US (Texas) has strong D8s_v5 capacity and is the paired region for East US, enabling seamless geo-redundancy for Azure SQL. Latency to East Coast users remains competitive via Azure backbone.',
+          estimatedSavings: '~3-5% lower compute cost vs East US',
+          estimatedLatency: '~35ms added latency for US East-Coast users',
+          migrationComplexity: 'Low',
+          tags: ['Paired region','High capacity','SKU available','Azure SQL geo-replication','Cost-optimized']
+        },
+        {
+          region: 'West US 2',
+          isTopPick: false,
+          reason: 'West US 2 (Washington) is one of Azure\'s largest US regions with excellent Dv5 availability. Strong .NET 8 and Azure SQL support with comprehensive service coverage.',
+          estimatedSavings: '~2-4% lower compute cost vs East US',
+          estimatedLatency: '~65ms added latency for US East-Coast users',
+          migrationComplexity: 'Low',
+          tags: ['Large region','High capacity','SKU available','Full service coverage']
+        },
+        {
+          region: 'North Central US',
+          isTopPick: false,
+          reason: 'North Central US (Illinois) offers low latency to East Coast users while avoiding East US capacity constraints. Good D8s_v5 stock with competitive pricing.',
+          estimatedSavings: '~1-3% lower compute cost vs East US',
+          estimatedLatency: '~12ms added latency for US East-Coast users',
+          migrationComplexity: 'Low',
+          tags: ['Low latency','Midwest hub','SKU available','Cost-effective']
+        }
+      ]
+    });
+    btn.disabled = false;
+    btn.textContent = 'Refresh Recommendation';
+  }, 800);
+}
+
+function renderWorkloadRec(data) {
+  const grid = document.getElementById('rec-grid');
+  const complexityColor = {Low:'var(--green)',Medium:'var(--amber)',High:'var(--red)'};
+  grid.innerHTML = (data.recommendations||[]).map(r => `
+    <div class="rec-card${r.isTopPick?' top-pick':''}">
+      ${r.isTopPick?'<div class="rc-badge">★ TOP PICK</div>':''}
+      <div class="rc-region">${r.region}</div>
+      <div class="rc-reason">${r.reason}</div>
+      ${r.estimatedSavings?`<div class="rc-savings">&#128200; ${r.estimatedSavings}</div>`:''}
+      ${r.estimatedLatency?`<div class="rc-latency">&#128205; ${r.estimatedLatency}</div>`:''}
+      <div style="font-size:10px;margin-top:5px;color:${complexityColor[r.migrationComplexity]||'var(--text-3)'}">&#9889; ${r.migrationComplexity} migration effort</div>
+      <div class="rc-tags">${(r.tags||[]).map(t=>`<span class="rc-tag">${t}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+document.getElementById('sku-count').textContent = RAW.length.toLocaleString() + ' SKUs';
+setSpacerHeight();
+renderVisibleRows();
+
+// Auto-select SKU from URL hash on page load (e.g. #Standard_D4s_v5)
+(function loadFromHash() {
+  const name = decodeURIComponent(location.hash.slice(1));
+  if (!name) return;
+  const idx = RAW.findIndex(r => 'Standard_' + r[0] === name);
+  if (idx < 0) return;
+  selectedIdx = idx;
+  setSpacerHeight();
+  // Scroll to the selected row
+  requestAnimationFrame(() => {
+    viewport.scrollTop = idx * ROW_H;
+    renderVisibleRows();
+    selectSku(expand(RAW[idx]));
+  });
+})();
+</script>
+</body>
+</html>

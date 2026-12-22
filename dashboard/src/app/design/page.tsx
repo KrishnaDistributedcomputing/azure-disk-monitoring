@@ -70,14 +70,14 @@ export default function DesignDocPage() {
               <p className="text-sm text-slate-300 leading-relaxed">This document describes the detailed design of the Azure Disk Performance Monitoring Proof of Concept. The solution has evolved from a disk monitoring POC into a <strong className="text-white">comprehensive Azure subscription management platform</strong> with 14 interactive pages covering resource monitoring, cost management, billing analytics, Azure Advisor integration, and operational intelligence — all deployed as a static web app.</p>
               <h3 className="text-lg font-semibold text-white">1.2 Scope</h3>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="rounded-lg bg-emerald-500/10 border border-emerald-500/20 p-4"><h4 className="text-xs font-bold text-emerald-400 uppercase">In Scope</h4><ul className="mt-2 space-y-1 text-xs text-slate-300"><li>• 5 VMs across 3 families (D, E, L-series) — currently deallocated</li><li>• 5 disk types (Premium SSD, PremV2, Standard SSD, HDD, Ultra)</li><li>• 209 total resources across 21 Azure service types</li><li>• 14-page Next.js dashboard with corporate navy theme</li><li>• Real-time billing (6-month history, daily spend, cost anomaly detection)</li><li>• Azure Advisor: 359 recommendations across 4 WAF pillars</li><li>• Tag-based cost management with governance compliance</li><li>• Service Explorer with clickable drill-down into all 21 service types</li><li>• Workload mapping: 10 logical workloads across 28 resource groups</li><li>• FinOps analysis with PAYG vs RI comparisons</li><li>• AI Disk Advisor with conversational Q&amp;A</li><li>• Official Azure SVG icons throughout</li><li>• 29 guest-level + 42 platform-level disk metrics</li><li>• 17 KQL queries, FIO/DiskSpd benchmark suite</li></ul></div>
+                <div className="rounded-lg bg-emerald-500/10 border border-emerald-500/20 p-4"><h4 className="text-xs font-bold text-emerald-400 uppercase">In Scope</h4><ul className="mt-2 space-y-1 text-xs text-slate-300"><li>• 2 VMs: one consolidated Linux FIO host and one Windows DiskSpd host</li><li>• 5 disk types (Premium SSD, PremV2, Standard SSD, HDD, Ultra)</li><li>• 209 total resources across 21 Azure service types</li><li>• 14-page Next.js dashboard with corporate navy theme</li><li>• Real-time billing (6-month history, daily spend, cost anomaly detection)</li><li>• Azure Advisor: 359 recommendations across 4 WAF pillars</li><li>• Tag-based cost management with governance compliance</li><li>• Service Explorer with clickable drill-down into all 21 service types</li><li>• Workload mapping: 10 logical workloads across 28 resource groups</li><li>• FinOps analysis with PAYG vs RI comparisons</li><li>• AI Disk Advisor with conversational Q&amp;A</li><li>• Official Azure SVG icons throughout</li><li>• 29 guest-level + 42 platform-level disk metrics</li><li>• 17 KQL queries, FIO/DiskSpd benchmark suite</li></ul></div>
                 <div className="rounded-lg bg-red-500/10 border border-red-500/20 p-4"><h4 className="text-xs font-bold text-red-400 uppercase">Out of Scope</h4><ul className="mt-2 space-y-1 text-xs text-slate-300"><li>• Production security hardening</li><li>• Azure Policy / RBAC / Private Link</li><li>• Automated alerting and incident response</li><li>• Application-layer monitoring</li><li>• Multi-region deployment</li><li>• Live Azure OpenAI integration (uses local knowledge base)</li></ul></div>
               </div>
               <h3 className="text-lg font-semibold text-white">1.3 High-Level Architecture</h3>
               <Mermaid id="overview-arch" chart={`graph LR
   subgraph Subscription["Azure Subscription (209 resources)"]
-    VM["5 VMs<br/>D4s, D8s, E4s, L8s<br/>(Deallocated)"]
-    DISK["13 Managed Disks<br/>5 types"]
+    VM["2 VMs<br/>Linux FIO + Windows DiskSpd<br/>(Auto-shutdown)"]
+    DISK["10 Managed Disks<br/>5 types"]
     AKS["4 AKS Clusters"]
     CAPP["15 Container Apps"]
     ACR["15 Container Registries"]
@@ -118,7 +118,7 @@ export default function DesignDocPage() {
                 { decision: 'Azure Resource Graph for service inventory', rationale: '209 resources indexed with type, location, SKU, creation date. Sub-second query performance.' },
                 { decision: 'Azure Advisor API for recommendations', rationale: '359 recommendations across 4 WAF pillars. Integrated into dedicated page with category/impact filters.' },
                 { decision: 'Tag-based cost governance', rationale: 'Tag compliance tracking (55%), untagged RG identification, Azure Policy recommendations for enforcement.' },
-                { decision: 'VMs deallocated by default', rationale: 'POC VMs cost $0 compute when deallocated. Only disk storage costs apply (~$77/mo vs ~$1,507/mo running).' },
+                { decision: 'Lowest practical VM count', rationale: 'All Linux disk benchmarks share one Linux FIO host, while Windows DiskSpd keeps the required Windows host. This cuts VM count from 5 to 2 without dropping disk-type coverage.' },
               ].map((d, i) => (
                 <div key={i} className="rounded-lg border border-slate-700 bg-slate-800/50 p-4">
                   <div className="text-sm font-semibold text-white">{d.decision}</div>
@@ -135,19 +135,16 @@ export default function DesignDocPage() {
               <Mermaid id="infra-topo" chart={`graph TB
   subgraph RG["rg-diskmon-poc-eastus2"]
     VNET["VNet 10.200.0.0/16"] --> SNET["Subnet 10.200.1.0/24"]
-    SNET --> VM1["vm-diskmon-dsv5-01<br/>D4s_v5 • Linux"]
-    SNET --> VM2["vm-diskmon-dsv5-02<br/>D8s_v5 • Linux"]
-    SNET --> VM3["vm-diskmon-esv5-01<br/>E4s_v5 • Linux • Zone 1"]
-    SNET --> VM4["vm-diskmon-lsv3-01<br/>L8s_v3 • Linux • Zone 1"]
-    SNET --> VM5["vm-diskmon-dsv5-03<br/>D4s_v5 • Windows"]
-    VM1 --- D1A["P15 PremSSD 256G"]
-    VM1 --- D1B["E15 StdSSD 256G"]
-    VM2 --- D2A["P20 PremSSD 512G"]
-    VM2 --- D2B["S20 StdHDD 512G"]
-    VM3 --- D3["PremSSDv2 256G<br/>5K IOPS • 200MB/s"]
-    VM4 --- D4A["Ultra 256G<br/>10K IOPS • 400MB/s"]
-    VM4 --- D4B["P15 PremSSD 256G"]
-    VM5 --- D5["P15 PremSSD 256G"]
+    SNET --> VM1["vm-diskmon-dsv5-01<br/>D4s_v5 • Linux • Zone 1"]
+    SNET --> VM2["vm-diskmon-dsv5-03<br/>D2s_v5 • Windows"]
+    VM1 --- D1A["P6 PremSSD 64G"]
+    VM1 --- D1B["E6 StdSSD 64G"]
+    VM1 --- D2A["P6 PremSSD 64G"]
+    VM1 --- D2B["S6 StdHDD 64G"]
+    VM1 --- D3["PremSSDv2 64G<br/>3K IOPS • 125MB/s"]
+    VM1 --- D4A["Ultra 64G<br/>3K IOPS • 125MB/s"]
+    VM1 --- D4B["P6 PremSSD 64G"]
+    VM2 --- D5["P6 PremSSD 64G"]
     LAW["Log Analytics Workspace"]
     DCR["Data Collection Rule"]
     GRAF["Managed Grafana"]
@@ -359,7 +356,7 @@ export default function DesignDocPage() {
               <div className="space-y-2">{[
                 { op: 'Deallocate all VMs', cmd: 'az vm deallocate -g rg-diskmon-poc-eastus2 --ids $(az vm list -g rg-diskmon-poc-eastus2 --query "[].id" -o tsv)' },
                 { op: 'Start all VMs', cmd: 'az vm start -g rg-diskmon-poc-eastus2 --ids $(az vm list -g rg-diskmon-poc-eastus2 --query "[].id" -o tsv)' },
-                { op: 'Detach Ultra Disk', cmd: 'az vm disk detach -g rg-diskmon-poc-eastus2 --vm-name vm-diskmon-lsv3-01 -n disk-diskmon-lsv3-01-ultra-256' },
+                { op: 'Detach Ultra Disk', cmd: 'az vm disk detach -g rg-diskmon-poc-eastus2 --vm-name vm-diskmon-dsv5-01 -n disk-diskmon-lsv3-01-ultra-64' },
                 { op: 'Check monthly spend', cmd: 'az consumption usage list -g rg-diskmon-poc-eastus2 --query "sum([].pretaxCost)" -o tsv' },
                 { op: 'Redeploy dashboard', cmd: 'cd dashboard && npm run build:static && swa deploy --app-location out --env production' },
                 { op: 'Full teardown', cmd: 'az group delete -n rg-diskmon-poc-eastus2 --yes --no-wait' },

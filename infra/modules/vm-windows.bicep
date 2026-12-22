@@ -36,6 +36,17 @@ param vmFamily string
 @description('VM purpose tag value')
 param vmPurpose string
 
+@description('OS disk SKU')
+@allowed([
+  'StandardSSD_LRS'
+  'Premium_LRS'
+])
+param osDiskSku string = 'StandardSSD_LRS'
+
+@description('OS disk size in GiB')
+@minValue(128)
+param osDiskSizeGb int = 128
+
 // ---------- NIC ----------
 resource nic 'Microsoft.Network/networkInterfaces@2023-11-01' = {
   name: 'nic-${vmName}'
@@ -90,9 +101,9 @@ resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
         name: 'osdisk-${vmName}'
         createOption: 'FromImage'
         managedDisk: {
-          storageAccountType: 'Premium_LRS'
+          storageAccountType: osDiskSku
         }
-        diskSizeGB: 128
+        diskSizeGB: osDiskSizeGb
       }
     }
     networkProfile: {

@@ -38,7 +38,7 @@ const WORKLOADS: Workload[] = [
   {
     id: 'disk-monitoring',
     name: 'Disk Performance Monitoring POC',
-    description: 'Azure Disk performance monitoring with 5 VMs (Linux + Windows), 13 managed disks across 5 types, Azure Monitor Agent, Log Analytics, Grafana dashboards, and a Next.js static web app.',
+    description: 'Azure Disk performance monitoring with 2 VMs (Linux FIO + Windows DiskSpd), 10 managed disks across 5 types, Azure Monitor Agent, Log Analytics, Grafana dashboards, and a Next.js static web app.',
     environment: 'POC',
     category: 'Monitoring',
     icon: '📊',
@@ -47,10 +47,10 @@ const WORKLOADS: Workload[] = [
       { name: 'rg-diskmon-poc-eastus2', location: 'East US 2', cost: 98.44, resourceCount: 41 },
     ],
     resources: [
-      { type: 'Virtual Machines', name: 'D4s_v5 ×2, D8s_v5, E4s_v5, L8s_v3', count: 5 },
-      { type: 'Managed Disks', name: '8 data + 5 OS (Prem, PremV2, StdSSD, HDD, Ultra)', count: 13 },
-      { type: 'VM Extensions', name: 'AMA ×4, DependencyAgent ×3, DiskSpd ×1', count: 10 },
-      { type: 'NICs', name: 'One per VM', count: 5 },
+      { type: 'Virtual Machines', name: 'D4s_v5 Linux, D2s_v5 Windows', count: 2 },
+      { type: 'Managed Disks', name: '8 data + 2 OS (Prem, PremV2, StdSSD, HDD, Ultra)', count: 10 },
+      { type: 'VM Extensions', name: 'AMA ×2, DiskSpd ×1', count: 3 },
+      { type: 'NICs', name: 'One per VM', count: 2 },
       { type: 'Log Analytics Workspace', name: 'law-diskmon-poc-eastus2', count: 1 },
       { type: 'Data Collection Rule', name: 'dcr-diskmon-perf-poc', count: 1 },
       { type: 'Managed Grafana', name: 'grafana-diskmon-poc', count: 1 },

@@ -207,7 +207,7 @@ export default function Dashboard() {
               <StatCard
                 title="Total VMs Monitored"
                 value={overview.totalVMs}
-                subtitle="5 VMs across 3 families"
+                subtitle="2 VMs, 5 disk types"
                 icon={<ServerIcon />}
                 color="blue"
               />

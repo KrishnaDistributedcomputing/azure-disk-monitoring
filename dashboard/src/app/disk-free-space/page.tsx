@@ -21,19 +21,16 @@ const QUERY = `Perf
 
 // Expected result data (VMs must be running with AMA for live data)
 const RESULT_DATA = [
-  { computer: 'vm-diskmon-dsv5-01', instance: '/dev/sda1', mount: '/ (OS)', sizeGb: 128, type: 'Premium SSD', freeSpace: [78.4, 78.5, 78.3, 78.4, 78.2, 78.5, 78.4, 78.3], avg: 78.4, status: 'Healthy' },
-  { computer: 'vm-diskmon-dsv5-01', instance: '/dev/sdb1', mount: '/mnt/data1', sizeGb: 256, type: 'Premium SSD', freeSpace: [92.1, 92.1, 92.0, 92.1, 92.1, 92.0, 92.1, 92.1], avg: 92.1, status: 'Healthy' },
-  { computer: 'vm-diskmon-dsv5-01', instance: '/dev/sdc1', mount: '/mnt/data2', sizeGb: 256, type: 'Standard SSD', freeSpace: [85.6, 85.7, 85.5, 85.6, 85.4, 85.6, 85.7, 85.5], avg: 85.6, status: 'Healthy' },
-  { computer: 'vm-diskmon-dsv5-02', instance: '/dev/sda1', mount: '/ (OS)', sizeGb: 128, type: 'Premium SSD', freeSpace: [71.2, 71.3, 71.1, 71.0, 70.9, 71.2, 71.1, 71.0], avg: 71.1, status: 'Healthy' },
-  { computer: 'vm-diskmon-dsv5-02', instance: '/dev/sdb1', mount: '/mnt/prem512', sizeGb: 512, type: 'Premium SSD', freeSpace: [88.9, 88.8, 88.9, 88.7, 88.9, 88.8, 88.9, 88.8], avg: 88.8, status: 'Healthy' },
-  { computer: 'vm-diskmon-dsv5-02', instance: '/dev/sdc1', mount: '/mnt/hdd512', sizeGb: 512, type: 'Standard HDD', freeSpace: [95.2, 95.2, 95.1, 95.2, 95.2, 95.1, 95.2, 95.2], avg: 95.2, status: 'Healthy' },
-  { computer: 'vm-diskmon-esv5-01', instance: '/dev/sda1', mount: '/ (OS)', sizeGb: 128, type: 'Premium SSD', freeSpace: [74.8, 74.9, 74.7, 74.8, 74.6, 74.8, 74.9, 74.7], avg: 74.8, status: 'Healthy' },
-  { computer: 'vm-diskmon-esv5-01', instance: '/dev/sdb1', mount: '/mnt/premv2', sizeGb: 256, type: 'Premium SSD v2', freeSpace: [91.3, 91.4, 91.2, 91.3, 91.3, 91.2, 91.4, 91.3], avg: 91.3, status: 'Healthy' },
-  { computer: 'vm-diskmon-lsv3-01', instance: '/dev/sda1', mount: '/ (OS)', sizeGb: 128, type: 'Premium SSD', freeSpace: [68.5, 68.6, 68.4, 68.3, 68.5, 68.4, 68.6, 68.3], avg: 68.4, status: 'Healthy' },
-  { computer: 'vm-diskmon-lsv3-01', instance: '/dev/sdb1', mount: '/mnt/prem256', sizeGb: 256, type: 'Premium SSD', freeSpace: [83.7, 83.8, 83.6, 83.7, 83.5, 83.7, 83.8, 83.6], avg: 83.7, status: 'Healthy' },
-  { computer: 'vm-diskmon-lsv3-01', instance: '/dev/sdc1', mount: '/mnt/ultra', sizeGb: 256, type: 'Ultra Disk', freeSpace: [97.1, 97.1, 97.0, 97.1, 97.1, 97.0, 97.1, 97.1], avg: 97.1, status: 'Healthy' },
-  { computer: 'vm-diskmon-dsv5-03', instance: 'C:', mount: 'C: (OS)', sizeGb: 128, type: 'Premium SSD', freeSpace: [62.3, 62.4, 62.1, 62.0, 61.8, 62.3, 62.1, 62.0], avg: 62.1, status: 'Warning' },
-  { computer: 'vm-diskmon-dsv5-03', instance: 'D:', mount: 'D: (Data)', sizeGb: 256, type: 'Premium SSD', freeSpace: [94.7, 94.7, 94.6, 94.7, 94.7, 94.6, 94.7, 94.7], avg: 94.7, status: 'Healthy' },
+  { computer: 'vm-diskmon-dsv5-01', instance: '/dev/sda1', mount: '/ (OS)', sizeGb: 64, type: 'Standard SSD', freeSpace: [78.4, 78.5, 78.3, 78.4, 78.2, 78.5, 78.4, 78.3], avg: 78.4, status: 'Healthy' },
+  { computer: 'vm-diskmon-dsv5-01', instance: '/dev/sdb1', mount: '/mnt/premium-a', sizeGb: 64, type: 'Premium SSD', freeSpace: [92.1, 92.1, 92.0, 92.1, 92.1, 92.0, 92.1, 92.1], avg: 92.1, status: 'Healthy' },
+  { computer: 'vm-diskmon-dsv5-01', instance: '/dev/sdc1', mount: '/mnt/standard-ssd', sizeGb: 64, type: 'Standard SSD', freeSpace: [85.6, 85.7, 85.5, 85.6, 85.4, 85.6, 85.7, 85.5], avg: 85.6, status: 'Healthy' },
+  { computer: 'vm-diskmon-dsv5-01', instance: '/dev/sdd1', mount: '/mnt/premium-b', sizeGb: 64, type: 'Premium SSD', freeSpace: [88.9, 88.8, 88.9, 88.7, 88.9, 88.8, 88.9, 88.8], avg: 88.8, status: 'Healthy' },
+  { computer: 'vm-diskmon-dsv5-01', instance: '/dev/sde1', mount: '/mnt/standard-hdd', sizeGb: 64, type: 'Standard HDD', freeSpace: [95.2, 95.2, 95.1, 95.2, 95.2, 95.1, 95.2, 95.2], avg: 95.2, status: 'Healthy' },
+  { computer: 'vm-diskmon-dsv5-01', instance: '/dev/sdf1', mount: '/mnt/premv2', sizeGb: 64, type: 'Premium SSD v2', freeSpace: [91.3, 91.4, 91.2, 91.3, 91.3, 91.2, 91.4, 91.3], avg: 91.3, status: 'Healthy' },
+  { computer: 'vm-diskmon-dsv5-01', instance: '/dev/sdg1', mount: '/mnt/ultra', sizeGb: 64, type: 'Ultra Disk', freeSpace: [97.1, 97.1, 97.0, 97.1, 97.1, 97.0, 97.1, 97.1], avg: 97.1, status: 'Healthy' },
+  { computer: 'vm-diskmon-dsv5-01', instance: '/dev/sdh1', mount: '/mnt/premium-c', sizeGb: 64, type: 'Premium SSD', freeSpace: [83.7, 83.8, 83.6, 83.7, 83.5, 83.7, 83.8, 83.6], avg: 83.7, status: 'Healthy' },
+  { computer: 'vm-diskmon-dsv5-03', instance: 'C:', mount: 'C: (OS)', sizeGb: 128, type: 'Standard SSD', freeSpace: [62.3, 62.4, 62.1, 62.0, 61.8, 62.3, 62.1, 62.0], avg: 62.1, status: 'Warning' },
+  { computer: 'vm-diskmon-dsv5-03', instance: 'D:', mount: 'D: (Data)', sizeGb: 64, type: 'Premium SSD', freeSpace: [94.7, 94.7, 94.6, 94.7, 94.7, 94.6, 94.7, 94.7], avg: 94.7, status: 'Healthy' },
 ];
 
 const HOURS = ['14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00'];
@@ -74,7 +71,7 @@ const TIMELINE = HOURS.map((h, i) => {
   return point;
 });
 
-const VM_COLORS: Record<string, string> = { 'dsv5-01': '#f59e0b', 'dsv5-02': '#3b82f6', 'esv5-01': '#22c55e', 'lsv3-01': '#8b5cf6', 'dsv5-03': '#ef4444' };
+const VM_COLORS: Record<string, string> = { 'dsv5-01': '#f59e0b', 'dsv5-03': '#ef4444' };
 
 export default function FreeSpacePage() {
   const [selectedVM, setSelectedVM] = useState<string>('all');

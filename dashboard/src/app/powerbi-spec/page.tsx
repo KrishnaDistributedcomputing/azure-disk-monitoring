@@ -15,7 +15,7 @@ const DATASETS = [
     source: 'Log Analytics (KQL export)',
     refresh: 'Every 15 minutes (DirectQuery) or 1 hour (Import)',
     tables: ['Perf_IOPS', 'Perf_Throughput', 'Perf_Latency', 'Perf_QueueDepth', 'Perf_Capacity'],
-    rows: '~2.5M rows/month (5 VMs × 13 disks × 60 samples/hr × 730 hrs)',
+    rows: '~876K rows/month (2 VMs × 10 disks × 60 samples/hr × 730 hrs)',
     measures: ['Avg IOPS', 'Max IOPS', 'P95 Latency', 'Throughput MB/s', 'IOPS Consumed %', 'Burst Credits Remaining'],
   },
   {
@@ -1136,7 +1136,7 @@ export default function PowerBISpecPage() {
           <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-5">
             <h3 className="text-base font-bold text-emerald-300 mb-2">Recommendation for This Project</h3>
             <p className="text-sm text-slate-300 leading-relaxed">
-              For the Disk Monitoring POC with 5 VMs, 13 disks, and a ~500 MB dataset: start with <strong className="text-white">Power BI Pro</strong> ($9.99/user/mo) for a small team.
+              For the Disk Monitoring POC with 2 VMs, 10 disks, and a smaller telemetry dataset: start with <strong className="text-white">Power BI Pro</strong> ($9.99/user/mo) for a small team.
               If viewer count exceeds 10 or you need embedding, switch to <strong className="text-white">Fabric F2</strong> ($262/mo, pause when not in use).
               For enterprise rollout with Copilot, target <strong className="text-white">Fabric F64</strong> (unlimited viewers, DirectLake, AI).
             </p>

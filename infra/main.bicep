@@ -31,6 +31,19 @@ param deploymentTimestamp string = utcNow('yyyyMMddHHmm')
 @description('Enable deletion lock to prevent accidental resource group deletion')
 param enableDeletionLock bool = true
 
+@description('Benchmark data disk capacity in GiB. 64 GiB maps to lower-cost P6/E6/S6 tiers.')
+@minValue(64)
+param benchmarkDiskSizeGb int = 64
+
+@description('Enable daily auto-shutdown for benchmark VMs to reduce idle compute cost')
+param enableVmAutoShutdown bool = true
+
+@description('Daily VM shutdown time in HHMM 24-hour format')
+param vmAutoShutdownTime string = '1900'
+
+@description('Windows time zone ID for VM auto-shutdown')
+param vmAutoShutdownTimeZone string = 'UTC'
+
 // ======================== Variables ========================
 
 var commonTags = {
@@ -79,7 +92,7 @@ module logAnalytics 'modules/log-analytics.bicep' = {
     tags: commonTags
     workspaceName: 'law-${project}-${environment}-${location}'
     retentionDays: 30
-    dailyCapGb: 5
+    dailyCapGb: 1
   }
 }
 
@@ -120,9 +133,9 @@ module resourceLock 'modules/resource-lock.bicep' = {
   }
 }
 
-// ======================== Linux VMs ========================
+// ======================== Virtual Machines ========================
 
-// VM 1: D4s_v5 — General Purpose baseline
+// VM 1: Linux FIO host for all Linux disk benchmarks
 module vmDsv5_01 'modules/vm-linux.bicep' = {
   name: 'deploy-vm-dsv5-01'
   scope: rg
@@ -136,69 +149,13 @@ module vmDsv5_01 'modules/vm-linux.bicep' = {
     dcrId: dcr.outputs.dcrId
     workspaceId: logAnalytics.outputs.workspaceId
     vmFamily: 'D-series'
-    vmPurpose: 'general-purpose-baseline'
-  }
-}
-
-// VM 2: D8s_v5 — General Purpose larger size
-module vmDsv5_02 'modules/vm-linux.bicep' = {
-  name: 'deploy-vm-dsv5-02'
-  scope: rg
-  params: {
-    location: location
-    tags: commonTags
-    vmName: 'vm-${project}-dsv5-02'
-    vmSize: 'Standard_D8s_v5'
-    subnetId: network.outputs.subnetId
-    adminSshPublicKey: adminSshPublicKey
-    dcrId: dcr.outputs.dcrId
-    workspaceId: logAnalytics.outputs.workspaceId
-    vmFamily: 'D-series'
-    vmPurpose: 'general-purpose-scaleup'
-  }
-}
-
-// VM 3: E4s_v5 — Memory Optimized
-module vmEsv5_01 'modules/vm-linux.bicep' = {
-  name: 'deploy-vm-esv5-01'
-  scope: rg
-  params: {
-    location: location
-    tags: commonTags
-    vmName: 'vm-${project}-esv5-01'
-    vmSize: 'Standard_E4s_v5'
-    subnetId: network.outputs.subnetId
-    adminSshPublicKey: adminSshPublicKey
-    dcrId: dcr.outputs.dcrId
-    workspaceId: logAnalytics.outputs.workspaceId
-    vmFamily: 'E-series'
-    vmPurpose: 'memory-optimized-comparison'
-    zone: '1'
-  }
-}
-
-// VM 4: L8s_v3 — Storage Optimized
-module vmLsv3_01 'modules/vm-linux.bicep' = {
-  name: 'deploy-vm-lsv3-01'
-  scope: rg
-  params: {
-    location: location
-    tags: commonTags
-    vmName: 'vm-${project}-lsv3-01'
-    vmSize: 'Standard_L8s_v3'
-    subnetId: network.outputs.subnetId
-    adminSshPublicKey: adminSshPublicKey
-    dcrId: dcr.outputs.dcrId
-    workspaceId: logAnalytics.outputs.workspaceId
-    vmFamily: 'L-series'
-    vmPurpose: 'storage-optimized-comparison'
+    vmPurpose: 'consolidated-linux-fio-benchmark-host'
     zone: '1'
     ultraSSDEnabled: true
   }
 }
 
-// ======================== Windows VM ========================
-
+// VM 2: Windows DiskSpd host
 module vmDsv5_03_win 'modules/vm-windows.bicep' = {
   name: 'deploy-vm-dsv5-03'
   scope: rg
@@ -206,7 +163,7 @@ module vmDsv5_03_win 'modules/vm-windows.bicep' = {
     location: location
     tags: commonTags
     vmName: 'vm-${project}-dsv5-03'
-    vmSize: 'Standard_D4s_v5'
+    vmSize: 'Standard_D2s_v5'
     subnetId: network.outputs.subnetId
     adminPassword: adminPassword
     dcrId: dcr.outputs.dcrId
@@ -216,89 +173,115 @@ module vmDsv5_03_win 'modules/vm-windows.bicep' = {
   }
 }
 
+// ======================== VM Auto-shutdown ========================
+
+module shutdownDsv5_01 'modules/vm-auto-shutdown.bicep' = {
+  name: 'shutdown-vm-dsv5-01'
+  scope: rg
+  params: {
+    enabled: enableVmAutoShutdown
+    vmName: vmDsv5_01.outputs.vmName
+    vmId: vmDsv5_01.outputs.vmId
+    dailyShutdownTime: vmAutoShutdownTime
+    timeZoneId: vmAutoShutdownTimeZone
+  }
+}
+
+module shutdownDsv5_03Win 'modules/vm-auto-shutdown.bicep' = {
+  name: 'shutdown-vm-dsv5-03'
+  scope: rg
+  params: {
+    enabled: enableVmAutoShutdown
+    vmName: vmDsv5_03_win.outputs.vmName
+    vmId: vmDsv5_03_win.outputs.vmId
+    dailyShutdownTime: vmAutoShutdownTime
+    timeZoneId: vmAutoShutdownTimeZone
+  }
+}
+
 // ======================== Managed Data Disks ========================
 
-// Disk 1: Premium SSD P15 (256 GiB) → vm-dsv5-01
+// Disk 1: Premium SSD P6 (64 GiB default) → consolidated Linux host
 module diskDsv5_01_premSsd 'modules/managed-disk.bicep' = {
   name: 'deploy-disk-dsv5-01-premssd'
   scope: rg
   params: {
     location: location
     tags: commonTags
-    diskName: 'disk-${project}-dsv5-01-premssd-256'
+    diskName: 'disk-${project}-dsv5-01-premssd-${benchmarkDiskSizeGb}'
     diskSku: 'Premium_LRS'
-    diskSizeGb: 256
+    diskSizeGb: benchmarkDiskSizeGb
     vmName: 'vm-${project}-dsv5-01'
     lun: 0
     diskTypeLabel: 'Premium SSD'
-    diskTierLabel: 'P15'
+    diskTierLabel: 'P6'
   }
 }
 
-// Disk 2: Standard SSD E15 (256 GiB) → vm-dsv5-01
+// Disk 2: Standard SSD E6 (64 GiB default) → consolidated Linux host
 module diskDsv5_01_stdSsd 'modules/managed-disk.bicep' = {
   name: 'deploy-disk-dsv5-01-stdssd'
   scope: rg
   params: {
     location: location
     tags: commonTags
-    diskName: 'disk-${project}-dsv5-01-stdssd-256'
+    diskName: 'disk-${project}-dsv5-01-stdssd-${benchmarkDiskSizeGb}'
     diskSku: 'StandardSSD_LRS'
-    diskSizeGb: 256
+    diskSizeGb: benchmarkDiskSizeGb
     vmName: 'vm-${project}-dsv5-01'
     lun: 1
     diskTypeLabel: 'Standard SSD'
-    diskTierLabel: 'E15'
+    diskTierLabel: 'E6'
   }
 }
 
-// Disk 3: Premium SSD P20 (512 GiB) → vm-dsv5-02
+// Disk 3: Premium SSD P6 (64 GiB default) → consolidated Linux host
 module diskDsv5_02_premSsd 'modules/managed-disk.bicep' = {
   name: 'deploy-disk-dsv5-02-premssd'
   scope: rg
   params: {
     location: location
     tags: commonTags
-    diskName: 'disk-${project}-dsv5-02-premssd-512'
+    diskName: 'disk-${project}-dsv5-02-premssd-${benchmarkDiskSizeGb}'
     diskSku: 'Premium_LRS'
-    diskSizeGb: 512
-    vmName: 'vm-${project}-dsv5-02'
+    diskSizeGb: benchmarkDiskSizeGb
+    vmName: 'vm-${project}-dsv5-01'
     lun: 0
     diskTypeLabel: 'Premium SSD'
-    diskTierLabel: 'P20'
+    diskTierLabel: 'P6'
   }
 }
 
-// Disk 4: Standard HDD S20 (512 GiB) → vm-dsv5-02
+// Disk 4: Standard HDD S6 (64 GiB default) → consolidated Linux host
 module diskDsv5_02_stdHdd 'modules/managed-disk.bicep' = {
   name: 'deploy-disk-dsv5-02-stdhdd'
   scope: rg
   params: {
     location: location
     tags: commonTags
-    diskName: 'disk-${project}-dsv5-02-stdhdd-512'
+    diskName: 'disk-${project}-dsv5-02-stdhdd-${benchmarkDiskSizeGb}'
     diskSku: 'Standard_LRS'
-    diskSizeGb: 512
-    vmName: 'vm-${project}-dsv5-02'
+    diskSizeGb: benchmarkDiskSizeGb
+    vmName: 'vm-${project}-dsv5-01'
     lun: 1
     diskTypeLabel: 'Standard HDD'
-    diskTierLabel: 'S20'
+    diskTierLabel: 'S6'
   }
 }
 
-// Disk 5: Premium SSD v2 (256 GiB, 5000 IOPS, 200 MBps) → vm-esv5-01
+// Disk 5: Premium SSD v2 (64 GiB default, 3000 IOPS, 125 MBps) → consolidated Linux host
 module diskEsv5_01_premSsdV2 'modules/managed-disk.bicep' = {
   name: 'deploy-disk-esv5-01-premssdv2'
   scope: rg
   params: {
     location: location
     tags: commonTags
-    diskName: 'disk-${project}-esv5-01-premssdv2-256'
+    diskName: 'disk-${project}-esv5-01-premssdv2-${benchmarkDiskSizeGb}'
     diskSku: 'PremiumV2_LRS'
-    diskSizeGb: 256
-    diskIops: 5000
-    diskMbps: 200
-    vmName: 'vm-${project}-esv5-01'
+    diskSizeGb: benchmarkDiskSizeGb
+    diskIops: 3000
+    diskMbps: 125
+    vmName: 'vm-${project}-dsv5-01'
     lun: 0
     diskTypeLabel: 'Premium SSD v2'
     diskTierLabel: 'Custom'
@@ -306,19 +289,19 @@ module diskEsv5_01_premSsdV2 'modules/managed-disk.bicep' = {
   }
 }
 
-// Disk 6: Ultra Disk (256 GiB, 10000 IOPS, 400 MBps) → vm-lsv3-01
+// Disk 6: Ultra Disk (64 GiB default, 3000 IOPS, 125 MBps) → consolidated Linux host
 module diskLsv3_01_ultra 'modules/managed-disk.bicep' = {
   name: 'deploy-disk-lsv3-01-ultra'
   scope: rg
   params: {
     location: location
     tags: commonTags
-    diskName: 'disk-${project}-lsv3-01-ultra-256'
+    diskName: 'disk-${project}-lsv3-01-ultra-${benchmarkDiskSizeGb}'
     diskSku: 'UltraSSD_LRS'
-    diskSizeGb: 256
-    diskIops: 10000
-    diskMbps: 400
-    vmName: 'vm-${project}-lsv3-01'
+    diskSizeGb: benchmarkDiskSizeGb
+    diskIops: 3000
+    diskMbps: 125
+    vmName: 'vm-${project}-dsv5-01'
     lun: 0
     diskTypeLabel: 'Ultra Disk'
     diskTierLabel: 'Custom'
@@ -326,37 +309,37 @@ module diskLsv3_01_ultra 'modules/managed-disk.bicep' = {
   }
 }
 
-// Disk 7: Premium SSD P15 (256 GiB) → vm-lsv3-01
+// Disk 7: Premium SSD P6 (64 GiB default) → consolidated Linux host
 module diskLsv3_01_premSsd 'modules/managed-disk.bicep' = {
   name: 'deploy-disk-lsv3-01-premssd'
   scope: rg
   params: {
     location: location
     tags: commonTags
-    diskName: 'disk-${project}-lsv3-01-premssd-256'
+    diskName: 'disk-${project}-lsv3-01-premssd-${benchmarkDiskSizeGb}'
     diskSku: 'Premium_LRS'
-    diskSizeGb: 256
-    vmName: 'vm-${project}-lsv3-01'
+    diskSizeGb: benchmarkDiskSizeGb
+    vmName: 'vm-${project}-dsv5-01'
     lun: 1
     diskTypeLabel: 'Premium SSD'
-    diskTierLabel: 'P15'
+    diskTierLabel: 'P6'
   }
 }
 
-// Disk 8: Premium SSD P15 (256 GiB) → vm-dsv5-03 (Windows)
+// Disk 8: Premium SSD P6 (64 GiB default) → vm-dsv5-03 (Windows)
 module diskDsv5_03_premSsd 'modules/managed-disk.bicep' = {
   name: 'deploy-disk-dsv5-03-premssd'
   scope: rg
   params: {
     location: location
     tags: commonTags
-    diskName: 'disk-${project}-dsv5-03-premssd-256'
+    diskName: 'disk-${project}-dsv5-03-premssd-${benchmarkDiskSizeGb}'
     diskSku: 'Premium_LRS'
-    diskSizeGb: 256
+    diskSizeGb: benchmarkDiskSizeGb
     vmName: 'vm-${project}-dsv5-03'
     lun: 0
     diskTypeLabel: 'Premium SSD'
-    diskTierLabel: 'P15'
+    diskTierLabel: 'P6'
   }
 }
 

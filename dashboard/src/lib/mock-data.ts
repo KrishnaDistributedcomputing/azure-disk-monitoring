@@ -12,21 +12,18 @@ import {
 
 const VM_CONFIGS = [
   { vmName: 'vm-diskmon-dsv5-01', vmSku: 'Standard_D4s_v5', vmFamily: 'D-series', osType: 'Linux' },
-  { vmName: 'vm-diskmon-dsv5-02', vmSku: 'Standard_D8s_v5', vmFamily: 'D-series', osType: 'Linux' },
-  { vmName: 'vm-diskmon-esv5-01', vmSku: 'Standard_E4s_v5', vmFamily: 'E-series', osType: 'Linux' },
-  { vmName: 'vm-diskmon-lsv3-01', vmSku: 'Standard_L8s_v3', vmFamily: 'L-series', osType: 'Linux' },
-  { vmName: 'vm-diskmon-dsv5-03', vmSku: 'Standard_D4s_v5', vmFamily: 'D-series', osType: 'Windows' },
+  { vmName: 'vm-diskmon-dsv5-03', vmSku: 'Standard_D2s_v5', vmFamily: 'D-series', osType: 'Windows' },
 ];
 
 const DISK_CONFIGS = [
-  { vmName: 'vm-diskmon-dsv5-01', diskName: 'disk-dsv5-01-premssd-256', diskType: 'Premium SSD', diskTier: 'P15', diskSizeGb: 256, baseIops: 1100, baseThroughput: 125, baseLatency: 2.1 },
-  { vmName: 'vm-diskmon-dsv5-01', diskName: 'disk-dsv5-01-stdssd-256', diskType: 'Standard SSD', diskTier: 'E15', diskSizeGb: 256, baseIops: 500, baseThroughput: 60, baseLatency: 5.5 },
-  { vmName: 'vm-diskmon-dsv5-02', diskName: 'disk-dsv5-02-premssd-512', diskType: 'Premium SSD', diskTier: 'P20', diskSizeGb: 512, baseIops: 2300, baseThroughput: 150, baseLatency: 1.8 },
-  { vmName: 'vm-diskmon-dsv5-02', diskName: 'disk-dsv5-02-stdhdd-512', diskType: 'Standard HDD', diskTier: 'S20', diskSizeGb: 512, baseIops: 500, baseThroughput: 60, baseLatency: 12.4 },
-  { vmName: 'vm-diskmon-esv5-01', diskName: 'disk-esv5-01-premssdv2-256', diskType: 'Premium SSD v2', diskTier: 'Custom', diskSizeGb: 256, baseIops: 5000, baseThroughput: 200, baseLatency: 1.2 },
-  { vmName: 'vm-diskmon-lsv3-01', diskName: 'disk-lsv3-01-ultra-256', diskType: 'Ultra Disk', diskTier: 'Custom', diskSizeGb: 256, baseIops: 10000, baseThroughput: 400, baseLatency: 0.3 },
-  { vmName: 'vm-diskmon-lsv3-01', diskName: 'disk-lsv3-01-premssd-256', diskType: 'Premium SSD', diskTier: 'P15', diskSizeGb: 256, baseIops: 1100, baseThroughput: 125, baseLatency: 2.0 },
-  { vmName: 'vm-diskmon-dsv5-03', diskName: 'disk-dsv5-03-premssd-256', diskType: 'Premium SSD', diskTier: 'P15', diskSizeGb: 256, baseIops: 1100, baseThroughput: 125, baseLatency: 2.3 },
+  { vmName: 'vm-diskmon-dsv5-01', diskName: 'disk-dsv5-01-premssd-64', diskType: 'Premium SSD', diskTier: 'P6', diskSizeGb: 64, baseIops: 240, baseThroughput: 50, baseLatency: 2.1 },
+  { vmName: 'vm-diskmon-dsv5-01', diskName: 'disk-dsv5-01-stdssd-64', diskType: 'Standard SSD', diskTier: 'E6', diskSizeGb: 64, baseIops: 500, baseThroughput: 60, baseLatency: 5.5 },
+  { vmName: 'vm-diskmon-dsv5-01', diskName: 'disk-dsv5-02-premssd-64', diskType: 'Premium SSD', diskTier: 'P6', diskSizeGb: 64, baseIops: 240, baseThroughput: 50, baseLatency: 2.0 },
+  { vmName: 'vm-diskmon-dsv5-01', diskName: 'disk-dsv5-02-stdhdd-64', diskType: 'Standard HDD', diskTier: 'S6', diskSizeGb: 64, baseIops: 500, baseThroughput: 60, baseLatency: 12.4 },
+  { vmName: 'vm-diskmon-dsv5-01', diskName: 'disk-esv5-01-premssdv2-64', diskType: 'Premium SSD v2', diskTier: 'Custom', diskSizeGb: 64, baseIops: 3000, baseThroughput: 125, baseLatency: 1.2 },
+  { vmName: 'vm-diskmon-dsv5-01', diskName: 'disk-lsv3-01-ultra-64', diskType: 'Ultra Disk', diskTier: 'Custom', diskSizeGb: 64, baseIops: 3000, baseThroughput: 125, baseLatency: 0.3 },
+  { vmName: 'vm-diskmon-dsv5-01', diskName: 'disk-lsv3-01-premssd-64', diskType: 'Premium SSD', diskTier: 'P6', diskSizeGb: 64, baseIops: 240, baseThroughput: 50, baseLatency: 2.0 },
+  { vmName: 'vm-diskmon-dsv5-03', diskName: 'disk-dsv5-03-premssd-64', diskType: 'Premium SSD', diskTier: 'P6', diskSizeGb: 64, baseIops: 240, baseThroughput: 50, baseLatency: 2.3 },
 ];
 
 function jitter(base: number, pct: number = 0.2): number {

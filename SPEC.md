@@ -187,15 +187,12 @@ All resources follow the pattern: `<type>-diskmon-<role>-<sequence>`
 
 ### 6.3 VM Configurations
 
-The following table defines the initial VM fleet. VMs are intentionally varied to enable performance comparison.
+The following table defines the reduced VM fleet. The design uses the lowest practical VM count: one Linux FIO host for Linux disk benchmarks and one Windows DiskSpd host for Windows validation.
 
 | VM Name              | VM SKU             | Family           | vCPUs | RAM (GiB) | Max Disk IOPS (uncached) | OS          | Purpose                           |
 | -------------------- | ------------------ | ---------------- | ----- | --------- | ------------------------ | ----------- | --------------------------------- |
-| vm-diskmon-dsv5-01   | Standard_D4s_v5    | General Purpose  | 4     | 16        | 6,400                    | Ubuntu 22.04 | Baseline general-purpose VM       |
-| vm-diskmon-dsv5-02   | Standard_D8s_v5    | General Purpose  | 8     | 32        | 12,800                   | Ubuntu 22.04 | Compare effect of larger VM size  |
-| vm-diskmon-esv5-01   | Standard_E4s_v5    | Memory Optimized | 4     | 32        | 6,400                    | Ubuntu 22.04 | Memory-optimized comparison       |
-| vm-diskmon-lsv3-01   | Standard_L8s_v3    | Storage Optimized| 8     | 64        | 400,000 (NVMe local)     | Ubuntu 22.04 | Storage-optimized; local NVMe     |
-| vm-diskmon-dsv5-03   | Standard_D4s_v5    | General Purpose  | 4     | 16        | 6,400                    | Windows 2022 | Windows comparison (DiskSpd)      |
+| vm-diskmon-dsv5-01   | Standard_D4s_v5    | General Purpose  | 4     | 16        | 6,400                    | Ubuntu 22.04 | Consolidated Linux FIO benchmark host |
+| vm-diskmon-dsv5-03   | Standard_D2s_v5    | General Purpose  | 2     | 8         | 3,200                    | Windows 2022 | Windows comparison (DiskSpd)      |
 
 > **Extensibility**: Additional VMs (e.g., F-series compute-optimized, M-series large memory) can be added later by cloning a Bicep module and updating the parameter file.
 
@@ -205,14 +202,14 @@ Each VM receives an OS disk and one or more data disks. Data disks are the prima
 
 | Disk Name                        | Attached To            | Disk Type        | Size (GiB) | Provisioned IOPS | Provisioned Throughput (MBps) | Purpose                          |
 | -------------------------------- | ---------------------- | ---------------- | ----------- | ----------------- | ----------------------------- | -------------------------------- |
-| disk-dsv5-01-data-premssd-256    | vm-diskmon-dsv5-01     | Premium SSD (P15)| 256         | 1,100             | 125                           | Premium SSD baseline             |
-| disk-dsv5-01-data-stdssd-256     | vm-diskmon-dsv5-01     | Standard SSD (E15)| 256        | 500               | 60                            | Standard SSD comparison          |
-| disk-dsv5-02-data-premssd-512    | vm-diskmon-dsv5-02     | Premium SSD (P20)| 512         | 2,300             | 150                           | Larger Premium SSD               |
-| disk-dsv5-02-data-stdhdd-512     | vm-diskmon-dsv5-02     | Standard HDD (S20)| 512        | 500               | 60                            | HDD baseline                     |
-| disk-esv5-01-data-premssdv2-256  | vm-diskmon-esv5-01     | Premium SSD v2   | 256         | 5,000 (custom)    | 200 (custom)                  | Premium SSD v2 — custom IOPS     |
-| disk-lsv3-01-data-ultra-256      | vm-diskmon-lsv3-01     | Ultra Disk       | 256         | 10,000 (custom)   | 400 (custom)                  | Ultra Disk — high-perf baseline  |
-| disk-lsv3-01-data-premssd-256    | vm-diskmon-lsv3-01     | Premium SSD (P15)| 256         | 1,100             | 125                           | Compared against Ultra on same VM|
-| disk-dsv5-03-data-premssd-256    | vm-diskmon-dsv5-03     | Premium SSD (P15)| 256         | 1,100             | 125                           | Windows DiskSpd target           |
+| disk-dsv5-01-data-premssd-64     | vm-diskmon-dsv5-01     | Premium SSD (P6) | 64          | 240               | 50                            | Premium SSD baseline             |
+| disk-dsv5-01-data-stdssd-64      | vm-diskmon-dsv5-01     | Standard SSD (E6)| 64          | 500               | 60                            | Standard SSD comparison          |
+| disk-dsv5-02-data-premssd-64     | vm-diskmon-dsv5-01     | Premium SSD (P6) | 64          | 240               | 50                            | Second Premium SSD profile       |
+| disk-dsv5-02-data-stdhdd-64      | vm-diskmon-dsv5-01     | Standard HDD (S6)| 64          | 500               | 60                            | HDD baseline                     |
+| disk-esv5-01-data-premssdv2-64   | vm-diskmon-dsv5-01     | Premium SSD v2   | 64          | 3,000 (custom)    | 125 (custom)                  | Premium SSD v2 baseline          |
+| disk-lsv3-01-data-ultra-64       | vm-diskmon-dsv5-01     | Ultra Disk       | 64          | 3,000 (custom)    | 125 (custom)                  | Ultra Disk comparison            |
+| disk-lsv3-01-data-premssd-64     | vm-diskmon-dsv5-01     | Premium SSD (P6) | 64          | 240               | 50                            | Premium SSD comparison           |
+| disk-dsv5-03-data-premssd-64     | vm-diskmon-dsv5-03     | Premium SSD (P6) | 64          | 240               | 50                            | Windows DiskSpd target           |
 
 > **Key insight**: Azure disk performance limits depend on **both** the disk tier/size **and** the VM SKU's uncached disk throughput cap. The POC intentionally creates situations where the disk can deliver more IOPS than the VM allows (and vice versa) to observe capping behavior.
 
@@ -615,39 +612,36 @@ Managed disks are billed continuously whether or not the VM is running. These ar
 
 #### Data Disks
 
-| Disk Name                          | SKU             | Size  | IOPS    | Throughput | Azure Tier | Monthly Cost (USD) | Billing Model                         |
-| ---------------------------------- | --------------- | ----- | ------- | ---------- | ---------- | ------------------ | ------------------------------------- |
-| disk-diskmon-dsv5-01-premssd-256   | Premium_LRS     | 256 GiB | 1,100   | 125 MB/s   | P15        | **$19.71**         | Fixed per tier                        |
-| disk-diskmon-dsv5-01-stdssd-256    | StandardSSD_LRS | 256 GiB | 500     | 100 MB/s   | E15        | **$15.36**         | Fixed per tier                        |
-| disk-diskmon-dsv5-02-premssd-512   | Premium_LRS     | 512 GiB | 2,300   | 150 MB/s   | P20        | **$38.41**         | Fixed per tier                        |
-| disk-diskmon-dsv5-02-stdhdd-512    | Standard_LRS    | 512 GiB | 500     | 60 MB/s    | S20        | **$10.24**         | Fixed per tier                        |
-| disk-diskmon-esv5-01-premssdv2-256 | PremiumV2_LRS   | 256 GiB | 5,000   | 200 MB/s   | Custom     | **$44.04**         | Capacity + IOPS + Throughput          |
-| disk-diskmon-lsv3-01-ultra-256     | UltraSSD_LRS    | 256 GiB | 10,000  | 400 MB/s   | Custom     | **$91.07**         | Capacity + IOPS + Throughput + Reservation |
-| disk-diskmon-lsv3-01-premssd-256   | Premium_LRS     | 256 GiB | 1,100   | 125 MB/s   | P15        | **$19.71**         | Fixed per tier                        |
-| disk-diskmon-dsv5-03-premssd-256   | Premium_LRS     | 256 GiB | 1,100   | 125 MB/s   | P15        | **$19.71**         | Fixed per tier                        |
-| **Data Disks Subtotal**            |                 |         |         |            |            | **$258.25/mo**     |                                       |
+| Disk Name                         | SKU             | Size   | IOPS   | Throughput | Azure Tier | Monthly Cost (USD) | Billing Model                         |
+| --------------------------------- | --------------- | ------ | ------ | ---------- | ---------- | ------------------ | ------------------------------------- |
+| disk-diskmon-dsv5-01-premssd-64   | Premium_LRS     | 64 GiB | 240    | 50 MB/s    | P6         | **~$4.81**         | Fixed per tier                        |
+| disk-diskmon-dsv5-01-stdssd-64    | StandardSSD_LRS | 64 GiB | 500    | 60 MB/s    | E6         | **~$4.80**         | Fixed per tier                        |
+| disk-diskmon-dsv5-02-premssd-64   | Premium_LRS     | 64 GiB | 240    | 50 MB/s    | P6         | **~$4.81**         | Fixed per tier                        |
+| disk-diskmon-dsv5-02-stdhdd-64    | Standard_LRS    | 64 GiB | 500    | 60 MB/s    | S6         | **~$2.56**         | Fixed per tier                        |
+| disk-diskmon-esv5-01-premssdv2-64 | PremiumV2_LRS   | 64 GiB | 3,000  | 125 MB/s   | Custom     | **~$3.54**         | Capacity + IOPS + Throughput          |
+| disk-diskmon-lsv3-01-ultra-64     | UltraSSD_LRS    | 64 GiB | 3,000  | 125 MB/s   | Custom     | **~$25.98**        | Capacity + IOPS + Throughput + Reservation |
+| disk-diskmon-lsv3-01-premssd-64   | Premium_LRS     | 64 GiB | 240    | 50 MB/s    | P6         | **~$4.81**         | Fixed per tier                        |
+| disk-diskmon-dsv5-03-premssd-64   | Premium_LRS     | 64 GiB | 240    | 50 MB/s    | P6         | **~$4.81**         | Fixed per tier                        |
+| **Data Disks Subtotal**           |                 |        |        |            |            | **~$56.12/mo**     |                                       |
 
-#### OS Disks (5 VMs × Premium SSD 128 GiB P10)
+#### OS Disks (Standard SSD, right-sized)
 
-| Disk Name                     | SKU         | Size    | IOPS | Throughput | Tier | Monthly Cost (USD) |
-| ----------------------------- | ----------- | ------- | ---- | ---------- | ---- | ------------------ |
-| osdisk-vm-diskmon-dsv5-01     | Premium_LRS | 128 GiB | 500  | 100 MB/s   | P10  | **$9.86**          |
-| osdisk-vm-diskmon-dsv5-02     | Premium_LRS | 128 GiB | 500  | 100 MB/s   | P10  | **$9.86**          |
-| osdisk-vm-diskmon-dsv5-03     | Premium_LRS | 128 GiB | 500  | 100 MB/s   | P10  | **$9.86**          |
-| osdisk-vm-diskmon-esv5-01     | Premium_LRS | 128 GiB | 500  | 100 MB/s   | P10  | **$9.86**          |
-| osdisk-vm-diskmon-lsv3-01     | Premium_LRS | 128 GiB | 500  | 100 MB/s   | P10  | **$9.86**          |
-| **OS Disks Subtotal**         |             |         |      |            |      | **$49.28/mo**      |
+| Disk Name                     | SKU             | Size    | Tier | Monthly Cost (USD) |
+| ----------------------------- | --------------- | ------- | ---- | ------------------ |
+| osdisk-vm-diskmon-dsv5-01     | StandardSSD_LRS | 64 GiB  | E6   | **~$4.80**         |
+| osdisk-vm-diskmon-dsv5-03     | StandardSSD_LRS | 128 GiB | E10  | **~$9.60**         |
+| **OS Disks Subtotal**         |                 |         |      | **~$14.40/mo**     |
 
 #### Disk Cost Breakdown by Type
 
 | Disk Type        | Count | Monthly Cost | % of Disk Spend | Notes                                           |
 | ---------------- | ----- | ------------ | --------------- | ----------------------------------------------- |
-| Premium SSD      | 8     | $137.08      | 44.6%           | 4 data + 5 OS disks; fixed cost per tier        |
-| Ultra Disk       | 1     | $91.07       | 29.6%           | Highest per-disk cost; billed even when VM is off |
-| Premium SSD v2   | 1     | $44.04       | 14.3%           | Pay-per-IOPS + per-throughput model              |
-| Standard SSD     | 1     | $15.36       | 5.0%            | Budget-friendly; good for comparison             |
-| Standard HDD     | 1     | $10.24       | 3.3%            | Lowest cost; highest latency                     |
-| **All Disks**    | **13**| **$307.53**  | **100%**        |                                                  |
+| Ultra Disk       | 1     | ~$25.98      | 36.8%           | Highest-cost single disk; performance reduced to baseline test values |
+| Premium SSD      | 4     | ~$19.24      | 27.3%           | P6 data disks preserve Premium SSD comparison     |
+| Standard SSD     | 3     | ~$19.20      | 27.2%           | 2 OS disks + 1 data disk                          |
+| Premium SSD v2   | 1     | ~$3.54       | 5.0%            | Baseline 3,000 IOPS / 125 MB/s avoids overage charges |
+| Standard HDD     | 1     | ~$2.56       | 3.6%            | Lowest cost; highest latency                     |
+| **All Disks**    | **10**| **~$70.52**  | **100%**        |                                                  |
 
 #### Premium SSD v2 — Itemized Cost Breakdown
 
@@ -655,10 +649,10 @@ Premium SSD v2 uses a component billing model unlike standard tiers:
 
 | Component          | Provisioned | Rate (East US 2)      | Monthly Cost |
 | ------------------ | ----------- | --------------------- | ------------ |
-| Capacity           | 256 GiB     | $0.05536/GiB/mo       | $14.17       |
-| IOPS (above 3,000) | 5,000 IOPS  | $0.00488/IOPS/mo (2K) | $9.76        |
-| Throughput (above 125 MB/s) | 200 MB/s | $0.02691/MBps/mo (75) | $20.11 |
-| **Total**          |             |                       | **$44.04**   |
+| Capacity           | 64 GiB      | $0.05536/GiB/mo       | ~$3.54       |
+| IOPS (above 3,000) | 3,000 IOPS  | $0.00488/IOPS/mo (0)  | $0.00        |
+| Throughput (above 125 MB/s) | 125 MB/s | $0.02691/MBps/mo (0) | $0.00 |
+| **Total**          |             |                       | **~$3.54**   |
 
 > Baseline included: 3,000 IOPS and 125 MB/s per disk at no extra charge. Only overages are billed.
 
@@ -668,43 +662,42 @@ Ultra Disk charges per provisioned capacity, IOPS, and throughput:
 
 | Component          | Provisioned  | Rate (East US 2)      | Monthly Cost |
 | ------------------ | ------------ | --------------------- | ------------ |
-| Capacity           | 256 GiB      | $0.000176/GiB/hr      | $32.87       |
-| IOPS               | 10,000 IOPS  | $0.00046/IOPS/hr (×10K)| $33.58      |
-| Throughput         | 400 MB/s     | $0.000843/MBps/hr (×400)| $24.62     |
-| **Total**          |              |                       | **$91.07**   |
+| Capacity           | 64 GiB       | $0.000176/GiB/hr      | ~$8.22       |
+| IOPS               | 3,000 IOPS   | $0.0000046/IOPS/hr    | ~$10.07      |
+| Throughput         | 125 MB/s     | $0.0000843/MBps/hr    | ~$7.69       |
+| **Total**          |              |                       | **~$25.98**  |
 
-> **Critical**: Ultra Disk charges **do not stop** when the VM is deallocated. The disk must be **detached** to stop billing. Budget $91/mo for every month the Ultra Disk exists.
+> **Critical**: Ultra Disk charges **do not stop** when the VM is deallocated. The optimized default reduces the Ultra Disk from about $91/mo to about $26/mo, but it still bills while it exists.
 
 ### 14.2 VM Compute Costs (Pay-as-you-go, Charged Only When Running)
 
 | VM Name              | SKU             | vCPUs | RAM   | Hourly Rate | 80 hrs/mo  | 730 hrs/mo  |
 | -------------------- | --------------- | ----- | ----- | ----------- | ---------- | ----------- |
 | vm-diskmon-dsv5-01   | Standard_D4s_v5 | 4     | 16 GiB| $0.192      | $15.36     | $140.16     |
-| vm-diskmon-dsv5-02   | Standard_D8s_v5 | 8     | 32 GiB| $0.384      | $30.72     | $280.32     |
-| vm-diskmon-esv5-01   | Standard_E4s_v5 | 4     | 32 GiB| $0.252      | $20.16     | $183.96     |
-| vm-diskmon-lsv3-01   | Standard_L8s_v3 | 8     | 64 GiB| $0.624      | $49.92     | $455.52     |
-| vm-diskmon-dsv5-03   | Standard_D4s_v5 | 4     | 16 GiB| $0.192      | $15.36     | $140.16     |
-| **VMs Subtotal**     |                 |       |       |             | **$131.52**| **$1,200.12**|
+| vm-diskmon-dsv5-03   | Standard_D2s_v5 | 2     | 8 GiB | $0.096      | $7.68      | $70.08      |
+| **VMs Subtotal**     |                 |       |       |             | **$23.04** | **$210.24** |
 
 ### 14.3 Other Services
 
 | Resource                     | SKU / Tier              | Monthly Cost (USD) |
 | ---------------------------- | ----------------------- | ------------------ |
-| Log Analytics Workspace      | PerGB2018, 5 GB/day cap | ~$50 (usage-based) |
+| Log Analytics Workspace      | PerGB2018, 1 GB/day cap | ~$10 (usage-based) |
 | Azure Managed Grafana        | Standard tier            | ~$9                |
 | Azure Static Web App         | Standard tier            | ~$9                |
 | Virtual Network              | (no charge)              | $0                 |
 | Azure Monitor Agent          | (no charge)              | $0                 |
 | Data Collection Rule         | (no charge)              | $0                 |
-| **Services Subtotal**        |                         | **~$68/mo**        |
+| **Services Subtotal**        |                         | **~$28/mo**        |
 
 ### 14.4 Total Cost Summary
 
 | Scenario                          | Disks    | VMs      | Services | Total       |
 | --------------------------------- | -------- | -------- | -------- | ----------- |
-| **VMs deallocated** (idle month)  | $307.53  | $0       | $68      | **$375/mo** |
-| **80 hrs active testing/month**   | $307.53  | $131.52  | $68      | **$507/mo** |
-| **Always-on** (730 hrs/month)     | $307.53  | $1,200   | $68      | **$1,576/mo**|
+| **VMs deallocated** (idle month)  | ~$70.52  | $0       | ~$28     | **~$99/mo** |
+| **80 hrs active testing/month**   | ~$70.52  | ~$23.04  | ~$28     | **~$122/mo** |
+| **Always-on** (730 hrs/month)     | ~$70.52  | ~$210.24 | ~$28     | **~$309/mo** |
+
+The Bicep deployment enables VM auto-shutdown by default at 19:00 UTC. This preserves all benchmark VMs and disk types while reducing accidental always-on compute charges.
 
 ### 14.5 Cost Optimization Recommendations
 

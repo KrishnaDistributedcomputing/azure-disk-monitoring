@@ -98,7 +98,7 @@ const SERVICES: AzureService[] = [
   {
     id: 'disks', provider: 'microsoft.compute', type: 'disks',
     displayName: 'Managed Disks', icon: '/icons/disks.svg', count: 13, mtdCost: 8.20, category: 'Compute', color: '#f59e0b',
-    description: '13 disks: 8 data + 5 OS across 5 VM types (Premium SSD, Premium SSD v2, Standard SSD, Standard HDD, Ultra).',
+    description: '10 disks: 8 data + 2 OS across 2 VMs (Premium SSD, Premium SSD v2, Standard SSD, Standard HDD, Ultra).',
     resources: [
       { name: 'disk-ultra-bench', rg: 'rg-diskmon-poc-eastus2', location: 'eastus2', sku: 'UltraSSD_LRS', status: 'Attached', tags: { project: 'diskmon', environment: 'poc', purpose: 'benchmark' } },
       { name: 'disk-premv2-bench', rg: 'rg-diskmon-poc-eastus2', location: 'eastus2', sku: 'PremiumV2_LRS', status: 'Attached', tags: { project: 'diskmon', environment: 'poc', purpose: 'benchmark' } },
@@ -145,14 +145,11 @@ const SERVICES: AzureService[] = [
   },
   {
     id: 'vms', provider: 'microsoft.compute', type: 'virtualmachines',
-    displayName: 'Virtual Machines', icon: '/icons/vm.svg', count: 5, mtdCost: 19.52, category: 'Compute', color: '#ef4444',
-    description: '5 VMs for disk monitoring POC: D4s_v5 ×2 (Linux), D8s_v5 (Linux), E4s_v5 (Linux), L8s_v3 (NVMe).',
+    displayName: 'Virtual Machines', icon: '/icons/vm.svg', count: 2, mtdCost: 8.44, category: 'Compute', color: '#ef4444',
+    description: '2 VMs for disk monitoring POC: D4s_v5 Linux FIO host and D2s_v5 Windows DiskSpd host.',
     resources: [
       { name: 'vm-diskmon-linux-01', rg: 'rg-diskmon-poc-eastus2', location: 'eastus2', sku: 'Standard_D4s_v5', status: 'Deallocated', tags: { project: 'diskmon', environment: 'poc', 'vm-purpose': 'general-purpose-baseline' } },
-      { name: 'vm-diskmon-linux-02', rg: 'rg-diskmon-poc-eastus2', location: 'eastus2', sku: 'Standard_D4s_v5', status: 'Deallocated', tags: { project: 'diskmon', environment: 'poc', 'vm-purpose': 'general-purpose-scaleup' } },
-      { name: 'vm-diskmon-linux-03', rg: 'rg-diskmon-poc-eastus2', location: 'eastus2', sku: 'Standard_D8s_v5', status: 'Deallocated', tags: { project: 'diskmon', environment: 'poc', 'vm-purpose': 'memory-optimized-comparison' } },
-      { name: 'vm-diskmon-linux-04', rg: 'rg-diskmon-poc-eastus2', location: 'eastus2', sku: 'Standard_E4s_v5', status: 'Deallocated', tags: { project: 'diskmon', environment: 'poc', 'vm-purpose': 'storage-optimized-comparison' } },
-      { name: 'vm-diskmon-win-01', rg: 'rg-diskmon-poc-eastus2', location: 'eastus2', sku: 'Standard_L8s_v3', status: 'Deallocated', tags: { project: 'diskmon', environment: 'poc', 'vm-purpose': 'windows-diskspd-comparison' } },
+      { name: 'vm-diskmon-win-01', rg: 'rg-diskmon-poc-eastus2', location: 'eastus2', sku: 'Standard_D2s_v5', status: 'Deallocated', tags: { project: 'diskmon', environment: 'poc', 'vm-purpose': 'windows-diskspd-comparison' } },
     ],
     portalUrl: 'https://portal.azure.com/#browse/Microsoft.Compute%2FVirtualMachines',
   },
